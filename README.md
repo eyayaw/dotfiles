@@ -29,7 +29,7 @@ Most of the subdirs (pkgs in gnu Stow lingo) are symlinked into the home dir (-t
 
 ```sh
 cd ~/Developer/dotfiles
-stow -t ~ git ghostty karabiner nvim R rstudio tmux zed zsh tuna claude codex rex
+stow -t ~ git ghostty karabiner nvim R rstudio tmux zed zsh tuna claude codex rex herdr prek tombi uv wezterm
 ```
 
 `codex-system/config.toml` holds the hand-written Codex settings. Codex reads it from `/etc/codex`, outside the home dir, so link it by hand:
@@ -49,7 +49,7 @@ For my own reference.
 
 ```sh
 stow --target=$HOME --dir=$STOW_DIR <list of pkgs>
-stow --target-$HOME --dir=$STOW_DIR --simulate <list of pkgs> # to see what will change
+stow --target=$HOME --dir=$STOW_DIR --simulate <list of pkgs> # to see what will change
 stow -t $HOME -d $STOW_DIR --adopt <pkg> # import from home dir (overwrites existing files)
 ```
 
