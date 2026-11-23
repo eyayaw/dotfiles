@@ -26,8 +26,8 @@ r2 = "https://github.com/eyayaw/de-donut-effect"
 r3 = "https://github.com/eyayaw/the-monocentric-city-gradients-addis-ababa"
 
 [chat]
-alfred = ""
-macos = ""
+alfred = ".."
+macos = "qq"
 
 [chat.snippets]
 gmb = "Good morning, babe! "
@@ -172,7 +172,7 @@ review = """Have a fresh agent review the change. Give it the diff, not your con
 Fix what you reproduce and raise only the judgment calls."""
 scrub = """Have a fresh agent read every comment, docstring, doc, and commit message as
 someone who never saw our sessions. Rewrite each to what is true now, delete what has no
-current fact behind it, and remove every sign of AI authorship."""
+current fact behind it, and remove every sign of AI smudges, if any."""
 role = """You are {cursor} for issue #N. Read .worklog/fix/N/assignment.md in this worktree,
 follow your section up to its first stop, and report the path of what you wrote in one line."""
 ready = """{cursor} is ready. Do the next step of your section in the assignment and report
@@ -220,7 +220,7 @@ overkill = """Is {cursor} earning its place? Run the deletion test and answer wi
 4. If the complexity reappears in the callers, it stays; show where, with the diff that
 would have to absorb it.
 One answer with the diff sizes, no survey of options."""
-deepreview = """Review this PR exhaustively, with one fresh agent per dimension:
+deepreview = """Review PR # {cursor} exhaustively, with one fresh agent per dimension:
 correctness, readability, simplicity and footprint, robustness, maintainability, test coverage.
 Give each the diff, not your conclusions. Verify every finding before it reaches me: reproduce it, or
 drop it. Report defects first, each with the inputs that break it and the wrong result; then
