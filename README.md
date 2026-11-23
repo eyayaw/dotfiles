@@ -32,6 +32,13 @@ cd ~/Developer/dotfiles
 stow -t ~ git ghostty karabiner nvim R rstudio tmux zed zsh tuna claude codex rex herdr prek tombi uv wezterm
 ```
 
+`bin/` holds scripts, which stow straight into `~/.local/bin`. Stow refuses a target that does not exist yet:
+
+```sh
+mkdir -p ~/.local/bin
+stow -t ~/.local/bin bin
+```
+
 `codex-system/config.toml` holds the hand-written Codex settings. Codex reads it from `/etc/codex`, outside the home dir, so link it by hand:
 
 ```sh
