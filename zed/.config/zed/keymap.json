@@ -9,11 +9,13 @@
   {
     "context": "Workspace",
     "bindings": {
-      // "shift shift": "file_finder::Toggle"
+      "cmd cmd": "file_finder::Toggle",
+      // this is cmd+shift+0
+      "cmd-)": "workspace::Reload"
     }
   },
   {
-    "context": "Editor",
+    "context": "Editor && vim_mode == insert",
     "bindings": {
       // "j k": ["workspace::SendKeystrokes", "escape"]
     }
@@ -32,5 +34,39 @@
       "cmd-enter": ["task::Spawn", { "task_name": "Run R Selection/Line" }],
       "cmd-shift-s": ["task::Spawn", { "task_name": "Run R File" }]
     }
+  },
+  // Taken from https://github.com/ocsmit/zed-r?tab=readme-ov-file#rstudio-keybindings
+  {
+    "context": "Editor && (extension == R || extension == r || extension == qmd)",
+    "bindings": {
+      "cmd-shift-f10": "repl::Restart", // Equivalent to restarting R in RStudio
+      "cmd-shift-m": ["workspace::SendKeystrokes", "space |> space"],
+      "alt--": ["workspace::SendKeystrokes", "space < - space"],
+      "cmd-alt-i": ["workspace::SendKeystrokes", "\n# space %%\n"],
+      "cmd-alt-enter": [
+        "workspace::SendKeystrokes",
+        "cmd-c cmd-` cmd-shift-v enter cmd-`"
+      ]
+    }
+  },
+  {
+    "context": "vim_mode == visual",
+    "bindings": {
+      "\\ q": ["workspace::SendKeystrokes", "\" a s \" ctrl-r a \" escape"]
+    }
+  },
+  {
+    "context": "vim_mode == normal",
+    "bindings": {
+      "\\ q": ["workspace::SendKeystrokes", "v i \" \" a y g v % \" a p"]
+    }
+  },
+  {
+    "bindings": {
+    "cmd-shift-g": [
+      "task::Spawn",
+      { "task_name": "LazyGit", "reveal_target": "center" }
+    ]
+  }
   }
 ]
