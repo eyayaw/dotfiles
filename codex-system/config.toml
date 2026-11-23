@@ -2,41 +2,19 @@
 # state (trusted projects, plugins, the selected model) to ~/.codex/config.toml,
 # and a key set there overrides the same key here.
 
-# Claude Code-like: reads run freely in the read-only sandbox; any mutation
-# (file writes, git ops, network writes) fails there, the model requests escalation,
-# you get prompted, and approved commands run unsandboxed so they actually
-# work. NOT "untrusted": that policy forbids escalation requests entirely
-# ("you cannot ask for escalated permissions if the approval policy is
-# UnlessTrusted"), so approved git ops still died on read-only .git.
-# ~/.codex/rules/default.rules layers on top: allow = run outside the sandbox
-# silently (gh/git reads, pytest); prompt = always ask (push, PR/issue mutations).
-approval_policy = "on-request"
-default_permissions = "github-read"
-approvals_reviewer = "user"    # you do the approving, not auto-review
+# Like Claude Code under --dangerously-skip-permissions: no sandbox, and the prompt
+# rules in ~/.codex/rules/default.rules still ask before outward commands.
+approval_policy = "on-request" # "never" would refuse the prompt-rule commands instead
+default_permissions = ":danger-full-access"
+approvals_reviewer = "user" # you do the approving, not auto-review
 
 model_reasoning_effort = "high"
 model_auto_compact_token_limit = 125000
 
-# Read-only files, plus read requests to the GitHub API through Codex's proxy.
-# "limited" passes only GET, HEAD, and OPTIONS, so `gh api` reads work inside
-# the sandbox, also in a pipeline, and every write still needs escalation.
-# gh commands built on GraphQL (pr, issue, and repo view) send POST, so they
-# run outside the sandbox through the allow rules.
-[permissions.github-read]
-extends = ":read-only"
-
-[permissions.github-read.network]
-enabled = true
-mode = "limited"
-
-[permissions.github-read.network.domains]
-"api.github.com" = "allow"
-
 [features]
-network_proxy = true # without it the profile's domain and method rules are not enforced
 memories = false # project facts live in each repo's AGENTS.md, which both agents read
 # snapshot wraps every command in `/bin/zsh -lc '...'`, which execpolicy can't
-# parse -> trusted set and rules never match, everything prompts
+# parse -> rules never match
 shell_snapshot = false
 
 [shell_environment_policy]
