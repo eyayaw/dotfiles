@@ -62,6 +62,13 @@ For more, check `man stow`.
 `snippets/` holds one TOML behind macOS Text Replacements and Alfred snippets; see
 [snippets/README.md](snippets/README.md).
 
+## Tuna, Pastebot, and Alfred
+
+Caps Lock is Hyper through the Karabiner rule, and most Hyper+letter chords open a Tuna group;
+[tuna/README.md](tuna/README.md) lists them. [pastebot/README.md](pastebot/README.md) installs the
+custom filters in `pastebot/filters/`, and [alfred/README.md](alfred/README.md) records the Alfred 6
+setup, whose preferences stay out of the repo.
+
 ## Agents and tools
 
 Claude Code and Codex share one rule file, `agents/AGENTS.md`, linked as `~/.claude/CLAUDE.md`
