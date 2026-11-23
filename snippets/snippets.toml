@@ -177,7 +177,7 @@ role = """You are {cursor} for issue #N. Read .worklog/fix/N/assignment.md in th
 follow your section up to its first stop, and report the path of what you wrote in one line."""
 ready = """{cursor} is ready. Do the next step of your section in the assignment and report
 the path of what you wrote in one line."""
-resume = """Read the latest wru line, the worklog, and git status. Restate: what landed,
+resume = """Read the worklog and git status. Restate: what landed,
 what is in flight, the next step, and the open questions. Then wait."""
 openpr = """Open the PR. Title from the commit subjects; body with the what, the why, the test
 evidence, and the issue it closes; links checked. Show me the body first; the push waits for my go."""
@@ -239,8 +239,8 @@ docs = """Read the official docs for {cursor} before answering, and cite the pag
 the docs and common practice do, nothing invented. If the docs do not cover it, say so instead
 of guessing."""
 ship = """Finish the change: run the usuals and fix what they find, check whether the README and
-CHANGELOG describe it, then prep the commits, one idea each, and stop for my review. No
-commit, push, or PR before my go."""
+CHANGELOG describe it, then commit locally, one idea each, and stop for my review. The push
+and the PR wait for my go."""
 writeup = """Write up {cursor} for a reader who knows the field and never saw this work. Lead with
 the finding, then what supports it, then what stays open. Leave out the order we worked in and
 anything the reader cannot use. Every number and claim traces to a file or a run I can open.
