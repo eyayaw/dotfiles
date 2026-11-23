@@ -10,7 +10,7 @@
 onboarding = false
 
 [theme]
-name = "terminal"
+name = "dracula"
 auto_switch = false
 # To follow the OS light/dark mode instead:
 # auto_switch = true
@@ -44,6 +44,7 @@ mouse_capture = true
 # Accent tuned to Catppuccin Mocha blue.
 accent = "#89b4fa"
 
+agent_panel_sort = "spaces"
 [keys]
 # tmux: set -g prefix C-Space
 prefix = "ctrl+space"
@@ -109,3 +110,6 @@ key = "prefix+g"
 type = "pane"
 command = "lazygit"
 description = "lazygit"
+
+[ui.toast]
+delivery = "terminal"

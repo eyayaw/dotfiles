@@ -1,10 +1,9 @@
 # Appearance
-font-family = Monaspace Argon
-font-size = 14
-theme = Catppuccin Mocha
-# theme = dark:Catppuccin Mocha,light:Rose Pine Moon
+font-family = berkeley mono
+font-family = monolisacode
+font-size = 16
 # background-opacity = 0.95
-
+theme = dark: Rose Pine Moon, light: Rose Pine Moon
 adjust-cell-height = 35%
 title = " "
 macos-titlebar-style = transparent
