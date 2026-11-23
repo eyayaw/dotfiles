@@ -1,5 +1,8 @@
 {
   "cleanupPeriodDays": 99999,
+  "env": {
+    "ANTHROPIC_API_KEY": ""
+  },
   "attribution": {
     "commit": "",
     "pr": ""
