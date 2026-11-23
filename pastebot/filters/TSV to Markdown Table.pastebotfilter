@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>filterDescription</key>
+	<string>Turns tab-separated rows, as copied from a spreadsheet, into a Markdown table with the first row as the header, escaping | and dropping blank rows.</string>
+	<key>name</key>
+	<string>TSV to Markdown Table</string>
+	<key>operationDescriptors</key>
+	<array>
+		<dict>
+			<key>className</key>
+			<string>PTHPastebotFilterOperationDescriptorShell</string>
+			<key>scriptString</key>
+			<string>#!/usr/bin/awk -f
+BEGIN { FS = "\t"; RS = "\r\n|\r|\n" }
+/^[ \t]*$/ { next }
+{
+  row = "|"
+  for (i = 1; i &lt;= NF; i++) {
+    cell = $i
+    gsub(/\|/, "\\|", cell)
+    row = row " " cell " |"
+  }
+  print row
+  if (++rows == 1) {
+    sep = "|"
+    for (i = 1; i &lt;= NF; i++) sep = sep " --- |"
+    print sep
+  }
+}
+</string>
+		</dict>
+	</array>
+</dict>
+</plist>

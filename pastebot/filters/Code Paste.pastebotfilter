@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>filterDescription</key>
+	<string>Converts to plain text for a terminal or editor: straight quotes, -- for em and en dashes, ... for ellipses, plain spaces for non-breaking and thin spaces, and no zero-width characters or trailing whitespace.</string>
+	<key>name</key>
+	<string>Code Paste</string>
+	<key>operationDescriptors</key>
+	<array>
+		<dict>
+			<key>className</key>
+			<string>PTHPastebotFilterOperationDescriptorPlainText</string>
+		</dict>
+		<dict>
+			<key>caseSensitive</key>
+			<false/>
+			<key>className</key>
+			<string>PTHPastebotFilterOperationDescriptorFind</string>
+			<key>findString</key>
+			<string>\x{2014}</string>
+			<key>findType</key>
+			<integer>1024</integer>
+			<key>replaceString</key>
+			<string>--</string>
+		</dict>
+		<dict>
+			<key>className</key>
+			<string>PTHPastebotFilterOperationDescriptorSmartPunctuation</string>
+			<key>smartOptions</key>
+			<integer>7</integer>
+			<key>stupefy</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>caseSensitive</key>
+			<false/>
+			<key>className</key>
+			<string>PTHPastebotFilterOperationDescriptorFind</string>
+			<key>findString</key>
+			<string>[\x{00A0}\x{2007}\x{2009}\x{202F}]</string>
+			<key>findType</key>
+			<integer>1024</integer>
+			<key>replaceString</key>
+			<string> </string>
+		</dict>
+		<dict>
+			<key>caseSensitive</key>
+			<false/>
+			<key>className</key>
+			<string>PTHPastebotFilterOperationDescriptorFind</string>
+			<key>findString</key>
+			<string>[\x{200B}-\x{200D}\x{2060}\x{FEFF}]</string>
+			<key>findType</key>
+			<integer>1024</integer>
+			<key>replaceString</key>
+			<string></string>
+		</dict>
+		<dict>
+			<key>caseSensitive</key>
+			<false/>
+			<key>className</key>
+			<string>PTHPastebotFilterOperationDescriptorFind</string>
+			<key>findString</key>
+			<string>(?m)[ \t]+$</string>
+			<key>findType</key>
+			<integer>1024</integer>
+			<key>replaceString</key>
+			<string></string>
+		</dict>
+	</array>
+</dict>
+</plist>

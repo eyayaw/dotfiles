@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>filterDescription</key>
+	<string>Removes leading $, %, &gt;, ❯, and › prompts so commands copied from docs paste clean.</string>
+	<key>name</key>
+	<string>Strip Shell Prompts</string>
+	<key>operationDescriptors</key>
+	<array>
+		<dict>
+			<key>caseSensitive</key>
+			<false/>
+			<key>className</key>
+			<string>PTHPastebotFilterOperationDescriptorFind</string>
+			<key>findString</key>
+			<string>(?m)^[ \t]*[$%❯›&gt;][ \t]+</string>
+			<key>findType</key>
+			<integer>1024</integer>
+			<key>replaceString</key>
+			<string></string>
+		</dict>
+	</array>
+</dict>
+</plist>

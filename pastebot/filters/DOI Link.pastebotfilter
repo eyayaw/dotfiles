@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>filterDescription</key>
+	<string>Pastes a doi.org link for each distinct DOI in the text, one per line. Text without a DOI pastes unchanged.</string>
+	<key>name</key>
+	<string>DOI Link</string>
+	<key>operationDescriptors</key>
+	<array>
+		<dict>
+			<key>className</key>
+			<string>PTHPastebotFilterOperationDescriptorShell</string>
+			<key>scriptString</key>
+			<string>#!/usr/bin/perl -CSD
+local $/;
+my $text = &lt;STDIN&gt;;
+my (%seen, @dois);
+for ($text =~ m!\b(10\.\d{4,9}/[^\s"'&lt;&gt;{}]*[^\s"'&lt;&gt;{}.,;\]])!g) {
+  my $doi = $_;
+  chop $doi while $doi =~ /\)$/ &amp;&amp; ($doi =~ tr/(//) &lt; ($doi =~ tr/)//);  # a closing paren of the prose
+  push @dois, $doi unless $seen{lc $doi}++;
+}
+print @dois ? join("\n", map { "https://doi.org/$_" } @dois) : $text;
+</string>
+		</dict>
+	</array>
+</dict>
+</plist>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>filterDescription</key>
+	<string>Turns one item per line into an R character vector, skipping blank lines.</string>
+	<key>name</key>
+	<string>Lines to R Vector</string>
+	<key>operationDescriptors</key>
+	<array>
+		<dict>
+			<key>className</key>
+			<string>PTHPastebotFilterOperationDescriptorShell</string>
+			<key>scriptString</key>
+			<string>#!/usr/bin/perl -CSD
+my @items = grep { length } map { s/^\s+|\s+$//gr } &lt;STDIN&gt;;
+print "c(", join(", ", map { s/\\/\\\\/gr =~ s/"/\\"/gr =~ s/^/"/r =~ s/$/"/r } @items),
+  ")";
+</string>
+		</dict>
+	</array>
+</dict>
+</plist>

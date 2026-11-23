@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>filterDescription</key>
+	<string>Joins lines broken by a PDF's layout, rejoins a lowercase word hyphenated across a line break, and keeps blank-line paragraph breaks.</string>
+	<key>name</key>
+	<string>Unwrap PDF</string>
+	<key>operationDescriptors</key>
+	<array>
+		<dict>
+			<key>className</key>
+			<string>PTHPastebotFilterOperationDescriptorPlainText</string>
+		</dict>
+		<dict>
+			<key>className</key>
+			<string>PTHPastebotFilterOperationDescriptorShell</string>
+			<key>scriptString</key>
+			<string>#!/usr/bin/perl -CSD
+local $/;
+$_ = &lt;STDIN&gt;;
+s/\r\n?/\n/g;
+s/^\h+//mg;
+s/(\p{Ll})-\h*\n(\p{Ll})/$1$2/g;
+s/([^\n])\n(?=[^\n])/$1 /g;
+s/[ \t]{2,}/ /g;
+print;
+</string>
+		</dict>
+	</array>
+</dict>
+</plist>

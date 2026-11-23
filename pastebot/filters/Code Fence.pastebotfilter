@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>filterDescription</key>
+	<string>Wraps the text in a Markdown code fence.</string>
+	<key>name</key>
+	<string>Code Fence</string>
+	<key>operationDescriptors</key>
+	<array>
+		<dict>
+			<key>className</key>
+			<string>PTHPastebotFilterOperationDescriptorLineQuote</string>
+			<key>eachLine</key>
+			<false/>
+			<key>prefixString</key>
+			<string>```
+</string>
+			<key>suffixString</key>
+			<string>
+```</string>
+		</dict>
+	</array>
+</dict>
+</plist>
