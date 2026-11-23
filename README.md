@@ -64,9 +64,10 @@ For more, check `man stow`.
 
 ## Agents and tools
 
-Claude Code and Codex share one rule file, `agents/AGENTS.md`, which both link as their global
-`AGENTS.md`. The `bin` package puts `relcheck` on `PATH`. Run in a package, it reports the version
-bump the commits since the last tag imply and what the release still needs:
+Claude Code and Codex share one rule file, `agents/AGENTS.md`, linked as `~/.claude/CLAUDE.md`
+and `~/.codex/AGENTS.md`, the files each reads in every session. The `bin` package puts
+`relcheck` on `PATH`. Run in a package, it reports the version bump the commits since the last
+tag imply and what the release still needs:
 
 ```
 release: major bump; 6 commits since v0.3.0: 3 docs, 1 build, 1 refactor, 1 fix
