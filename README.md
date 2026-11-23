@@ -29,7 +29,7 @@ Most of the subdirs (pkgs in gnu Stow lingo) are symlinked into the home dir (-t
 
 ```sh
 cd ~/Developer/dotfiles
-stow -t ~ git ghostty karabiner nvim R rstudio tmux zed zsh tuna claude codex
+stow -t ~ git ghostty karabiner nvim R rstudio tmux zed zsh tuna claude codex rex
 ```
 
 `codex-system/config.toml` holds the hand-written Codex settings. Codex reads it from `/etc/codex`, outside the home dir, so link it by hand:
