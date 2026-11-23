@@ -1,12 +1,12 @@
 # Settings
-export EDITOR=nvim
+export EDITOR="nvim --clean"
 export LC_ALL=en_US.UTF-8
 export LANG=en_US.UTF-8
 export LANGUAGE=en_US
 export BASH_SILENCE_DEPRECATION_WARNING=1
 export HOMEBREW_NO_AUTO_UPDATE=
-export TLDR_AUTO_UPDATE_DISABLED=
 export HOMEBREW_USE_INTERNAL_API=
+export TLDR_AUTO_UPDATE_DISABLED=
 
 # Path definitions
 export PATH="$HOME/.cargo/bin:$PATH"
@@ -26,5 +26,8 @@ export MANPAGER="sh -c 'col -bx | bat -l man -p'"
 # Load secure environment variables from .localrc
 [[ -f ~/.localrc ]] && source ~/.localrc
 
+export JOBRAKE_CACHE_TTL="$((3600 * 24 * 90))" # 90 days in seconds
+
 # LM Studio CLI (lms)
 export PATH="$PATH:$HOME/.lmstudio/bin"
+export CLAUDE_CODE_SUBAGENT_MODEL=opus

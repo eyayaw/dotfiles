@@ -64,7 +64,7 @@ eval "$(zoxide init zsh)"
 # Fastfetch — only on a fresh interactive shell in an allowed terminal.
 # Skip inside herdr (it inherits the outer TERM_PROGRAM, so the allow-list would
 # still match) and skip on `reload`, which re-sources this file in the same shell.
-FASTFETCH_ALLOWED=(ghostty apple_terminal wezterm kitty alacritty)
+FASTFETCH_ALLOWED=(ghostty apple_terminal wezterm kitty alacritty rex)
 term_id=${TERM_PROGRAM:-${TERM}}
 
 if [[ -z $HERDR_PANE_ID && -z $FASTFETCH_SHOWN ]] \

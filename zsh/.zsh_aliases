@@ -37,7 +37,6 @@ alias_fallback vim nvim
 alias reload='. ~/.zshrc'
 alias clc='clear' # as in matlab
 alias untar="tar -zxvf"
-alias mkcd='mkdir_cd(){ mkdir -p "$1"; cd "$1" }; mkdir_cd '
 alias rmrf="rm -rf"
 alias up="cd ../"
 alias c='tr -d '\''\n'\'' | pbcopy'
@@ -105,24 +104,31 @@ alias R="R --no-save --no-restore"
 alias_fallback r radian R
 
 # python
-alias_fallback py3 python3
+alias_fallback py python3
 alias avenv="source .venv/bin/activate || source venv/bin/activate"
 alias dvenv="deactivate"
 
-alias ccyolo="claude --dangerously-skip-permissions"
-# The Artifact tool stays out of normal sessions, where its description costs
-# context in every request. cca starts or resumes a session that has it.
+# The Artifact tool stays out of normal sessions, its description costs us tokens.
+# cca starts or resumes a session that has it.
 export CLAUDE_CODE_DISABLE_ARTIFACT=1
-alias cca="env -u CLAUDE_CODE_DISABLE_ARTIFACT claude"
+alias cc="claude --dangerously-skip-permissions" # yolo it
+alias cca="env -u CLAUDE_CODE_DISABLE_ARTIFACT claude --dangerously-skip-permissions"
 
-# local folders
-alias projects='cd ~/Documents/Projects/'
-alias cnvim='cd ~/.config/nvim/'
-alias dev='cd ~/Developer/'
-alias notes='cd ~/Developer/notes'
+alias cx="codex"
+# Like cc: no sandbox, and the prompt rules in ~/.codex/rules still ask.
+alias cxy='cx -c default_permissions=\":danger-full-access\"'
 
+alias zed='zed --classic'
 
 # Helpful functions
+mkcd() {
+  if [ "$#" -ne 1 ]; then
+    printf 'Usage: mkcd <directory>\n' >&2
+    return 2
+  fi
+  mkdir -p -- "$1" && cd -- "$1"
+}
+
 cleanup() {
   local dir="${1:-.}"
   if command -v fd >/dev/null 2>&1; then
@@ -130,6 +136,26 @@ cleanup() {
   else
     find "$dir" -type f -name '.DS_Store' -print -delete
   fi
+}
+
+# Folder names to keep out of iCloud Drive.
+ICLOUD_IGNORE=(.git node_modules .venv)
+
+# Marks those folders under ~/Documents or a folder you name, and prints each one.
+# Skips a folder with files only in iCloud, since ignoring it could strand them.
+# The attribute is undocumented. Undo: xattr -d 'com.apple.fileprovider.ignore#P' <folder>
+icloud-ignore() {
+  local name dir
+  local -a filter
+  for name in $ICLOUD_IGNORE; do filter+=(-o -name $name); done
+  find ${1:-$HOME/Documents} -type d \( -false $filter \) -prune -print0 |
+    while IFS= read -r -d '' dir; do
+      if [[ -n $(find $dir -flags +dataless -print -quit 2>/dev/null) ]]; then
+        print -r -- "skipped, files still in iCloud: $dir"
+      else
+        xattr -w 'com.apple.fileprovider.ignore#P' 1 $dir && print -r -- $dir
+      fi
+    done
 }
 
 # Publishes GitHub release v$1 (default: the project version) with that version's CHANGELOG.md section as the body.
