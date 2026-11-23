@@ -1,161 +1,314 @@
 #!/usr/bin/env -S uv run --script
 # /// script
-# requires-python = ">=3.14"
+# requires-python = ">=3.15"
 # ///
-"""Say whether the repo in the cwd needs a release, and what the release still needs.
+"""
+Report what has changed toward the next release of the git repo that contains the cwd.
 
-Reads the commits since the last tag, the version in ``pyproject.toml``, the Unreleased section of
-``CHANGELOG.md``, and the public names added or removed under ``src/`` since the tag. Prints one
-line per check. Exit status is 0 even when work is needed; the lines are the answer.
+Prints one line per finding: the commits since the last vX.Y.Z tag, the version in pyproject.toml,
+the Unreleased section of CHANGELOG.md, and whether README.md mentions the public names added under
+src/ since that tag and drops the ones removed. It reports facts and leaves the version to you: the
+exit status is 0 whatever it finds, and 1 only when it cannot run.
 """
 
+import ast
 import re
+import shutil
 import subprocess
 import sys
 import tomllib
 from collections import Counter
-from pathlib import Path
+from pathlib import Path, PurePosixPath
+from typing import NamedTuple
 
-LEVELS = ("major", "minor", "patch")
-BUMP = {"feat": "minor", "fix": "patch", "perf": "patch"}  # commit type -> level; "!" means major
-SUBJECT = re.compile(r"(\w+)(\([^)]*\))?(!)?:")
-BREAKING = re.compile(r"^BREAKING[ -]CHANGE:", re.M)  # the footer form, always uppercase
-VERSION = re.compile(r"(\d+)\.(\d+)\.(\d+)")
-NAME = (  # an unindented def or class, a CLI subcommand, or a CLI flag, on a line with the sign
-    r"^{sign}(?:async\s+)?def\s+([A-Za-z]\w*)|^{sign}class\s+([A-Za-z]\w*)"
-    r"|^{sign}.*add_parser\(\s*[\"'](\S+?)[\"']|^{sign}.*add_argument\(\s*[\"'](--[\w-]+)"
+TAG = re.compile(r"v\d+\.\d+\.\d+")
+# Conventional Commits 1.0.0 (conventionalcommits.org/en/v1.0.0, checked 2026-11-23): a type of
+# letters, an optional scope, "!" for a breaking change, then ": "; or a "BREAKING CHANGE: " or
+# "BREAKING-CHANGE: " footer.
+SUBJECT = re.compile(r"(?P<type>[A-Za-z]+)(?:\([^)]*\))?(?P<bang>!)?: ")
+BREAKING_FOOTER = re.compile(r"^BREAKING[ -]CHANGE: ", re.MULTILINE)
+# Keep a Changelog 1.1.0 (keepachangelog.com/en/1.1.0, checked 2026-11-23): an "## [Unreleased]"
+# heading, its compare link inline here or as an "[unreleased]: …" definition at the bottom.
+UNRELEASED = re.compile(
+    r"^## \[?Unreleased\]?(?P<suffix>[^\n]*)$(?P<body>.*?)(?=^## |\Z)",
+    re.MULTILINE | re.DOTALL | re.IGNORECASE,
 )
-ADDED = re.compile(NAME.format(sign=r"\+"))
-REMOVED = re.compile(NAME.format(sign="-"))
-CODE = re.compile(r"```.*?```|`[^`\n]+`", re.S)  # fenced and inline code spans in Markdown
+COMPARE_BASE = re.compile(r"compare/(?P<base>\S+?)\.\.\.HEAD")
+UNRELEASED_REFERENCE = re.compile(r"^\[unreleased\]:\s*(?P<url>\S+)", re.MULTILINE | re.IGNORECASE)
+ENTRY = re.compile(r"^[-*] ", re.MULTILINE)
+# CommonMark 0.31.2 (spec.commonmark.org/0.31.2, checked 2026-11-23): a fence is 3 or more backticks
+# or tildes indented up to 3 spaces; a backtick fence's info string has no backtick; the block ends
+# at a fence of the same character at least as long, or at the end of the document.
+FENCE = re.compile(r" {0,3}(?P<fence>`{3,}|~{3,})(?P<info>.*)")
+CODE_SPAN = re.compile(r"(?<!`)(?P<ticks>`+)(?!`)(?P<code>.+?)(?<!`)(?P=ticks)(?!`)")
 
 
-def git(*args: str) -> str:
-    return subprocess.run(["git", *args], capture_output=True, text=True, check=True).stdout
+class UnreadableError(Exception):
+    """A file cannot tell what relcheck needs; the message says why."""
 
 
-def commits(rng: str) -> list[tuple[str, str]]:
-    """Return (subject, body) per commit in the range."""
-    records = git("log", "--format=%s%n%b%x00", rng).split("\0")
-    return [(r.lstrip("\n").partition("\n")[0], r.partition("\n")[2]) for r in records if r.strip()]
+class GitError(Exception):
+    """A git command failed; the message names the subcommand and git's error output."""
 
 
-def bump_for(entries: list[tuple[str, str]]) -> str | None:
-    """Return the semver level the conventional commits imply, or None for no release."""
-    wanted = set()
-    for subject, body in entries:
-        if m := SUBJECT.match(subject):
-            breaking = m.group(3) or BREAKING.search(body)
-            wanted.add("major" if breaking else BUMP.get(m.group(1).lower()))
-    return next((level for level in LEVELS if level in wanted), None)
+class Commit(NamedTuple):
+    type: str | None  # None when the subject has no conventional type
+    breaking: bool
 
 
-def parse(version: str) -> tuple[int, int, int] | None:
-    m = VERSION.match(version.lstrip("v"))
-    return (int(m[1]), int(m[2]), int(m[3])) if m else None
+def git(root: Path, *args: str) -> str:
+    """Return the stdout of git run in root, with undecodable bytes replaced; raise GitError."""
+    done = subprocess.run(
+        ["git", "-C", str(root), *args],
+        capture_output=True,
+        encoding="utf-8",
+        errors="replace",
+        check=False,
+    )
+    if done.returncode != 0:
+        raise GitError(f"git {args[0]} failed: {done.stderr.strip() or 'no error output'}")
+    return done.stdout
 
 
-def bumped(version: tuple[int, int, int], level: str) -> tuple[int, int, int]:
-    major, minor, patch = version
-    if level == "major":
-        return (major + 1, 0, 0) if major else (0, minor + 1, 0)
-    return (major, minor + 1, 0) if level == "minor" else (major, minor, patch + 1)
+def read(path: Path) -> str:
+    """Return the file's text, with undecodable bytes replaced; raise UnreadableError."""
+    try:
+        return path.read_text(encoding="utf-8", errors="replace")
+    except OSError as err:
+        raise UnreadableError(f"cannot be read: {err.strerror or err}") from err
 
 
-def dotted(version: tuple[int, int, int]) -> str:
-    return ".".join(map(str, version))
+def plural(n: int, word: str, words: str = "") -> str:
+    return f"{n} {word}" if n == 1 else f"{n} {words or word + 's'}"
 
 
-def names(diff: list[str], pattern: re.Pattern) -> set[str]:
-    return {
-        g
-        for ln in diff
-        if (m := pattern.match(ln))
-        for g in m.groups()
-        if g and not g.startswith("_")
+def last_tag(root: Path) -> str | None:
+    """Return the highest vX.Y.Z tag reachable from HEAD; other tags never count."""
+    tags = git(root, "tag", "--merged", "HEAD", "--sort=-v:refname", "--list", "v*").split()
+    return next((tag for tag in tags if TAG.fullmatch(tag)), None)
+
+
+def commits_since(root: Path, tag: str | None) -> list[Commit]:
+    """Return the non-merge commits after the tag, oldest first."""
+    revisions = f"{tag}..HEAD" if tag else "HEAD"
+    log = git(root, "log", "--no-merges", "--reverse", "--format=%s%x1f%b%x1e", revisions)
+    commits = []
+    # Every record ends in \x1e, so the last piece is the newline after the final record.
+    for record in log.split("\x1e")[:-1]:
+        subject, _, body = record.strip("\n").partition("\x1f")
+        m = SUBJECT.match(subject)
+        breaking = bool(m and m["bang"]) or BREAKING_FOOTER.search(body) is not None
+        commits.append(Commit(m["type"].lower() if m else None, breaking))
+    return commits
+
+
+def release(tag: str | None, commits: list[Commit]) -> str:
+    since = f" since {tag}" if tag else ", no version tag yet"
+    if not commits:
+        return f"nothing{since}"
+    kinds = Counter(c.type or "without a type" for c in commits)
+    line = f"{plural(len(commits), 'commit')}{since}: "
+    line += ", ".join(f"{n} {kind}" for kind, n in kinds.most_common())
+    if breaking := sum(c.breaking for c in commits):
+        line += f"; {breaking} marked breaking"
+    return line
+
+
+def project_version(path: Path) -> str | None:
+    """Return [project] version, or None when it is dynamic; raise UnreadableError."""
+    try:
+        project = tomllib.loads(read(path)).get("project", {})
+    except tomllib.TOMLDecodeError as err:
+        raise UnreadableError(f"does not parse: {err}") from err
+    if not isinstance(project, dict):
+        raise UnreadableError("has a [project] that is not a table")
+    dynamic = project.get("dynamic", [])
+    if isinstance(dynamic, list) and "version" in dynamic:
+        return None
+    current = project.get("version")
+    if not isinstance(current, str) or not current.strip():
+        raise UnreadableError("has no [project] version")
+    return current
+
+
+def version(root: Path, tag: str | None) -> str | None:
+    path = root / "pyproject.toml"
+    if not path.is_file():
+        return None
+    try:
+        current = project_version(path)
+    except UnreadableError as err:
+        return f"pyproject.toml {err}"
+    if current is None:
+        return "pyproject.toml declares it dynamic"
+    if tag is None:
+        suffix = ""
+    elif current == tag.removeprefix("v"):
+        suffix = f", the same as {tag}"
+    else:
+        suffix = f"; the last tag is {tag}"
+    return f"{current} in pyproject.toml{suffix}"
+
+
+def changelog(root: Path, tag: str | None) -> str:
+    path = root / "CHANGELOG.md"
+    if not path.is_file():
+        return "no CHANGELOG.md"
+    try:
+        text = read(path)
+    except UnreadableError as err:
+        return f"CHANGELOG.md {err}"
+    section = UNRELEASED.search(text)
+    if section is None:
+        return "no Unreleased section"
+    line = f"Unreleased has {plural(len(ENTRY.findall(section['body'])), 'entry', 'entries')}"
+    if tag is None or not (problem := compare_problem(text, section["suffix"], tag)):
+        return line
+    return f"{line}; {problem}"
+
+
+def compare_problem(text: str, suffix: str, tag: str) -> str:
+    """Return what is wrong with the Unreleased compare link, or "" when it starts at the tag."""
+    reference = UNRELEASED_REFERENCE.search(text)
+    compare = COMPARE_BASE.search(suffix) or (
+        COMPARE_BASE.search(reference["url"]) if reference else None
+    )
+    if compare is None:
+        return "no compare link for Unreleased"
+    if compare["base"] != tag:
+        return f"its compare link starts at {compare['base']}, not {tag}"
+    return ""
+
+
+def is_dunder(name: str) -> bool:
+    return len(name) > 4 and name.startswith("__") and name.endswith("__")
+
+
+def is_public_module(path: str) -> bool:
+    """Return True for a .py file with no path part that starts with "_" and is not a dunder."""
+    file = PurePosixPath(path)
+    parts = (*file.parent.parts, file.stem)
+    return file.suffix == ".py" and not any(
+        part.startswith("_") and not is_dunder(part) for part in parts
+    )
+
+
+def names_in(module: ast.Module) -> set[str]:
+    """Return the public defs and classes, argparse subcommands, and argparse flags."""
+    names = {
+        node.name
+        for node in module.body
+        if isinstance(node, ast.FunctionDef | ast.AsyncFunctionDef | ast.ClassDef)
+        and not node.name.startswith("_")
     }
+    for node in ast.walk(module):
+        if not (isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)):
+            continue
+        strings = [
+            a.value for a in node.args if isinstance(a, ast.Constant) and isinstance(a.value, str)
+        ]
+        if node.func.attr == "add_parser":
+            names.update(strings[:1])
+        elif node.func.attr == "add_argument":
+            names.update(s for s in strings if s.startswith("--"))
+    return names
 
 
-def release(tag: str | None, entries: list, level: str | None, kinds: Counter) -> list[str]:
-    since = tag or "the start"
-    summary = ", ".join(f"{v} {k}" for k, v in kinds.most_common())
-    if not entries:
-        return [f"release: nothing since {since}"]
-    if level is None:
-        return [f"release: no bump needed; {len(entries)} commits since {since} are {summary}"]
-    return [f"release: {level} bump; {len(entries)} commits since {since}: {summary}"]
+def public_names(root: Path, rev: str) -> tuple[set[str], list[str]]:
+    """Return the public names under src/ at the revision, and the modules that do not parse."""
+    names, unparsed = set(), []
+    listed = git(root, "ls-tree", "-r", "-z", "--name-only", rev, "--", "src")
+    for path in filter(is_public_module, listed.split("\0")):
+        try:
+            module = ast.parse(git(root, "show", f"{rev}:{path}"), filename=path)
+        except SyntaxError:
+            unparsed.append(path)
+            continue
+        names |= names_in(module)
+    return names, unparsed
 
 
-def version(tag: str | None, level: str | None) -> list[str]:
-    pyproject = Path("pyproject.toml")
-    if not pyproject.is_file():
-        return []
-    current = tomllib.loads(pyproject.read_text()).get("project", {}).get("version", "")
-    parsed = parse(current)
-    if parsed is None:
-        return [f"version: {current!r} in pyproject.toml is not major.minor.patch"]
-    base = parse(tag) if tag else None
-    if level and base:
-        target = bumped(base, level)
-        if parsed < target:
-            return [f"version: {current} in pyproject.toml is below {dotted(target)}; bump to it"]
-        return [f"version: {current} in pyproject.toml already meets {dotted(target)}"]
-    return [f"version: {current}"]
+def code_in(markdown: str) -> str:
+    """Return the text of the fenced code blocks, info strings left out, and inline code spans."""
+    code, prose, fence = [], [], None
+    for line in markdown.splitlines():
+        if fence is not None:
+            if re.fullmatch(rf" {{0,3}}{fence[0]}{{{len(fence)},}}[ \t]*", line):
+                fence = None
+            else:
+                code.append(line)
+            continue
+        opening = FENCE.fullmatch(line)
+        if opening and not (opening["fence"][0] == "`" and "`" in opening["info"]):
+            fence = opening["fence"]
+        else:
+            prose.append(line)
+    code.extend(span["code"] for span in CODE_SPAN.finditer("\n".join(prose)))
+    return "\n".join(code)
 
 
-def changelog(level: str | None, kinds: Counter) -> list[str]:
-    changelog = Path("CHANGELOG.md")
-    notable = sum(kinds[k] for k in BUMP)
-    if not changelog.is_file():
-        return ["changelog: no CHANGELOG.md"] if level else []
-    m = re.search(r"^## \[?Unreleased\]?.*?$(.*?)(?=^## |\Z)", changelog.read_text(), re.M | re.S)
-    if m:
-        entries = len(re.findall(r"^- ", m.group(1), re.M))
-        return [f"changelog: Unreleased has {entries} entries for {notable} feat/fix commits"]
-    return [f"changelog: no Unreleased section for {notable} feat/fix commits"] if level else []
-
-
-def readme(tag: str | None) -> list[str]:
-    doc = Path("README.md")
-    if not (tag and Path("src").is_dir() and doc.is_file()):
-        return []
-    diff = git("diff", f"{tag}..HEAD", "--", "src").splitlines()
-    added, removed = names(diff, ADDED), names(diff, REMOVED)
-    added, removed = added - removed, removed - added
-    code = "\n".join(CODE.findall(doc.read_text()))
+def mentions(tag: str, added: set[str], removed: set[str], code: str) -> list[str]:
+    """Return whether the code mentions each added name and none of the removed ones."""
 
     def mentioned(name: str) -> bool:
         return re.search(rf"(?<![\w-]){re.escape(name)}(?![\w-])", code) is not None
 
-    missing = sorted(n for n in added if not mentioned(n))
-    stale = sorted(n for n in removed if mentioned(n))
     lines = []
-    if missing:
-        lines.append(f"readme: new public names not mentioned: {', '.join(missing)}")
-    if stale:
-        lines.append(f"readme: still mentions removed names: {', '.join(stale)}")
-    return lines or [f"readme: covers the {len(added)} public names added since {tag}"]
+    if missing := sorted(n for n in added if not mentioned(n)):
+        lines.append(f"new public names not mentioned: {', '.join(missing)}")
+    if stale := sorted(n for n in removed if mentioned(n)):
+        lines.append(f"still mentions removed names: {', '.join(stale)}")
+    if lines:
+        return lines
+    if not added:
+        return [f"no public names added since {tag}"]
+    if len(added) == 1:
+        return [f"mentions the public name added since {tag}"]
+    return [f"mentions all {len(added)} public names added since {tag}"]
+
+
+def readme(root: Path, tag: str | None) -> list[str]:
+    doc = root / "README.md"
+    if tag is None or not (root / "src").is_dir() or not doc.is_file():
+        return []
+    try:
+        code = code_in(read(doc))
+    except UnreadableError as err:
+        return [f"README.md {err}"]
+    before, unparsed_before = public_names(root, tag)
+    after, unparsed_after = public_names(root, "HEAD")
+    lines = mentions(tag, after - before, before - after, code)
+    for rev, paths in ((tag, unparsed_before), ("HEAD", unparsed_after)):
+        lines.extend(f"could not parse {path} at {rev}; its names are left out" for path in paths)
+    return lines
+
+
+def report(root: Path) -> list[str]:
+    tag = last_tag(root)
+    commits = commits_since(root, tag)
+    lines = [f"release: {release(tag, commits)}"]
+    if (line := version(root, tag)) is not None:
+        lines.append(f"version: {line}")
+    lines.append(f"changelog: {changelog(root, tag)}")
+    lines.extend(f"readme: {line}" for line in readme(root, tag))
+    return lines
 
 
 def main() -> None:
+    if shutil.which("git") is None:
+        sys.exit("relcheck: git is not on PATH; install git")
     try:
-        git("rev-parse", "--show-toplevel")
-    except subprocess.CalledProcessError:
-        sys.exit("relcheck: not in a git repository")
+        root = Path(git(Path.cwd(), "rev-parse", "--show-toplevel").strip())
+    except GitError:
+        sys.exit("relcheck: not in a git repository; run it inside a package's repo")
     try:
-        tag = git("describe", "--tags", "--abbrev=0").strip()
-    except subprocess.CalledProcessError:
-        tag = None
-    entries = commits(f"{tag}..HEAD" if tag else "HEAD")
-    level = bump_for(entries)
-    kinds = Counter(m[1].lower() if (m := SUBJECT.match(s)) else "?" for s, _ in entries)
-    for line in [
-        *release(tag, entries, level, kinds),
-        *version(tag, level),
-        *changelog(level, kinds),
-        *readme(tag),
-    ]:
-        print(line)
+        git(root, "rev-parse", "--verify", "--quiet", "HEAD")
+    except GitError:
+        sys.exit("relcheck: HEAD has no commits yet; commit something first")
+    try:
+        print("\n".join(report(root)))
+    except GitError as err:
+        sys.exit(f"relcheck: {err}")
 
 
 if __name__ == "__main__":

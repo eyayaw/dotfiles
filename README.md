@@ -71,16 +71,16 @@ setup, whose preferences stay out of the repo.
 
 ## Agents and tools
 
-Claude Code and Codex share one rule file, `agents/AGENTS.md`, linked as `~/.claude/CLAUDE.md`
-and `~/.codex/AGENTS.md`, the files each reads in every session. The `bin` package puts
-`relcheck` on `PATH`. Run in a package, it reports the version bump the commits since the last
-tag imply and what the release still needs:
+Claude Code and Codex share one rule file, `agents/AGENTS.md`, linked as `~/.claude/CLAUDE.md` and
+`~/.codex/AGENTS.md`, the files each reads in every session. The `bin` package puts `relcheck` on
+`PATH`. Run anywhere in a package's repo, it counts the commits since the last `vX.Y.Z` tag by type
+and checks `pyproject.toml`, the changelog's Unreleased section, and the README against that tag:
 
 ```
-release: major bump; 6 commits since v0.3.0: 3 docs, 1 build, 1 refactor, 1 fix
-version: 0.3.0 in pyproject.toml still equals v0.3.0; bump to 0.4.0
-changelog: Unreleased has 1 entries for 1 feat/fix commits
-readme: covers the 0 public names added since v0.3.0
+release: 3 commits since v0.37.0: 2 docs, 1 fix
+version: 0.37.0 in pyproject.toml, the same as v0.37.0
+changelog: Unreleased has 3 entries
+readme: new public names not mentioned: site_name
 ```
 
 ## Credits
