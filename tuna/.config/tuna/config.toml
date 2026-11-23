@@ -1,8 +1,12 @@
-schemaVersion = 4
-
 [catalogs]
 searchPriorities = []
 sortOrders = []
+
+    [[catalogs.globalScopes]]
+    catalogIdentifier = 'camera-preview.commands'
+
+        [catalogs.globalScopes.scope]
+        kind = 'none'
 
     [[catalogs.globalScopes]]
     catalogIdentifier = 'tuna.effects'
@@ -16,1157 +20,2879 @@ sortOrders = []
         [catalogs.globalScopes.scope]
         kind = 'none'
 
+    [[catalogs.globalScopes]]
+    catalogIdentifier = 'tuna.window-management'
+
+        [catalogs.globalScopes.scope]
+        kind = 'none'
+
 [[comboMode.bindings]]
 iconPath = 'globe'
 key = 'b'
 label = 'Browse'
 
-    [[comboMode.bindings.children]]
-    iconPath = 'cart'
-    key = 'a'
-    label = 'Amazon'
-    url = 'tuna://run?subject=url:https://amazon.nl&action=tuna.common-actions/open-url'
+    [comboMode.bindings.destination]
+    type = 'group'
 
-    [[comboMode.bindings.children]]
-    iconPath = 'chevron.left.forwardslash.chevron.right'
-    key = 'g'
-    label = 'GitHub'
-
-        [[comboMode.bindings.children.children]]
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'cart'
         key = 'a'
-        label = 'AfroTie'
-        url = 'tuna://run?subject=url:https://github.com/eyayaw/afrotie&action=tuna.common-actions/open-url'
+        label = 'Amazon'
 
-        [[comboMode.bindings.children.children]]
-        key = 'b'
-        label = 'Databrew'
-        url = 'tuna://run?subject=url:https://github.com/eyayaw/databrew&action=tuna.common-actions/open-url'
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
 
-        [[comboMode.bindings.children.children]]
-        key = 'e'
-        label = 'Extractkit'
-        url = 'tuna://run?subject=url:https://github.com/eyayaw/extractkit&action=tuna.common-actions/open-url'
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/open-url'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'url:https://amazon.nl' ]
+                type = 'savedCommand'
 
-        [[comboMode.bindings.children.children]]
-        key = 'f'
-        label = 'Fetchkit'
-        url = 'tuna://run?subject=url:https://github.com/eyayaw/fetchkit&action=tuna.common-actions/open-url'
-
-        [[comboMode.bindings.children.children]]
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'chevron.left.forwardslash.chevron.right'
         key = 'g'
         label = 'GitHub'
-        url = 'tuna://run?subject=url:https://github.com/&action=tuna.common-actions/open-url'
 
-        [[comboMode.bindings.children.children]]
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'group'
+
+                [[comboMode.bindings.destination.bindings.destination.bindings]]
+                key = 'a'
+                label = 'AfroTie'
+
+                    [comboMode.bindings.destination.bindings.destination.bindings.destination]
+                    type = 'command'
+
+                        [comboMode.bindings.destination.bindings.destination.bindings.destination.command]
+                        actionIdentifier = 'tuna.common-actions/open-url'
+                        behavior = 'run'
+                        presentation = 'automatic'
+                        subjectIdentifiers = [ 'url:https://github.com/eyayaw/afrotie' ]
+                        type = 'savedCommand'
+
+                [[comboMode.bindings.destination.bindings.destination.bindings]]
+                key = 'b'
+                label = 'Databrew'
+
+                    [comboMode.bindings.destination.bindings.destination.bindings.destination]
+                    type = 'command'
+
+                        [comboMode.bindings.destination.bindings.destination.bindings.destination.command]
+                        actionIdentifier = 'tuna.common-actions/open-url'
+                        behavior = 'run'
+                        presentation = 'automatic'
+                        subjectIdentifiers = [ 'url:https://github.com/eyayaw/databrew' ]
+                        type = 'savedCommand'
+
+                [[comboMode.bindings.destination.bindings.destination.bindings]]
+                key = 'e'
+                label = 'Extractkit'
+
+                    [comboMode.bindings.destination.bindings.destination.bindings.destination]
+                    type = 'command'
+
+                        [comboMode.bindings.destination.bindings.destination.bindings.destination.command]
+                        actionIdentifier = 'tuna.common-actions/open-url'
+                        behavior = 'run'
+                        presentation = 'automatic'
+                        subjectIdentifiers = [ 'url:https://github.com/eyayaw/extractkit' ]
+                        type = 'savedCommand'
+
+                [[comboMode.bindings.destination.bindings.destination.bindings]]
+                key = 'f'
+                label = 'Fetchkit'
+
+                    [comboMode.bindings.destination.bindings.destination.bindings.destination]
+                    type = 'command'
+
+                        [comboMode.bindings.destination.bindings.destination.bindings.destination.command]
+                        actionIdentifier = 'tuna.common-actions/open-url'
+                        behavior = 'run'
+                        presentation = 'automatic'
+                        subjectIdentifiers = [ 'url:https://github.com/eyayaw/fetchkit' ]
+                        type = 'savedCommand'
+
+                [[comboMode.bindings.destination.bindings.destination.bindings]]
+                key = 'g'
+                label = 'GitHub'
+
+                    [comboMode.bindings.destination.bindings.destination.bindings.destination]
+                    type = 'command'
+
+                        [comboMode.bindings.destination.bindings.destination.bindings.destination.command]
+                        actionIdentifier = 'tuna.common-actions/open-url'
+                        behavior = 'run'
+                        presentation = 'automatic'
+                        subjectIdentifiers = [ 'url:https://github.com/' ]
+                        type = 'savedCommand'
+
+                [[comboMode.bindings.destination.bindings.destination.bindings]]
+                key = 'i'
+                label = 'Itemstore'
+
+                    [comboMode.bindings.destination.bindings.destination.bindings.destination]
+                    type = 'command'
+
+                        [comboMode.bindings.destination.bindings.destination.bindings.destination.command]
+                        actionIdentifier = 'tuna.common-actions/open-url'
+                        behavior = 'run'
+                        presentation = 'automatic'
+                        subjectIdentifiers = [ 'url:https://github.com/eyayaw/itemstore' ]
+                        type = 'savedCommand'
+
+                [[comboMode.bindings.destination.bindings.destination.bindings]]
+                key = 'j'
+                label = 'GitHub Search'
+
+                    [comboMode.bindings.destination.bindings.destination.bindings.destination]
+                    type = 'command'
+
+                        [comboMode.bindings.destination.bindings.destination.bindings.destination.command]
+                        actionIdentifier = 'tuna.common-actions/open-url'
+                        behavior = 'run'
+                        presentation = 'automatic'
+                        subjectIdentifiers = [ 'url:https://github.com/search?s=stars&o=desc' ]
+                        type = 'savedCommand'
+
+                [[comboMode.bindings.destination.bindings.destination.bindings]]
+                key = 'k'
+                label = 'Datakomari'
+
+                    [comboMode.bindings.destination.bindings.destination.bindings.destination]
+                    type = 'command'
+
+                        [comboMode.bindings.destination.bindings.destination.bindings.destination.command]
+                        actionIdentifier = 'tuna.common-actions/open-url'
+                        behavior = 'run'
+                        presentation = 'automatic'
+                        subjectIdentifiers = [ 'url:https://github.com/datakomari' ]
+                        type = 'savedCommand'
+
+                [[comboMode.bindings.destination.bindings.destination.bindings]]
+                key = 'r'
+                label = 'Repos'
+
+                    [comboMode.bindings.destination.bindings.destination.bindings.destination]
+                    type = 'command'
+
+                        [comboMode.bindings.destination.bindings.destination.bindings.destination.command]
+                        actionIdentifier = 'tuna.common-actions/open-url'
+                        behavior = 'run'
+                        presentation = 'automatic'
+                        subjectIdentifiers = [ 'url:https://github.com/eyayaw?tab=repositories' ]
+                        type = 'savedCommand'
+
+                [[comboMode.bindings.destination.bindings.destination.bindings]]
+                iconPath = 'book.closed'
+                key = 't'
+                label = 'Dissertation'
+
+                    [comboMode.bindings.destination.bindings.destination.bindings.destination]
+                    type = 'group'
+
+                        [[comboMode.bindings.destination.bindings.destination.bindings.destination.bindings]]
+                        key = 'c'
+                        label = 'de-donut-effect'
+
+                            [comboMode.bindings.destination.bindings.destination.bindings.destination.bindings.destination]
+                            type = 'url'
+                            url = 'https://github.com/eyayaw/de-donut-effect'
+
+                        [[comboMode.bindings.destination.bindings.destination.bindings.destination.bindings]]
+                        key = 'e'
+                        label = 'Elasticity'
+
+                            [comboMode.bindings.destination.bindings.destination.bindings.destination.bindings.destination]
+                            type = 'url'
+                            url = 'https://github.com/eyayaw/housing-supply-elasticity-in-germany'
+
+                        [[comboMode.bindings.destination.bindings.destination.bindings.destination.bindings]]
+                        key = 'g'
+                        label = 'Addis rent gradient'
+
+                            [comboMode.bindings.destination.bindings.destination.bindings.destination.bindings.destination]
+                            type = 'url'
+                            url = 'https://github.com/eyayaw/the-monocentric-city-gradients-addis-ababa'
+
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'antenna.radiowaves.left.and.right'
         key = 'i'
-        label = 'Itemstore'
-        url = 'tuna://run?subject=url:https://github.com/eyayaw/itemstore&action=tuna.common-actions/open-url'
+        label = 'Inoreader'
 
-        [[comboMode.bindings.children.children]]
-        key = 'j'
-        label = 'GitHub Search'
-        url = 'tuna://run?subject=url:https://github.com/search?s=stars%26o=desc&action=tuna.common-actions/open-url'
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
 
-        [[comboMode.bindings.children.children]]
-        key = 'k'
-        label = 'Datakomari'
-        url = 'tuna://run?subject=url:https://github.com/datakomari&action=tuna.common-actions/open-url'
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/open-url'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'url:https://inoreader.com/all_articles' ]
+                type = 'savedCommand'
 
-        [[comboMode.bindings.children.children]]
-        key = 'r'
-        label = 'Repos'
-        url = 'tuna://run?subject=url:https://github.com/eyayaw?tab=repositories&action=tuna.common-actions/open-url'
-
-    [[comboMode.bindings.children]]
-    iconPath = 'antenna.radiowaves.left.and.right'
-    key = 'i'
-    label = 'Inoreader'
-    url = 'tuna://run?subject=url:https://inoreader.com/all_articles&action=tuna.common-actions/open-url'
-
-    [[comboMode.bindings.children]]
-    iconPath = 'link'
-    key = 'l'
-    label = 'Smart Links'
-
-        [[comboMode.bindings.children.children]]
-        key = '3'
-        label = 'Python Docs'
-        url = 'tuna://run?subject=tuna.smart-links/Python%20Docs&action=tuna.smart-links.actions/open-smart-link'
-
-        [[comboMode.bindings.children.children]]
-        key = 'a'
-        label = 'HN Search'
-        url = 'tuna://run?subject=tuna.smart-links/HN%20Search&action=tuna.smart-links.actions/open-smart-link'
-
-        [[comboMode.bindings.children.children]]
-        key = 'b'
-        label = 'BookMatch'
-        url = 'tuna://run?subject=tuna.smart-links/BookMatch&action=tuna.smart-links.actions/open-smart-link'
-
-        [[comboMode.bindings.children.children]]
-        key = 'c'
-        label = 'Translate Clipboard'
-        url = 'tuna://run?subject=tuna.smart-links/Google%20Translate&action=tuna.smart-links.actions/open-smart-link'
-
-        [[comboMode.bindings.children.children]]
-        key = 'd'
-        label = 'DuckDuckGo'
-        url = 'tuna://run?subject=tuna.smart-links/DuckDuckGo&action=tuna.smart-links.actions/open-smart-link'
-
-        [[comboMode.bindings.children.children]]
-        key = 'e'
-        label = 'RDocumentation'
-        url = 'tuna://run?subject=tuna.smart-links/RDocumentation&action=tuna.smart-links.actions/open-smart-link'
-
-        [[comboMode.bindings.children.children]]
-        key = 'f'
-        label = 'Forvo'
-        url = 'tuna://run?subject=tuna.smart-links/Forvo&action=tuna.smart-links.actions/open-smart-link'
-
-        [[comboMode.bindings.children.children]]
-        key = 'g'
-        label = 'Google'
-        url = 'tuna://run?subject=tuna.smart-links/Google%20Search&action=tuna.smart-links.actions/open-smart-link'
-
-        [[comboMode.bindings.children.children]]
-        key = 'h'
-        label = 'GitHub Search'
-        url = 'tuna://run?subject=tuna.smart-links/GitHub%20Search&action=tuna.smart-links.actions/open-smart-link'
-
-        [[comboMode.bindings.children.children]]
-        key = 'i'
-        label = 'IDEAS'
-        url = 'tuna://run?subject=tuna.smart-links/IDEAS&action=tuna.smart-links.actions/open-smart-link'
-
-        [[comboMode.bindings.children.children]]
-        key = 'k'
-        label = 'Kagi'
-        url = 'tuna://run?subject=tuna.smart-links/Kagi&action=tuna.smart-links.actions/open-smart-link'
-
-        [[comboMode.bindings.children.children]]
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'link'
         key = 'l'
-        label = 'DeepL'
-        url = 'tuna://run?subject=tuna.smart-links/DeepL&action=tuna.smart-links.actions/open-smart-link'
+        label = 'Smart Links'
 
-        [[comboMode.bindings.children.children]]
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'group'
+
+                [[comboMode.bindings.destination.bindings.destination.bindings]]
+                key = '3'
+                label = 'Python Docs'
+
+                    [comboMode.bindings.destination.bindings.destination.bindings.destination]
+                    type = 'command'
+
+                        [comboMode.bindings.destination.bindings.destination.bindings.destination.command]
+                        behavior = 'stage'
+                        presentation = 'automatic'
+                        subjectIdentifiers = [ 'tuna.smart-links/Python Docs' ]
+                        type = 'savedCommand'
+
+                [[comboMode.bindings.destination.bindings.destination.bindings]]
+                key = 'a'
+                label = 'HN Search'
+
+                    [comboMode.bindings.destination.bindings.destination.bindings.destination]
+                    type = 'command'
+
+                        [comboMode.bindings.destination.bindings.destination.bindings.destination.command]
+                        behavior = 'stage'
+                        presentation = 'automatic'
+                        subjectIdentifiers = [ 'tuna.smart-links/HN Search' ]
+                        type = 'savedCommand'
+
+                [[comboMode.bindings.destination.bindings.destination.bindings]]
+                key = 'b'
+                label = 'BookMatch'
+
+                    [comboMode.bindings.destination.bindings.destination.bindings.destination]
+                    type = 'command'
+
+                        [comboMode.bindings.destination.bindings.destination.bindings.destination.command]
+                        behavior = 'stage'
+                        presentation = 'automatic'
+                        subjectIdentifiers = [ 'tuna.smart-links/BookMatch' ]
+                        type = 'savedCommand'
+
+                [[comboMode.bindings.destination.bindings.destination.bindings]]
+                key = 'c'
+                label = 'Translate Clipboard'
+
+                    [comboMode.bindings.destination.bindings.destination.bindings.destination]
+                    type = 'command'
+
+                        [comboMode.bindings.destination.bindings.destination.bindings.destination.command]
+                        behavior = 'stage'
+                        presentation = 'automatic'
+                        subjectIdentifiers = [ 'tuna.smart-links/Google Translate' ]
+                        type = 'savedCommand'
+
+                [[comboMode.bindings.destination.bindings.destination.bindings]]
+                key = 'd'
+                label = 'DuckDuckGo'
+
+                    [comboMode.bindings.destination.bindings.destination.bindings.destination]
+                    type = 'command'
+
+                        [comboMode.bindings.destination.bindings.destination.bindings.destination.command]
+                        behavior = 'stage'
+                        presentation = 'automatic'
+                        subjectIdentifiers = [ 'tuna.smart-links/DuckDuckGo' ]
+                        type = 'savedCommand'
+
+                [[comboMode.bindings.destination.bindings.destination.bindings]]
+                key = 'e'
+                label = 'RDocumentation'
+
+                    [comboMode.bindings.destination.bindings.destination.bindings.destination]
+                    type = 'command'
+
+                        [comboMode.bindings.destination.bindings.destination.bindings.destination.command]
+                        behavior = 'stage'
+                        presentation = 'automatic'
+                        subjectIdentifiers = [ 'tuna.smart-links/RDocumentation' ]
+                        type = 'savedCommand'
+
+                [[comboMode.bindings.destination.bindings.destination.bindings]]
+                key = 'f'
+                label = 'Forvo'
+
+                    [comboMode.bindings.destination.bindings.destination.bindings.destination]
+                    type = 'command'
+
+                        [comboMode.bindings.destination.bindings.destination.bindings.destination.command]
+                        behavior = 'stage'
+                        presentation = 'automatic'
+                        subjectIdentifiers = [ 'tuna.smart-links/Forvo' ]
+                        type = 'savedCommand'
+
+                [[comboMode.bindings.destination.bindings.destination.bindings]]
+                key = 'g'
+                label = 'Google'
+
+                    [comboMode.bindings.destination.bindings.destination.bindings.destination]
+                    type = 'command'
+
+                        [comboMode.bindings.destination.bindings.destination.bindings.destination.command]
+                        behavior = 'stage'
+                        presentation = 'automatic'
+                        subjectIdentifiers = [ 'tuna.smart-links/Google Search' ]
+                        type = 'savedCommand'
+
+                [[comboMode.bindings.destination.bindings.destination.bindings]]
+                key = 'h'
+                label = 'GitHub Search'
+
+                    [comboMode.bindings.destination.bindings.destination.bindings.destination]
+                    type = 'command'
+
+                        [comboMode.bindings.destination.bindings.destination.bindings.destination.command]
+                        behavior = 'stage'
+                        presentation = 'automatic'
+                        subjectIdentifiers = [ 'tuna.smart-links/GitHub Search' ]
+                        type = 'savedCommand'
+
+                [[comboMode.bindings.destination.bindings.destination.bindings]]
+                key = 'i'
+                label = 'IDEAS'
+
+                    [comboMode.bindings.destination.bindings.destination.bindings.destination]
+                    type = 'command'
+
+                        [comboMode.bindings.destination.bindings.destination.bindings.destination.command]
+                        behavior = 'stage'
+                        presentation = 'automatic'
+                        subjectIdentifiers = [ 'tuna.smart-links/IDEAS' ]
+                        type = 'savedCommand'
+
+                [[comboMode.bindings.destination.bindings.destination.bindings]]
+                key = 'k'
+                label = 'Kagi'
+
+                    [comboMode.bindings.destination.bindings.destination.bindings.destination]
+                    type = 'command'
+
+                        [comboMode.bindings.destination.bindings.destination.bindings.destination.command]
+                        behavior = 'stage'
+                        presentation = 'automatic'
+                        subjectIdentifiers = [ 'tuna.smart-links/Kagi' ]
+                        type = 'savedCommand'
+
+                [[comboMode.bindings.destination.bindings.destination.bindings]]
+                key = 'l'
+                label = 'DeepL'
+
+                    [comboMode.bindings.destination.bindings.destination.bindings.destination]
+                    type = 'command'
+
+                        [comboMode.bindings.destination.bindings.destination.bindings.destination.command]
+                        behavior = 'stage'
+                        presentation = 'automatic'
+                        subjectIdentifiers = [ 'tuna.smart-links/DeepL' ]
+                        type = 'savedCommand'
+
+                [[comboMode.bindings.destination.bindings.destination.bindings]]
+                key = 'm'
+                label = 'Marktplaats'
+
+                    [comboMode.bindings.destination.bindings.destination.bindings.destination]
+                    type = 'command'
+
+                        [comboMode.bindings.destination.bindings.destination.bindings.destination.command]
+                        behavior = 'stage'
+                        presentation = 'automatic'
+                        subjectIdentifiers = [ 'tuna.smart-links/Marktplaats' ]
+                        type = 'savedCommand'
+
+                [[comboMode.bindings.destination.bindings.destination.bindings]]
+                key = 'n'
+                label = 'Van Dale'
+
+                    [comboMode.bindings.destination.bindings.destination.bindings.destination]
+                    type = 'command'
+
+                        [comboMode.bindings.destination.bindings.destination.bindings.destination.command]
+                        behavior = 'stage'
+                        presentation = 'automatic'
+                        subjectIdentifiers = [ 'tuna.smart-links/Van Dale' ]
+                        type = 'savedCommand'
+
+                [[comboMode.bindings.destination.bindings.destination.bindings]]
+                key = 'o'
+                label = 'Stack Overflow'
+
+                    [comboMode.bindings.destination.bindings.destination.bindings.destination]
+                    type = 'command'
+
+                        [comboMode.bindings.destination.bindings.destination.bindings.destination.command]
+                        behavior = 'stage'
+                        presentation = 'automatic'
+                        subjectIdentifiers = [ 'tuna.smart-links/Stack Overflow' ]
+                        type = 'savedCommand'
+
+                [[comboMode.bindings.destination.bindings.destination.bindings]]
+                key = 'p'
+                label = 'Google Scholar'
+
+                    [comboMode.bindings.destination.bindings.destination.bindings.destination]
+                    type = 'command'
+
+                        [comboMode.bindings.destination.bindings.destination.bindings.destination.command]
+                        behavior = 'stage'
+                        presentation = 'automatic'
+                        subjectIdentifiers = [ 'tuna.smart-links/Google Scholar' ]
+                        type = 'savedCommand'
+
+                [[comboMode.bindings.destination.bindings.destination.bindings]]
+                key = 'r'
+                label = 'Brave'
+
+                    [comboMode.bindings.destination.bindings.destination.bindings.destination]
+                    type = 'command'
+
+                        [comboMode.bindings.destination.bindings.destination.bindings.destination.command]
+                        behavior = 'stage'
+                        presentation = 'automatic'
+                        subjectIdentifiers = [ 'tuna.smart-links/Brave' ]
+                        type = 'savedCommand'
+
+                [[comboMode.bindings.destination.bindings.destination.bindings]]
+                key = 's'
+                label = 'Scihub'
+
+                    [comboMode.bindings.destination.bindings.destination.bindings.destination]
+                    type = 'command'
+
+                        [comboMode.bindings.destination.bindings.destination.bindings.destination.command]
+                        behavior = 'stage'
+                        presentation = 'automatic'
+                        subjectIdentifiers = [ 'tuna.smart-links/Scihub' ]
+                        type = 'savedCommand'
+
+                [[comboMode.bindings.destination.bindings.destination.bindings]]
+                iconPath = 'character.bubble'
+                key = 't'
+                label = 'Translate'
+
+                    [comboMode.bindings.destination.bindings.destination.bindings.destination]
+                    type = 'command'
+
+                        [comboMode.bindings.destination.bindings.destination.bindings.destination.command]
+                        behavior = 'stage'
+                        presentation = 'automatic'
+                        subjectIdentifiers = [ 'tuna.smart-links/Google Translate Input' ]
+                        type = 'savedCommand'
+
+                [[comboMode.bindings.destination.bindings.destination.bindings]]
+                key = 'u'
+                label = 'YouGlish'
+
+                    [comboMode.bindings.destination.bindings.destination.bindings.destination]
+                    type = 'command'
+
+                        [comboMode.bindings.destination.bindings.destination.bindings.destination.command]
+                        behavior = 'stage'
+                        presentation = 'automatic'
+                        subjectIdentifiers = [ 'tuna.smart-links/YouGlish' ]
+                        type = 'savedCommand'
+
+                [[comboMode.bindings.destination.bindings.destination.bindings]]
+                key = 'v'
+                label = 'Scihub Clipboard'
+
+                    [comboMode.bindings.destination.bindings.destination.bindings.destination]
+                    type = 'command'
+
+                        [comboMode.bindings.destination.bindings.destination.bindings.destination.command]
+                        behavior = 'stage'
+                        presentation = 'automatic'
+                        subjectIdentifiers = [ 'tuna.smart-links/Scihub Clipboard' ]
+                        type = 'savedCommand'
+
+                [[comboMode.bindings.destination.bindings.destination.bindings]]
+                key = 'w'
+                label = 'Wikipedia'
+
+                    [comboMode.bindings.destination.bindings.destination.bindings.destination]
+                    type = 'command'
+
+                        [comboMode.bindings.destination.bindings.destination.bindings.destination.command]
+                        behavior = 'stage'
+                        presentation = 'automatic'
+                        subjectIdentifiers = [ 'tuna.smart-links/Wikipedia' ]
+                        type = 'savedCommand'
+
+                [[comboMode.bindings.destination.bindings.destination.bindings]]
+                iconPath = 'play.rectangle.fill'
+                key = 'y'
+                label = 'YouTube'
+
+                    [comboMode.bindings.destination.bindings.destination.bindings.destination]
+                    type = 'command'
+
+                        [comboMode.bindings.destination.bindings.destination.bindings.destination.command]
+                        behavior = 'stage'
+                        presentation = 'automatic'
+                        subjectIdentifiers = [ 'tuna.smart-links/YouTube' ]
+                        type = 'savedCommand'
+
+                [[comboMode.bindings.destination.bindings.destination.bindings]]
+                key = 'z'
+                label = 'DOI Clipboard'
+
+                    [comboMode.bindings.destination.bindings.destination.bindings.destination]
+                    type = 'command'
+
+                        [comboMode.bindings.destination.bindings.destination.bindings.destination.command]
+                        behavior = 'stage'
+                        presentation = 'automatic'
+                        subjectIdentifiers = [ 'tuna.smart-links/DOI Clipboard' ]
+                        type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'envelope'
         key = 'm'
-        label = 'Marktplaats'
-        url = 'tuna://run?subject=tuna.smart-links/Marktplaats&action=tuna.smart-links.actions/open-smart-link'
+        label = 'Gmail'
 
-        [[comboMode.bindings.children.children]]
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/open-url'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'url:https://mail.google.com' ]
+                type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'newspaper'
         key = 'n'
-        label = 'Van Dale'
-        url = 'tuna://run?subject=tuna.smart-links/Van%20Dale&action=tuna.smart-links.actions/open-smart-link'
+        label = 'News'
 
-        [[comboMode.bindings.children.children]]
-        key = 'o'
-        label = 'Stack Overflow'
-        url = 'tuna://run?subject=tuna.smart-links/Stack%20Overflow&action=tuna.smart-links.actions/open-smart-link'
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'group'
 
-        [[comboMode.bindings.children.children]]
-        key = 'p'
-        label = 'Google Scholar'
-        url = 'tuna://run?subject=tuna.smart-links/Google%20Scholar&action=tuna.smart-links.actions/open-smart-link'
+                [[comboMode.bindings.destination.bindings.destination.bindings]]
+                key = 'd'
+                label = 'data.table NEWS'
 
-        [[comboMode.bindings.children.children]]
-        key = 'r'
-        label = 'Brave'
-        url = 'tuna://run?subject=tuna.smart-links/Brave&action=tuna.smart-links.actions/open-smart-link'
+                    [comboMode.bindings.destination.bindings.destination.bindings.destination]
+                    type = 'command'
 
-        [[comboMode.bindings.children.children]]
-        key = 's'
-        label = 'Scihub'
-        url = 'tuna://run?subject=tuna.smart-links/Scihub&action=tuna.smart-links.actions/open-smart-link'
+                        [comboMode.bindings.destination.bindings.destination.bindings.destination.command]
+                        actionIdentifier = 'tuna.common-actions/open-url'
+                        behavior = 'run'
+                        presentation = 'automatic'
+                        subjectIdentifiers = [ 'url:https://github.com/Rdatatable/data.table/blob/master/NEWS.md' ]
+                        type = 'savedCommand'
 
-        [[comboMode.bindings.children.children]]
+                [[comboMode.bindings.destination.bindings.destination.bindings]]
+                key = 'h'
+                label = 'Hacker News'
+
+                    [comboMode.bindings.destination.bindings.destination.bindings.destination]
+                    type = 'command'
+
+                        [comboMode.bindings.destination.bindings.destination.bindings.destination.command]
+                        actionIdentifier = 'tuna.common-actions/open-url'
+                        behavior = 'run'
+                        presentation = 'automatic'
+                        subjectIdentifiers = [ 'url:https://news.ycombinator.com' ]
+                        type = 'savedCommand'
+
+                [[comboMode.bindings.destination.bindings.destination.bindings]]
+                key = 'p'
+                label = 'Python News'
+
+                    [comboMode.bindings.destination.bindings.destination.bindings.destination]
+                    type = 'command'
+
+                        [comboMode.bindings.destination.bindings.destination.bindings.destination.command]
+                        actionIdentifier = 'tuna.common-actions/open-url'
+                        behavior = 'run'
+                        presentation = 'automatic'
+                        subjectIdentifiers = [ 'url:https://docs.python.org/dev/whatsnew/' ]
+                        type = 'savedCommand'
+
+                [[comboMode.bindings.destination.bindings.destination.bindings]]
+                key = 'r'
+                label = 'R NEWS'
+
+                    [comboMode.bindings.destination.bindings.destination.bindings.destination]
+                    type = 'command'
+
+                        [comboMode.bindings.destination.bindings.destination.bindings.destination.command]
+                        actionIdentifier = 'tuna.common-actions/open-url'
+                        behavior = 'run'
+                        presentation = 'automatic'
+                        subjectIdentifiers = [ 'url:https://stat.ethz.ch/R-manual/R-devel/doc/html/NEWS.html' ]
+                        type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'sportscourt'
+        key = 'h'
+        label = 'My website'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'url'
+            url = 'https://eyayaw.com'
+
+        [[comboMode.bindings.destination.bindings]]
         iconPath = 'character.bubble'
         key = 't'
-        label = 'Translate'
-        url = 'tuna://run?subject=tuna.smart-links/Google%20Translate%20Input&action=tuna.smart-links.actions/open-smart-link'
+        label = 'Google Translate'
 
-        [[comboMode.bindings.children.children]]
-        key = 'u'
-        label = 'YouGlish'
-        url = 'tuna://run?subject=tuna.smart-links/YouGlish&action=tuna.smart-links.actions/open-smart-link'
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
 
-        [[comboMode.bindings.children.children]]
-        key = 'v'
-        label = 'Scihub Clipboard'
-        url = 'tuna://run?subject=tuna.smart-links/Scihub%20Clipboard&action=tuna.smart-links.actions/open-smart-link'
-
-        [[comboMode.bindings.children.children]]
-        key = 'w'
-        label = 'Wikipedia'
-        url = 'tuna://run?subject=tuna.smart-links/Wikipedia&action=tuna.smart-links.actions/open-smart-link'
-
-        [[comboMode.bindings.children.children]]
-        iconPath = 'play.rectangle.fill'
-        key = 'y'
-        label = 'YouTube'
-        url = 'tuna://run?subject=tuna.smart-links/YouTube&action=tuna.smart-links.actions/open-smart-link'
-
-        [[comboMode.bindings.children.children]]
-        key = 'z'
-        label = 'DOI Clipboard'
-        url = 'tuna://run?subject=tuna.smart-links/DOI%20Clipboard&action=tuna.smart-links.actions/open-smart-link'
-
-    [[comboMode.bindings.children]]
-    iconPath = 'envelope'
-    key = 'm'
-    label = 'Gmail'
-    url = 'tuna://run?subject=url:https://mail.google.com&action=tuna.common-actions/open-url'
-
-    [[comboMode.bindings.children]]
-    iconPath = 'newspaper'
-    key = 'n'
-    label = 'News'
-
-        [[comboMode.bindings.children.children]]
-        key = 'd'
-        label = 'data.table NEWS'
-        url = 'tuna://run?subject=url:https://github.com/Rdatatable/data.table/blob/master/NEWS.md&action=tuna.common-actions/open-url'
-
-        [[comboMode.bindings.children.children]]
-        key = 'h'
-        label = 'Hacker News'
-        url = 'tuna://run?subject=url:https://news.ycombinator.com&action=tuna.common-actions/open-url'
-
-        [[comboMode.bindings.children.children]]
-        key = 'p'
-        label = 'Python News'
-        url = 'tuna://run?subject=url:https://docs.python.org/dev/whatsnew/&action=tuna.common-actions/open-url'
-
-        [[comboMode.bindings.children.children]]
-        key = 'r'
-        label = 'R NEWS'
-        url = 'tuna://run?subject=url:https://stat.ethz.ch/R-manual/R-devel/doc/html/NEWS.html&action=tuna.common-actions/open-url'
-
-    [[comboMode.bindings.children]]
-    iconPath = 'sportscourt'
-    key = 's'
-    label = 'Streamed.su'
-    url = 'tuna://run?subject=url:https://streamed.pk&action=tuna.common-actions/open-url'
-
-    [[comboMode.bindings.children]]
-    iconPath = 'character.bubble'
-    key = 't'
-    label = 'Google Translate'
-    url = 'tuna://run?subject=url:https://translate.google.com/?langpair=auto%257Cauto%26sl=auto%26tl=en&action=tuna.common-actions/open-url'
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/open-url'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'url:https://translate.google.com/?langpair=auto%7Cauto&sl=auto&tl=en' ]
+                type = 'savedCommand'
 
 [[comboMode.bindings]]
 iconPath = '/Applications/Shottr.app'
-key = 'c'
+key = 'k'
 label = 'Screenshot'
 
-    [[comboMode.bindings.children]]
-    iconPath = 'display'
-    key = 'f'
-    label = 'Fullscreen'
-    url = 'tuna://run?subject=url:shottr://grab/fullscreen&action=tuna.common-actions/open-url'
+    [comboMode.bindings.destination]
+    type = 'group'
 
-    [[comboMode.bindings.children]]
-    iconPath = 'rectangle.dashed'
-    key = 'k'
-    label = 'Area'
-    url = 'tuna://run?subject=url:shottr://grab/area&action=tuna.common-actions/open-url'
-
-    [[comboMode.bindings.children]]
-    iconPath = 'ellipsis'
-    key = 'm'
-    label = 'More'
-
-        [[comboMode.bindings.children.children]]
-        iconPath = 'plus.rectangle.on.rectangle'
-        key = 'a'
-        label = 'Append Capture'
-        url = 'tuna://run?subject=url:shottr://grab/append&action=tuna.common-actions/open-url'
-
-        [[comboMode.bindings.children.children]]
-        iconPath = 'doc.on.clipboard'
-        key = 'c'
-        label = 'Clipboard to Editor'
-        url = 'tuna://run?subject=url:shottr://load/clipboard&action=tuna.common-actions/open-url'
-
-        [[comboMode.bindings.children.children]]
-        iconPath = 'timer'
-        key = 'd'
-        label = 'Delayed Capture'
-        url = 'tuna://run?subject=url:shottr://grab/delayed&action=tuna.common-actions/open-url'
-
-        [[comboMode.bindings.children.children]]
-        iconPath = 'doc'
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'display'
         key = 'f'
-        label = 'Open File in Editor'
-        url = 'tuna://run?subject=url:shottr://load/file&action=tuna.common-actions/open-url'
+        label = 'Fullscreen'
 
-        [[comboMode.bindings.children.children]]
-        iconPath = 'folder'
-        key = 'h'
-        label = 'Screenshots Folder'
-        url = 'tuna://run?subject=path:/Users/eyayaw/Library/Mobile%20Documents/com~apple~CloudDocs/Media/Screenshots/Shottr&action=tuna.common-actions/open'
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
 
-        [[comboMode.bindings.children.children]]
-        iconPath = '/Applications/Shottr.app'
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/open-url'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'url:shottr://grab/fullscreen' ]
+                type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'rectangle.dashed'
+        key = 'k'
+        label = 'Area'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/open-url'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'url:shottr://grab/area' ]
+                type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'ellipsis'
+        key = 'm'
+        label = 'More'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'group'
+
+                [[comboMode.bindings.destination.bindings.destination.bindings]]
+                iconPath = 'plus.rectangle.on.rectangle'
+                key = 'a'
+                label = 'Append Capture'
+
+                    [comboMode.bindings.destination.bindings.destination.bindings.destination]
+                    type = 'command'
+
+                        [comboMode.bindings.destination.bindings.destination.bindings.destination.command]
+                        actionIdentifier = 'tuna.common-actions/open-url'
+                        behavior = 'run'
+                        presentation = 'automatic'
+                        subjectIdentifiers = [ 'url:shottr://grab/append' ]
+                        type = 'savedCommand'
+
+                [[comboMode.bindings.destination.bindings.destination.bindings]]
+                iconPath = 'doc.on.clipboard'
+                key = 'c'
+                label = 'Clipboard to Editor'
+
+                    [comboMode.bindings.destination.bindings.destination.bindings.destination]
+                    type = 'command'
+
+                        [comboMode.bindings.destination.bindings.destination.bindings.destination.command]
+                        actionIdentifier = 'tuna.common-actions/open-url'
+                        behavior = 'run'
+                        presentation = 'automatic'
+                        subjectIdentifiers = [ 'url:shottr://load/clipboard' ]
+                        type = 'savedCommand'
+
+                [[comboMode.bindings.destination.bindings.destination.bindings]]
+                iconPath = 'timer'
+                key = 'd'
+                label = 'Delayed Capture'
+
+                    [comboMode.bindings.destination.bindings.destination.bindings.destination]
+                    type = 'command'
+
+                        [comboMode.bindings.destination.bindings.destination.bindings.destination.command]
+                        actionIdentifier = 'tuna.common-actions/open-url'
+                        behavior = 'run'
+                        presentation = 'automatic'
+                        subjectIdentifiers = [ 'url:shottr://grab/delayed' ]
+                        type = 'savedCommand'
+
+                [[comboMode.bindings.destination.bindings.destination.bindings]]
+                iconPath = 'doc'
+                key = 'f'
+                label = 'Open File in Editor'
+
+                    [comboMode.bindings.destination.bindings.destination.bindings.destination]
+                    type = 'command'
+
+                        [comboMode.bindings.destination.bindings.destination.bindings.destination.command]
+                        actionIdentifier = 'tuna.common-actions/open-url'
+                        behavior = 'run'
+                        presentation = 'automatic'
+                        subjectIdentifiers = [ 'url:shottr://load/file' ]
+                        type = 'savedCommand'
+
+                [[comboMode.bindings.destination.bindings.destination.bindings]]
+                iconPath = 'folder'
+                key = 'h'
+                label = 'Screenshots Folder'
+
+                    [comboMode.bindings.destination.bindings.destination.bindings.destination]
+                    type = 'command'
+
+                        [comboMode.bindings.destination.bindings.destination.bindings.destination.command]
+                        actionIdentifier = 'tuna.common-actions/open'
+                        behavior = 'run'
+                        presentation = 'automatic'
+                        subjectIdentifiers = [ 'path:/Users/eyayaw/Library/Mobile Documents/com~apple~CloudDocs/Media/Screenshots/Shottr' ]
+                        type = 'savedCommand'
+
+                [[comboMode.bindings.destination.bindings.destination.bindings]]
+                iconPath = '/Applications/Shottr.app'
+                key = 'o'
+                label = 'Show Shottr'
+
+                    [comboMode.bindings.destination.bindings.destination.bindings.destination]
+                    type = 'command'
+
+                        [comboMode.bindings.destination.bindings.destination.bindings.destination.command]
+                        actionIdentifier = 'tuna.common-actions/open-url'
+                        behavior = 'run'
+                        presentation = 'automatic'
+                        subjectIdentifiers = [ 'url:shottr://show' ]
+                        type = 'savedCommand'
+
+                [[comboMode.bindings.destination.bindings.destination.bindings]]
+                iconPath = 'arrow.up'
+                key = 'r'
+                label = 'Scrolling Up'
+
+                    [comboMode.bindings.destination.bindings.destination.bindings.destination]
+                    type = 'command'
+
+                        [comboMode.bindings.destination.bindings.destination.bindings.destination.command]
+                        actionIdentifier = 'tuna.common-actions/open-url'
+                        behavior = 'run'
+                        presentation = 'automatic'
+                        subjectIdentifiers = [ 'url:shottr://grab/scrolling/reverse' ]
+                        type = 'savedCommand'
+
+                [[comboMode.bindings.destination.bindings.destination.bindings]]
+                iconPath = 'gearshape'
+                key = 's'
+                label = 'Settings'
+
+                    [comboMode.bindings.destination.bindings.destination.bindings.destination]
+                    type = 'command'
+
+                        [comboMode.bindings.destination.bindings.destination.bindings.destination.command]
+                        actionIdentifier = 'tuna.common-actions/open-url'
+                        behavior = 'run'
+                        presentation = 'automatic'
+                        subjectIdentifiers = [ 'url:shottr://settings' ]
+                        type = 'savedCommand'
+
+                [[comboMode.bindings.destination.bindings.destination.bindings]]
+                iconPath = 'icloud.and.arrow.up'
+                key = 'u'
+                label = 'Uploads'
+
+                    [comboMode.bindings.destination.bindings.destination.bindings.destination]
+                    type = 'command'
+
+                        [comboMode.bindings.destination.bindings.destination.bindings.destination.command]
+                        actionIdentifier = 'tuna.common-actions/open-url'
+                        behavior = 'run'
+                        presentation = 'automatic'
+                        subjectIdentifiers = [ 'url:shottr://uploads' ]
+                        type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'text.viewfinder'
         key = 'o'
-        label = 'Show Shottr'
-        url = 'tuna://run?subject=url:shottr://show&action=tuna.common-actions/open-url'
+        label = 'OCR'
 
-        [[comboMode.bindings.children.children]]
-        iconPath = 'arrow.up'
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/open-url'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'url:shottr://ocr' ]
+                type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'arrow.counterclockwise'
         key = 'r'
-        label = 'Scrolling Up'
-        url = 'tuna://run?subject=url:shottr://grab/scrolling/reverse&action=tuna.common-actions/open-url'
+        label = 'Repeat Area'
 
-        [[comboMode.bindings.children.children]]
-        iconPath = 'gearshape'
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/open-url'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'url:shottr://grab/repeat' ]
+                type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'arrow.up.and.down'
         key = 's'
-        label = 'Settings'
-        url = 'tuna://run?subject=url:shottr://settings&action=tuna.common-actions/open-url'
+        label = 'Scrolling'
 
-        [[comboMode.bindings.children.children]]
-        iconPath = 'icloud.and.arrow.up'
-        key = 'u'
-        label = 'Uploads'
-        url = 'tuna://run?subject=url:shottr://uploads&action=tuna.common-actions/open-url'
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
 
-    [[comboMode.bindings.children]]
-    iconPath = 'text.viewfinder'
-    key = 'o'
-    label = 'OCR'
-    url = 'tuna://run?subject=url:shottr://ocr&action=tuna.common-actions/open-url'
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/open-url'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'url:shottr://grab/scrolling' ]
+                type = 'savedCommand'
 
-    [[comboMode.bindings.children]]
-    iconPath = 'arrow.counterclockwise'
-    key = 'r'
-    label = 'Repeat Area'
-    url = 'tuna://run?subject=url:shottr://grab/repeat&action=tuna.common-actions/open-url'
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'record.circle'
+        key = 'v'
+        label = 'Record Screen (macOS)'
 
-    [[comboMode.bindings.children]]
-    iconPath = 'arrow.up.and.down'
-    key = 's'
-    label = 'Scrolling'
-    url = 'tuna://run?subject=url:shottr://grab/scrolling&action=tuna.common-actions/open-url'
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
 
-    [[comboMode.bindings.children]]
-    iconPath = 'record.circle'
-    key = 'v'
-    label = 'Record Screen'
-    url = 'tuna://run?subject=url:cleanshot://record-screen&action=tuna.common-actions/open-url'
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/run-text-as-shell-command'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'text:/usr/sbin/screencapture -uUpi -J video' ]
+                type = 'savedCommand'
 
-    [[comboMode.bindings.children]]
-    iconPath = 'macwindow'
-    key = 'w'
-    label = 'Window'
-    url = 'tuna://run?subject=url:shottr://grab/window&action=tuna.common-actions/open-url'
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'macwindow'
+        key = 'w'
+        label = 'Window'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/open-url'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'url:shottr://grab/window' ]
+                type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'rectangle.dashed.badge.record'
+        key = 'a'
+        label = 'Area, then…'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'group'
+
+                [[comboMode.bindings.destination.bindings.destination.bindings]]
+                iconPath = 'rectangle.dashed'
+                key = 'c'
+                label = 'Area to Copy'
+
+                    [comboMode.bindings.destination.bindings.destination.bindings.destination]
+                    type = 'command'
+
+                        [comboMode.bindings.destination.bindings.destination.bindings.destination.command]
+                        actionIdentifier = 'tuna.common-actions/open-url'
+                        behavior = 'run'
+                        presentation = 'automatic'
+                        subjectIdentifiers = [ 'url:shottr://grab/area?then=copy' ]
+                        type = 'savedCommand'
+
+                [[comboMode.bindings.destination.bindings.destination.bindings]]
+                iconPath = 'rectangle.dashed'
+                key = 'e'
+                label = 'Area to Edit'
+
+                    [comboMode.bindings.destination.bindings.destination.bindings.destination]
+                    type = 'command'
+
+                        [comboMode.bindings.destination.bindings.destination.bindings.destination.command]
+                        actionIdentifier = 'tuna.common-actions/open-url'
+                        behavior = 'run'
+                        presentation = 'automatic'
+                        subjectIdentifiers = [ 'url:shottr://grab/area?then=edit' ]
+                        type = 'savedCommand'
+
+                [[comboMode.bindings.destination.bindings.destination.bindings]]
+                iconPath = 'rectangle.dashed'
+                key = 'p'
+                label = 'Area to Pin'
+
+                    [comboMode.bindings.destination.bindings.destination.bindings.destination]
+                    type = 'command'
+
+                        [comboMode.bindings.destination.bindings.destination.bindings.destination.command]
+                        actionIdentifier = 'tuna.common-actions/open-url'
+                        behavior = 'run'
+                        presentation = 'automatic'
+                        subjectIdentifiers = [ 'url:shottr://grab/area?then=pin' ]
+                        type = 'savedCommand'
+
+                [[comboMode.bindings.destination.bindings.destination.bindings]]
+                iconPath = 'rectangle.dashed'
+                key = 's'
+                label = 'Area to Save'
+
+                    [comboMode.bindings.destination.bindings.destination.bindings.destination]
+                    type = 'command'
+
+                        [comboMode.bindings.destination.bindings.destination.bindings.destination.command]
+                        actionIdentifier = 'tuna.common-actions/open-url'
+                        behavior = 'run'
+                        presentation = 'automatic'
+                        subjectIdentifiers = [ 'url:shottr://grab/area?then=save' ]
+                        type = 'savedCommand'
+
+                [[comboMode.bindings.destination.bindings.destination.bindings]]
+                iconPath = 'rectangle.dashed'
+                key = 't'
+                label = 'Area to Thumbnail'
+
+                    [comboMode.bindings.destination.bindings.destination.bindings.destination]
+                    type = 'command'
+
+                        [comboMode.bindings.destination.bindings.destination.bindings.destination.command]
+                        actionIdentifier = 'tuna.common-actions/open-url'
+                        behavior = 'run'
+                        presentation = 'automatic'
+                        subjectIdentifiers = [ 'url:shottr://grab/area?then=thumbnail' ]
+                        type = 'savedCommand'
 
 [[comboMode.bindings]]
 iconPath = '/System/Library/CoreServices/Finder.app'
 key = 'g'
 label = 'Goto Folder'
 
-    [[comboMode.bindings.children]]
-    key = 'c'
-    url = 'tuna://run?subject=path:/Users/eyayaw/Documents/Projects/profile/career&action=tuna.common-actions/open'
+    [comboMode.bindings.destination]
+    type = 'group'
 
-    [[comboMode.bindings.children]]
-    key = 'd'
-    url = 'tuna://run?subject=path:/Users/eyayaw/Documents&action=tuna.common-actions/open'
+        [[comboMode.bindings.destination.bindings]]
+        key = 'c'
 
-    [[comboMode.bindings.children]]
-    key = 'h'
-    url = 'tuna://run?subject=path:/Users/eyayaw&action=tuna.common-actions/open'
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
 
-    [[comboMode.bindings.children]]
-    key = 'i'
-    url = 'tuna://run?subject=path:/Users/eyayaw/AMS%20Institute%20Dropbox/Eyayaw%20Beze/Work/Ideals&action=tuna.common-actions/open'
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/open'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'path:/Users/eyayaw/Documents/Projects/profile/career' ]
+                type = 'savedCommand'
 
-    [[comboMode.bindings.children]]
-    key = 'j'
-    url = 'tuna://run?subject=path:/Users/eyayaw/Developer&action=tuna.common-actions/open'
+        [[comboMode.bindings.destination.bindings]]
+        key = 'd'
 
-    [[comboMode.bindings.children]]
-    key = 'l'
-    url = 'tuna://run?subject=path:/Users/eyayaw/Downloads&action=tuna.common-actions/open'
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
 
-    [[comboMode.bindings.children]]
-    key = 'p'
-    url = 'tuna://run?subject=path:/Users/eyayaw/Documents/Projects&action=tuna.common-actions/open'
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/open'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'path:/Users/eyayaw/Documents' ]
+                type = 'savedCommand'
 
-    [[comboMode.bindings.children]]
-    key = 'w'
-    url = 'tuna://run?subject=path:/Users/eyayaw/AMS%20Institute%20Dropbox/Eyayaw%20Beze/Work&action=tuna.common-actions/open'
+        [[comboMode.bindings.destination.bindings]]
+        key = 'h'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/open'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'path:/Users/eyayaw' ]
+                type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        key = 'j'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/open'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'path:/Users/eyayaw/Developer' ]
+                type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        key = 'l'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/open'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'path:/Users/eyayaw/Downloads' ]
+                type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        key = 'p'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/open'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'path:/Users/eyayaw/Documents/Projects' ]
+                type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        key = 'w'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/open'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'path:/Users/eyayaw/Documents/Work' ]
+                type = 'savedCommand'
 
 [[comboMode.bindings]]
 iconPath = '/Applications/CleanShot X.app'
-key = 'k'
+key = 'c'
 label = 'CleanShot'
 
-    [[comboMode.bindings.children]]
-    iconPath = 'viewfinder'
-    key = 'a'
-    label = 'All-in-One'
-    url = 'tuna://run?subject=url:cleanshot://all-in-one&action=tuna.common-actions/open-url'
+    [comboMode.bindings.destination]
+    type = 'group'
 
-    [[comboMode.bindings.children]]
-    iconPath = 'display'
-    key = 'f'
-    label = 'Fullscreen'
-    url = 'tuna://run?subject=url:cleanshot://capture-fullscreen&action=tuna.common-actions/open-url'
-
-    [[comboMode.bindings.children]]
-    iconPath = 'clock'
-    key = 'h'
-    label = 'History'
-    url = 'tuna://run?subject=url:cleanshot://open-history&action=tuna.common-actions/open-url'
-
-    [[comboMode.bindings.children]]
-    iconPath = 'rectangle.dashed'
-    key = 'k'
-    label = 'Area'
-    url = 'tuna://run?subject=url:cleanshot://capture-area&action=tuna.common-actions/open-url'
-
-    [[comboMode.bindings.children]]
-    iconPath = 'text.viewfinder'
-    key = 'o'
-    label = 'OCR'
-    url = 'tuna://run?subject=url:cleanshot://capture-text&action=tuna.common-actions/open-url'
-
-    [[comboMode.bindings.children]]
-    iconPath = 'arrow.uturn.backward'
-    key = 'r'
-    label = 'Restore Recently Closed'
-    url = 'tuna://run?subject=url:cleanshot://restore-recently-closed&action=tuna.common-actions/open-url'
-
-    [[comboMode.bindings.children]]
-    iconPath = 'arrow.up.and.down'
-    key = 's'
-    label = 'Scrolling Capture'
-    url = 'tuna://run?subject=url:cleanshot://scrolling-capture&action=tuna.common-actions/open-url'
-
-    [[comboMode.bindings.children]]
-    iconPath = 'record.circle'
-    key = 'v'
-    label = 'Record Screen'
-    url = 'tuna://run?subject=url:cleanshot://record-screen&action=tuna.common-actions/open-url'
-
-    [[comboMode.bindings.children]]
-    iconPath = 'macwindow'
-    key = 'w'
-    label = 'Window'
-    url = 'tuna://run?subject=url:cleanshot://capture-window&action=tuna.common-actions/open-url'
-
-    [[comboMode.bindings.children]]
-    iconPath = 'ellipsis'
-    key = 'm'
-    label = 'More'
-
-        [[comboMode.bindings.children.children]]
-        iconPath = 'pin'
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'viewfinder'
         key = 'a'
-        label = 'Pin'
-        url = 'tuna://run?subject=url:cleanshot://pin&action=tuna.common-actions/open-url'
+        label = 'All-in-One'
 
-        [[comboMode.bindings.children.children]]
-        iconPath = 'doc.on.clipboard'
-        key = 'c'
-        label = 'Annotate Clipboard'
-        url = 'tuna://run?subject=url:cleanshot://open-from-clipboard&action=tuna.common-actions/open-url'
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
 
-        [[comboMode.bindings.children.children]]
-        iconPath = 'desktopcomputer'
-        key = 'd'
-        label = 'Toggle Desktop Icons'
-        url = 'tuna://run?subject=url:cleanshot://toggle-desktop-icons&action=tuna.common-actions/open-url'
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/open-url'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'url:cleanshot://all-in-one' ]
+                type = 'savedCommand'
 
-        [[comboMode.bindings.children.children]]
-        iconPath = 'pencil.tip.crop.circle'
-        key = 'e'
-        label = 'Annotate'
-        url = 'tuna://run?subject=url:cleanshot://open-annotate&action=tuna.common-actions/open-url'
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'display'
+        key = 'f'
+        label = 'Fullscreen'
 
-        [[comboMode.bindings.children.children]]
-        iconPath = 'gearshape'
-        key = 'g'
-        label = 'Settings'
-        url = 'tuna://run?subject=url:cleanshot://open-settings&action=tuna.common-actions/open-url'
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
 
-        [[comboMode.bindings.children.children]]
-        iconPath = 'eye.slash'
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/open-url'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'url:cleanshot://capture-fullscreen' ]
+                type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'clock'
         key = 'h'
-        label = 'Hide Desktop Icons'
-        url = 'tuna://run?subject=url:cleanshot://hide-desktop-icons&action=tuna.common-actions/open-url'
+        label = 'History'
 
-        [[comboMode.bindings.children.children]]
-        iconPath = 'eye'
-        key = 'i'
-        label = 'Show Desktop Icons'
-        url = 'tuna://run?subject=url:cleanshot://show-desktop-icons&action=tuna.common-actions/open-url'
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
 
-        [[comboMode.bindings.children.children]]
-        iconPath = 'arrow.counterclockwise'
-        key = 'p'
-        label = 'Previous Area'
-        url = 'tuna://run?subject=url:cleanshot://capture-previous-area&action=tuna.common-actions/open-url'
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/open-url'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'url:cleanshot://open-history' ]
+                type = 'savedCommand'
 
-        [[comboMode.bindings.children.children]]
-        iconPath = 'timer'
-        key = 't'
-        label = 'Self Timer'
-        url = 'tuna://run?subject=url:cleanshot://self-timer&action=tuna.common-actions/open-url'
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'rectangle.dashed'
+        key = 'k'
+        label = 'Area'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/open-url'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'url:cleanshot://capture-area' ]
+                type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'ellipsis'
+        key = 'm'
+        label = 'More'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'group'
+
+                [[comboMode.bindings.destination.bindings.destination.bindings]]
+                iconPath = 'pin'
+                key = 'a'
+                label = 'Pin'
+
+                    [comboMode.bindings.destination.bindings.destination.bindings.destination]
+                    type = 'command'
+
+                        [comboMode.bindings.destination.bindings.destination.bindings.destination.command]
+                        actionIdentifier = 'tuna.common-actions/open-url'
+                        behavior = 'run'
+                        presentation = 'automatic'
+                        subjectIdentifiers = [ 'url:cleanshot://pin' ]
+                        type = 'savedCommand'
+
+                [[comboMode.bindings.destination.bindings.destination.bindings]]
+                iconPath = 'doc.on.clipboard'
+                key = 'c'
+                label = 'Annotate Clipboard'
+
+                    [comboMode.bindings.destination.bindings.destination.bindings.destination]
+                    type = 'command'
+
+                        [comboMode.bindings.destination.bindings.destination.bindings.destination.command]
+                        actionIdentifier = 'tuna.common-actions/open-url'
+                        behavior = 'run'
+                        presentation = 'automatic'
+                        subjectIdentifiers = [ 'url:cleanshot://open-from-clipboard' ]
+                        type = 'savedCommand'
+
+                [[comboMode.bindings.destination.bindings.destination.bindings]]
+                iconPath = 'desktopcomputer'
+                key = 'd'
+                label = 'Toggle Desktop Icons'
+
+                    [comboMode.bindings.destination.bindings.destination.bindings.destination]
+                    type = 'command'
+
+                        [comboMode.bindings.destination.bindings.destination.bindings.destination.command]
+                        actionIdentifier = 'tuna.common-actions/open-url'
+                        behavior = 'run'
+                        presentation = 'automatic'
+                        subjectIdentifiers = [ 'url:cleanshot://toggle-desktop-icons' ]
+                        type = 'savedCommand'
+
+                [[comboMode.bindings.destination.bindings.destination.bindings]]
+                iconPath = 'pencil.tip.crop.circle'
+                key = 'e'
+                label = 'Annotate'
+
+                    [comboMode.bindings.destination.bindings.destination.bindings.destination]
+                    type = 'command'
+
+                        [comboMode.bindings.destination.bindings.destination.bindings.destination.command]
+                        actionIdentifier = 'tuna.common-actions/open-url'
+                        behavior = 'run'
+                        presentation = 'automatic'
+                        subjectIdentifiers = [ 'url:cleanshot://open-annotate' ]
+                        type = 'savedCommand'
+
+                [[comboMode.bindings.destination.bindings.destination.bindings]]
+                iconPath = 'gearshape'
+                key = 'g'
+                label = 'Settings'
+
+                    [comboMode.bindings.destination.bindings.destination.bindings.destination]
+                    type = 'command'
+
+                        [comboMode.bindings.destination.bindings.destination.bindings.destination.command]
+                        actionIdentifier = 'tuna.common-actions/open-url'
+                        behavior = 'run'
+                        presentation = 'automatic'
+                        subjectIdentifiers = [ 'url:cleanshot://open-settings' ]
+                        type = 'savedCommand'
+
+                [[comboMode.bindings.destination.bindings.destination.bindings]]
+                iconPath = 'eye.slash'
+                key = 'h'
+                label = 'Hide Desktop Icons'
+
+                    [comboMode.bindings.destination.bindings.destination.bindings.destination]
+                    type = 'command'
+
+                        [comboMode.bindings.destination.bindings.destination.bindings.destination.command]
+                        actionIdentifier = 'tuna.common-actions/open-url'
+                        behavior = 'run'
+                        presentation = 'automatic'
+                        subjectIdentifiers = [ 'url:cleanshot://hide-desktop-icons' ]
+                        type = 'savedCommand'
+
+                [[comboMode.bindings.destination.bindings.destination.bindings]]
+                iconPath = 'eye'
+                key = 'i'
+                label = 'Show Desktop Icons'
+
+                    [comboMode.bindings.destination.bindings.destination.bindings.destination]
+                    type = 'command'
+
+                        [comboMode.bindings.destination.bindings.destination.bindings.destination.command]
+                        actionIdentifier = 'tuna.common-actions/open-url'
+                        behavior = 'run'
+                        presentation = 'automatic'
+                        subjectIdentifiers = [ 'url:cleanshot://show-desktop-icons' ]
+                        type = 'savedCommand'
+
+                [[comboMode.bindings.destination.bindings.destination.bindings]]
+                iconPath = 'arrow.counterclockwise'
+                key = 'p'
+                label = 'Previous Area'
+
+                    [comboMode.bindings.destination.bindings.destination.bindings.destination]
+                    type = 'command'
+
+                        [comboMode.bindings.destination.bindings.destination.bindings.destination.command]
+                        actionIdentifier = 'tuna.common-actions/open-url'
+                        behavior = 'run'
+                        presentation = 'automatic'
+                        subjectIdentifiers = [ 'url:cleanshot://capture-previous-area' ]
+                        type = 'savedCommand'
+
+                [[comboMode.bindings.destination.bindings.destination.bindings]]
+                iconPath = 'timer'
+                key = 't'
+                label = 'Self Timer'
+
+                    [comboMode.bindings.destination.bindings.destination.bindings.destination]
+                    type = 'command'
+
+                        [comboMode.bindings.destination.bindings.destination.bindings.destination.command]
+                        actionIdentifier = 'tuna.common-actions/open-url'
+                        behavior = 'run'
+                        presentation = 'automatic'
+                        subjectIdentifiers = [ 'url:cleanshot://self-timer' ]
+                        type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'text.viewfinder'
+        key = 'o'
+        label = 'OCR'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/open-url'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'url:cleanshot://capture-text' ]
+                type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'arrow.uturn.backward'
+        key = 'r'
+        label = 'Restore Recently Closed'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/open-url'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'url:cleanshot://restore-recently-closed' ]
+                type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'arrow.up.and.down'
+        key = 's'
+        label = 'Scrolling Capture'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/open-url'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'url:cleanshot://scrolling-capture' ]
+                type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'record.circle'
+        key = 'v'
+        label = 'Record Screen'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/open-url'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'url:cleanshot://record-screen' ]
+                type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'macwindow'
+        key = 'w'
+        label = 'Window'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/open-url'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'url:cleanshot://capture-window' ]
+                type = 'savedCommand'
 
 [[comboMode.bindings]]
 iconPath = 'sparkles'
 key = 'l'
 label = 'LLMs'
 
-    [[comboMode.bindings.children]]
-    iconPath = '/Applications/Codex.app'
-    key = 'c'
-    label = 'ChatGPT'
-    url = 'tuna://run?subject=tuna.applications//Applications/ChatGPT.app&action=tuna.common-actions/open'
+    [comboMode.bindings.destination]
+    type = 'group'
 
-    [[comboMode.bindings.children]]
-    iconPath = '/Applications/AgentsView.app'
-    key = 'f'
-    label = 'AgentsView'
-    url = 'tuna://run?subject=tuna.applications//Applications/AgentsView.app&action=tuna.common-actions/open'
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = '/Applications/ChatGPT.app'
+        key = 'c'
+        label = 'ChatGPT'
 
-    [[comboMode.bindings.children]]
-    iconPath = 'sparkle'
-    key = 'g'
-    label = 'ChatGPT Web'
-    url = 'tuna://run?subject=url:https://chat.openai.com/chat&action=tuna.common-actions/open-url'
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
 
-    [[comboMode.bindings.children]]
-    key = 'i'
-    label = 'Send to Raycast AI'
-    url = 'tuna://run?subject=url:raycast://extensions/raycast/raycast-ai/send-selection-to-ai-chat&action=tuna.common-actions/open-url'
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/open'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'path:/Applications/ChatGPT.app' ]
+                type = 'savedCommand'
 
-    [[comboMode.bindings.children]]
-    iconPath = '/Applications/Claude.app'
-    key = 'j'
-    label = 'Claude App'
-    url = 'tuna://run?subject=path:/Applications/Claude.app&action=tuna.common-actions/open'
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = '/Applications/AgentsView.app'
+        key = 'f'
+        label = 'AgentsView'
 
-    [[comboMode.bindings.children]]
-    key = 'k'
-    label = 'Claude'
-    url = 'tuna://run?subject=url:https://claude.ai&action=tuna.common-actions/open-url'
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
 
-    [[comboMode.bindings.children]]
-    iconPath = '/Applications/LM Studio.app'
-    key = 'l'
-    label = 'LM Studio'
-    url = 'tuna://run?subject=path:/Applications/LM%20Studio.app&action=tuna.common-actions/open'
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/open'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'path:/Applications/AgentsView.app' ]
+                type = 'savedCommand'
 
-    [[comboMode.bindings.children]]
-    iconPath = 'diamond'
-    key = 'n'
-    label = 'Gemini'
-    url = 'tuna://run?subject=url:https://gemini.google.com&action=tuna.common-actions/open-url'
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'sparkle'
+        key = 'g'
+        label = 'ChatGPT Web'
 
-    [[comboMode.bindings.children]]
-    iconPath = '/Applications/Ollama.app'
-    key = 'o'
-    label = 'Ollama'
-    url = 'tuna://run?subject=path:/Applications/Ollama.app&action=tuna.common-actions/open'
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/open-url'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'url:https://chat.openai.com/chat' ]
+                type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = '/Applications/Claude.app'
+        key = 'j'
+        label = 'Claude App'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/open'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'path:/Applications/Claude.app' ]
+                type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        key = 'k'
+        label = 'Claude'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/open-url'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'url:https://claude.ai' ]
+                type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = '/Applications/LM Studio.app'
+        key = 'l'
+        label = 'LM Studio'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/open'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'path:/Applications/LM Studio.app' ]
+                type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'diamond'
+        key = 'n'
+        label = 'Gemini'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/open-url'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'url:https://gemini.google.com' ]
+                type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = '/Applications/Ollama.app'
+        key = 'o'
+        label = 'Ollama'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/open'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'path:/Applications/Ollama.app' ]
+                type = 'savedCommand'
 
 [[comboMode.bindings]]
 iconPath = 'bubble.left.and.bubble.right'
 key = 'm'
 label = 'Socials - media'
 
-    [[comboMode.bindings.children]]
-    iconPath = 'cloud'
-    key = 'b'
-    label = 'Bluesky'
-    url = 'tuna://run?subject=url:https://bsky.app&action=tuna.common-actions/open-url'
+    [comboMode.bindings.destination]
+    type = 'group'
 
-    [[comboMode.bindings.children]]
-    iconPath = '/Applications/Discord.app'
-    key = 'd'
-    label = 'Discord'
-    url = 'tuna://run?subject=path:/Applications/Discord.app&action=tuna.common-actions/open'
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'cloud'
+        key = 'b'
+        label = 'Bluesky'
 
-    [[comboMode.bindings.children]]
-    iconPath = 'chart.bar'
-    key = 'f'
-    label = 'Fedica'
-    url = 'tuna://run?subject=url:https://fedica.com/dash&action=tuna.common-actions/open-url'
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
 
-    [[comboMode.bindings.children]]
-    iconPath = '/Applications/Telegram.app'
-    key = 'g'
-    label = 'Telegram'
-    url = 'tuna://run?subject=path:/Applications/Telegram.app&action=tuna.common-actions/open'
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/open-url'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'url:https://bsky.app' ]
+                type = 'savedCommand'
 
-    [[comboMode.bindings.children]]
-    iconPath = 'briefcase'
-    key = 'l'
-    label = 'LinkedIn'
-    url = 'tuna://run?subject=url:https://linkedin.com&action=tuna.common-actions/open-url'
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = '/Applications/Discord.app'
+        key = 'd'
+        label = 'Discord'
 
-    [[comboMode.bindings.children]]
-    iconPath = 'megaphone'
-    key = 'm'
-    label = 'Mastodon'
-    url = 'tuna://run?subject=url:https://elk.zone/home&action=tuna.common-actions/open-url'
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
 
-    [[comboMode.bindings.children]]
-    iconPath = 'quote.bubble'
-    key = 'r'
-    label = 'Reddit'
-    url = 'tuna://run?subject=url:https://reddit.com&action=tuna.common-actions/open-url'
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/open'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'path:/Applications/Discord.app' ]
+                type = 'savedCommand'
 
-    [[comboMode.bindings.children]]
-    iconPath = '/Applications/Signal.app'
-    key = 's'
-    label = 'Signal'
-    url = 'tuna://run?subject=path:/Applications/Signal.app&action=tuna.common-actions/open'
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'chart.bar'
+        key = 'f'
+        label = 'Fedica'
 
-    [[comboMode.bindings.children]]
-    iconPath = 'bird'
-    key = 't'
-    label = 'Twitter'
-    url = 'tuna://run?subject=url:https://twitter.com&action=tuna.common-actions/open-url'
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
 
-    [[comboMode.bindings.children]]
-    iconPath = '/Applications/WhatsApp.app'
-    key = 'w'
-    label = 'WhatsApp'
-    url = 'tuna://run?subject=path:/Applications/WhatsApp.app&action=tuna.common-actions/open'
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/open-url'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'url:https://fedica.com/dash' ]
+                type = 'savedCommand'
 
-    [[comboMode.bindings.children]]
-    iconPath = 'play.rectangle.fill'
-    key = 'y'
-    label = 'YouTube'
-    url = 'tuna://run?subject=url:https://youtube.com&action=tuna.common-actions/open-url'
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = '/Applications/Telegram.app'
+        key = 'g'
+        label = 'Telegram'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/open'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'path:/Applications/Telegram.app' ]
+                type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'briefcase'
+        key = 'l'
+        label = 'LinkedIn'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/open-url'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'url:https://linkedin.com' ]
+                type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'megaphone'
+        key = 'm'
+        label = 'Messages'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/open'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'tuna.applications//System/Applications/Messages.app' ]
+                type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'megaphone'
+        key = 'e'
+        label = 'Mastodon'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/open-url'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'url:https://elk.zone/home' ]
+                type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'quote.bubble'
+        key = 'r'
+        label = 'Reddit'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/open-url'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'url:https://reddit.com' ]
+                type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = '/Applications/Signal.app'
+        key = 's'
+        label = 'Signal'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/open'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'path:/Applications/Signal.app' ]
+                type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'bird'
+        key = 't'
+        label = 'Twitter'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/open-url'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'url:https://twitter.com' ]
+                type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = '/Applications/WhatsApp.app'
+        key = 'w'
+        label = 'WhatsApp'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/open'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'path:/Applications/WhatsApp.app' ]
+                type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'play.rectangle.fill'
+        key = 'y'
+        label = 'YouTube'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/open-url'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'url:https://youtube.com' ]
+                type = 'savedCommand'
 
 [[comboMode.bindings]]
 iconPath = 'square.grid.3x3.fill'
 key = 'o'
 label = 'Open Apps'
 
-    [[comboMode.bindings.children]]
-    iconPath = '/Applications/Karabiner-Elements.app'
-    key = ';'
-    label = 'Karabiner'
-    url = 'tuna://run?subject=path:/Applications/Karabiner-Elements.app&action=tuna.common-actions/open'
+    [comboMode.bindings.destination]
+    type = 'group'
 
-    [[comboMode.bindings.children]]
-    iconPath = '/Applications/1Password.app'
-    key = '1'
-    label = '1Password'
-    url = 'tuna://run?subject=path:/Applications/1Password.app&action=tuna.common-actions/open'
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = '/Applications/Karabiner-Elements.app'
+        key = ';'
+        label = 'Karabiner'
 
-    [[comboMode.bindings.children]]
-    iconPath = '/Applications/Arc.app'
-    key = 'a'
-    label = 'Arc'
-    url = 'tuna://run?subject=path:/Applications/Arc.app&action=tuna.common-actions/open'
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
 
-    [[comboMode.bindings.children]]
-    iconPath = '/Applications/Helium.app'
-    key = 'b'
-    label = 'Helium'
-    url = 'tuna://run?subject=path:/Applications/Helium.app&action=tuna.common-actions/open'
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/open'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'path:/Applications/Karabiner-Elements.app' ]
+                type = 'savedCommand'
 
-    [[comboMode.bindings.children]]
-    iconPath = '/Applications/Visual Studio Code.app'
-    key = 'c'
-    label = 'VS Code'
-    url = 'tuna://run?subject=path:/Applications/Visual%20Studio%20Code.app&action=tuna.common-actions/open'
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = '/Applications/1Password.app'
+        key = '1'
+        label = '1Password'
 
-    [[comboMode.bindings.children]]
-    iconPath = '/Applications/Zed.app'
-    key = 'e'
-    label = 'Zed'
-    url = 'tuna://run?subject=path:/Applications/Zed.app&action=tuna.common-actions/open'
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
 
-    [[comboMode.bindings.children]]
-    iconPath = '/System/Library/CoreServices/Finder.app'
-    key = 'f'
-    label = 'Finder'
-    url = 'tuna://run?subject=path:/System/Library/CoreServices/Finder.app&action=tuna.common-actions/open'
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/open'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'path:/Applications/1Password.app' ]
+                type = 'savedCommand'
 
-    [[comboMode.bindings.children]]
-    iconPath = '/Applications/Tuta Mail.app'
-    key = 'i'
-    label = 'Tuta Mail'
-    url = 'tuna://run?subject=path:/Applications/Tuta%20Mail.app&action=tuna.common-actions/open'
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = '/Applications/Arc.app'
+        key = 'a'
+        label = 'Arc'
 
-    [[comboMode.bindings.children]]
-    iconPath = '/Applications/Ghostty.app'
-    key = 'j'
-    label = 'Ghostty'
-    url = 'tuna://run?subject=path:/Applications/Ghostty.app&action=tuna.common-actions/open'
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
 
-    [[comboMode.bindings.children]]
-    iconPath = '/Applications/Zotero.app'
-    key = 'l'
-    label = 'Zotero'
-    url = 'tuna://run?subject=path:/Applications/Zotero.app&action=tuna.common-actions/open'
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/open'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'path:/Applications/Arc.app' ]
+                type = 'savedCommand'
 
-    [[comboMode.bindings.children]]
-    iconPath = '/System/Applications/Mail.app'
-    key = 'm'
-    label = 'Mail'
-    url = 'tuna://run?subject=path:/System/Applications/Mail.app&action=tuna.common-actions/open'
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = '/Applications/Helium.app'
+        key = 'b'
+        label = 'Helium'
 
-    [[comboMode.bindings.children]]
-    iconPath = '/System/Applications/Notes.app'
-    key = 'n'
-    label = 'Notes'
-    url = 'tuna://run?subject=path:/System/Applications/Notes.app&action=tuna.common-actions/open'
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
 
-    [[comboMode.bindings.children]]
-    iconPath = '/Applications/Spotify.app'
-    key = 'p'
-    label = 'Spotify'
-    url = 'tuna://run?subject=path:/Applications/Spotify.app&action=tuna.common-actions/open'
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/open'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'path:/Applications/Helium.app' ]
+                type = 'savedCommand'
 
-    [[comboMode.bindings.children]]
-    iconPath = '/Applications/CleanMyMac X.app'
-    key = 'q'
-    label = 'CleanMyMac X'
-    url = 'tuna://run?subject=path:/Applications/CleanMyMac%20X.app&action=tuna.common-actions/open'
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = '/Applications/Zed.app'
+        key = 'e'
+        label = 'Zed'
 
-    [[comboMode.bindings.children]]
-    iconPath = '/Applications/Positron.app'
-    key = 'r'
-    label = 'Positron'
-    url = 'tuna://run?subject=path:/Applications/Positron.app&action=tuna.common-actions/open'
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
 
-    [[comboMode.bindings.children]]
-    iconPath = '/Applications/Safari.app'
-    key = 's'
-    label = 'Safari'
-    url = 'tuna://run?subject=path:/Applications/Safari.app&action=tuna.common-actions/open'
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/open'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'path:/Applications/Zed.app' ]
+                type = 'savedCommand'
 
-    [[comboMode.bindings.children]]
-    iconPath = '/Applications/Things3.app'
-    key = 't'
-    label = 'Things3'
-    url = 'tuna://run?subject=path:/Applications/Things3.app&action=tuna.common-actions/open'
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = '/System/Library/CoreServices/Finder.app'
+        key = 'f'
+        label = 'Finder'
 
-    [[comboMode.bindings.children]]
-    iconPath = '/Applications/Zoom.us.app'
-    key = 'z'
-    label = 'Zoom'
-    url = 'tuna://run?subject=path:/Applications/Zoom.us.app&action=tuna.common-actions/open'
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/open'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'path:/System/Library/CoreServices/Finder.app' ]
+                type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = '/Applications/Tuta Mail.app'
+        key = 'i'
+        label = 'Tuta Mail'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/open'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'path:/Applications/Tuta Mail.app' ]
+                type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = '/Applications/Rex Beta.app'
+        key = 'j'
+        label = 'Rex'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/open'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'tuna.applications//Applications/Rex Beta.app' ]
+                type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = '/Applications/Zotero.app'
+        key = 'l'
+        label = 'Zotero'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/open'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'path:/Applications/Zotero.app' ]
+                type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = '/System/Applications/Mail.app'
+        key = 'm'
+        label = 'Mail'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/open'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'path:/System/Applications/Mail.app' ]
+                type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = '/System/Applications/Notes.app'
+        key = 'n'
+        label = 'Notes'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/open'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'path:/System/Applications/Notes.app' ]
+                type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = '/Applications/Spotify.app'
+        key = 'p'
+        label = 'Spotify'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/open'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'path:/Applications/Spotify.app' ]
+                type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = '/Applications/CleanMyMac X.app'
+        key = 'q'
+        label = 'CleanMyMac X'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/open'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'path:/Applications/CleanMyMac X.app' ]
+                type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = '/Applications/Positron.app'
+        key = 'r'
+        label = 'Positron'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/open'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'path:/Applications/Positron.app' ]
+                type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = '/Applications/Safari.app'
+        key = 's'
+        label = 'Safari'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/open'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'path:/Applications/Safari.app' ]
+                type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = '/Applications/Things3.app'
+        key = 't'
+        label = 'Things3'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/open'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'path:/Applications/Things3.app' ]
+                type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = '/Applications/Zoom.us.app'
+        key = 'z'
+        label = 'Zoom'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/open'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'path:/Applications/Zoom.us.app' ]
+                type = 'savedCommand'
 
 [[comboMode.bindings]]
-iconPath = 'wand.and.stars'
-key = 'p'
-label = 'Prompts'
-
-    [[comboMode.bindings.children]]
-    iconPath = 'square.grid.2x2'
-    key = 'b'
-    label = 'Browse Prompts'
-    url = 'tuna://run?subject=tuna.prompts/tuna.prompts.browse&action=tuna.common-actions/browse'
-
-    [[comboMode.bindings.children]]
-    iconPath = 'mic'
-    key = 'c'
-    label = 'Clean Up Dictation'
-    url = 'tuna://run?subject=tuna.prompts//Users/eyayaw/Developer/dotfiles/tuna/.config/tuna/Prompts/clean-up-dictation.md&action=tuna.prompts.actions/run-with-input'
-
-    [[comboMode.bindings.children]]
-    iconPath = 'textformat.abc'
-    key = 'f'
-    label = 'Fix Spelling'
-    url = 'tuna://run?subject=tuna.prompts//Users/eyayaw/Developer/dotfiles/tuna/.config/tuna/Prompts/fix-spelling-grammar.md&action=tuna.prompts.actions/run-with-input'
-
-    [[comboMode.bindings.children]]
-    iconPath = 'wand.and.stars'
-    key = 'i'
-    label = 'Improve Writing'
-    url = 'tuna://run?subject=tuna.prompts//Users/eyayaw/Developer/dotfiles/tuna/.config/tuna/Prompts/improve-writing.md&action=tuna.prompts.actions/run-with-input'
-
-    [[comboMode.bindings.children]]
-    iconPath = 'text.alignleft'
-    key = 's'
-    label = 'Summarize'
-    url = 'tuna://run?subject=tuna.prompts//Users/eyayaw/Developer/dotfiles/tuna/.config/tuna/Prompts/summarize.md&action=tuna.prompts.actions/run-with-input'
-
-[[comboMode.bindings]]
-iconPath = '/Applications/Raycast.app'
+iconPath = 'wrench.and.screwdriver'
 key = 'r'
-label = 'Raycast'
+label = 'Tools'
 
-    [[comboMode.bindings.children]]
-    iconPath = 'eyedropper'
-    key = ';'
-    label = 'Color Picker'
-    url = 'tuna://run?subject=url:raycast://extensions/thomas/color-picker/pick-color&action=tuna.common-actions/open-url'
+    [comboMode.bindings.destination]
+    type = 'group'
 
-    [[comboMode.bindings.children]]
-    iconPath = 'magnifyingglass'
-    key = 'f'
-    label = 'File Search'
-    url = 'tuna://run?subject=url:raycast://extensions/raycast/file-search/search-files&action=tuna.common-actions/open-url'
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'magnifyingglass'
+        key = 'f'
+        label = 'File Search'
 
-    [[comboMode.bindings.children]]
-    iconPath = 'character.bubble'
-    key = 'g'
-    label = 'Translate'
-    url = 'tuna://run?subject=url:raycast://extensions/gebeto/translate/translate&action=tuna.common-actions/open-url'
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
 
-    [[comboMode.bindings.children]]
-    iconPath = 'doc.on.clipboard'
-    key = 'h'
-    label = 'Clipboard History'
-    url = 'tuna://run?subject=url:raycast://extensions/raycast/clipboard-history/clipboard-history&action=tuna.common-actions/open-url'
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/run-text-as-shell-command'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ "text:osascript -e 'tell application id \"com.runningwithcrayons.Alfred\" to search \"open \"'" ]
+                type = 'savedCommand'
 
-    [[comboMode.bindings.children]]
-    iconPath = 'character.book.closed'
-    key = 'k'
-    label = 'Dictionary'
-    url = 'tuna://run?subject=url:raycast://extensions/raycast/dictionary/define-word&action=tuna.common-actions/open-url'
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'character.book.closed'
+        key = 'k'
+        label = 'Dictionary'
 
-    [[comboMode.bindings.children]]
-    iconPath = 'lock'
-    key = 'l'
-    label = 'Lock Screen'
-    url = 'tuna://run?subject=url:raycast://extensions/raycast/system/lock-screen&action=tuna.common-actions/open-url'
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
 
-    [[comboMode.bindings.children]]
-    iconPath = 'mic.slash'
-    key = 'm'
-    label = 'Toggle Mute'
-    url = 'tuna://run?subject=url:raycast://extensions/raycast/system/toggle-mute&action=tuna.common-actions/open-url'
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/run-text-as-shell-command'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ "text:osascript -e 'tell application id \"com.runningwithcrayons.Alfred\" to search \"define \"'" ]
+                type = 'savedCommand'
 
-    [[comboMode.bindings.children]]
-    iconPath = 'curlybraces'
-    key = 'n'
-    label = 'Snippets'
-    url = 'tuna://run?subject=url:raycast://extensions/raycast/snippets/search-snippets&action=tuna.common-actions/open-url'
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'curlybraces'
+        key = 'n'
+        label = 'Snippets'
 
-    [[comboMode.bindings.children]]
-    iconPath = 'face.smiling'
-    key = 'o'
-    label = 'Emoji'
-    url = 'tuna://run?subject=url:raycast://extensions/raycast/emoji-symbols/search-emoji-symbols&action=tuna.common-actions/open-url'
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
 
-    [[comboMode.bindings.children]]
-    iconPath = 'party.popper'
-    key = 'p'
-    label = 'Confetti'
-    url = 'tuna://run?subject=url:raycast://extensions/raycast/raycast/confetti&action=tuna.common-actions/open-url'
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/run-text-as-shell-command'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ "text:osascript -e 'tell application id \"com.runningwithcrayons.Alfred\" to search \"snip \"'" ]
+                type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'face.smiling'
+        key = 'o'
+        label = 'Emoji'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/send-global-keys'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'text:ctrl+cmd+space' ]
+                type = 'savedCommand'
 
 [[comboMode.bindings]]
 iconPath = '/System/Applications/System Settings.app'
 key = 's'
-label = 'Systemy'
+label = 'System'
 
-    [[comboMode.bindings.children]]
-    iconPath = 'backward.fill'
-    key = 'b'
-    label = 'Previous Track'
-    url = 'tuna://run?subject=tuna.media-controls/previous-track&action=tuna.common-actions/run'
+    [comboMode.bindings.destination]
+    type = 'group'
 
-    [[comboMode.bindings.children]]
-    iconPath = 'doc.on.clipboard'
-    key = 'c'
-    label = 'Clipboard History'
-    url = 'tuna://run?subject=tuna.clipboard/clipboard.history.root&action=tuna.common-actions/browse'
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'backward.fill'
+        key = 'b'
+        label = 'Previous Track'
 
-    [[comboMode.bindings.children]]
-    iconPath = 'display'
-    key = 'd'
-    label = 'Sleep Displays'
-    url = 'tuna://run?subject=tuna.system-tasks/Sleep%20Displays&action=tuna.common-actions/run'
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
 
-    [[comboMode.bindings.children]]
-    iconPath = 'trash'
-    key = 'e'
-    label = 'Empty Trash'
-    url = 'tuna://run?subject=tuna.system-tasks/Empty%20Trash&action=tuna.common-actions/run'
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/run'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'tuna.media-controls/previous-track' ]
+                type = 'savedCommand'
 
-    [[comboMode.bindings.children]]
-    iconPath = 'lock'
-    key = 'l'
-    label = 'Lock Screen'
-    url = 'tuna://run?subject=tuna.system-tasks/Lock%20Screen&action=tuna.common-actions/run'
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'display'
+        key = 'd'
+        label = 'Sleep Displays'
 
-    [[comboMode.bindings.children]]
-    iconPath = 'forward.fill'
-    key = 'n'
-    label = 'Next Track'
-    url = 'tuna://run?subject=tuna.media-controls/next-track&action=tuna.common-actions/run'
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
 
-    [[comboMode.bindings.children]]
-    iconPath = 'playpause.fill'
-    key = 'p'
-    label = 'Play/Pause'
-    url = 'tuna://run?subject=tuna.media-controls/playpause&action=tuna.common-actions/run'
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/run'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'tuna.system-tasks/sleep-displays' ]
+                type = 'savedCommand'
 
-    [[comboMode.bindings.children]]
-    iconPath = 'power'
-    key = 'q'
-    label = 'Shut Down'
-    url = 'tuna://run?subject=tuna.system-tasks/Shut%20Down&action=tuna.common-actions/run'
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'trash'
+        key = 'e'
+        label = 'Empty Trash'
 
-    [[comboMode.bindings.children]]
-    iconPath = 'restart.circle'
-    key = 'r'
-    label = 'Restart'
-    url = 'tuna://run?subject=tuna.system-tasks/Restart&action=tuna.common-actions/run'
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
 
-    [[comboMode.bindings.children]]
-    iconPath = 'moon.fill'
-    key = 's'
-    label = 'Sleep'
-    url = 'tuna://run?subject=tuna.system-tasks/Sleep&action=tuna.common-actions/run'
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/run'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'tuna.system-tasks/empty-trash' ]
+                type = 'savedCommand'
 
-    [[comboMode.bindings.children]]
-    iconPath = 'circle.lefthalf.filled'
-    key = 't'
-    label = 'Toggle Light/Dark'
-    url = 'tuna://run?subject=tuna.system-tasks/Toggle%20Light/Dark%20Mode&action=tuna.common-actions/run'
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'lock'
+        key = 'l'
+        label = 'Lock Screen'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/run'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'tuna.system-tasks/lock-screen' ]
+                type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'forward.fill'
+        key = 'n'
+        label = 'Next Track'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/run'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'tuna.media-controls/next-track' ]
+                type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'playpause.fill'
+        key = 'p'
+        label = 'Play/Pause'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/run'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'tuna.media-controls/playpause' ]
+                type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'power'
+        key = 'q'
+        label = 'Shut Down'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/run'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'tuna.system-tasks/shutdown' ]
+                type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'restart.circle'
+        key = 'r'
+        label = 'Restart'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/run'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'tuna.system-tasks/restart' ]
+                type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'moon.fill'
+        key = 's'
+        label = 'Sleep'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/run'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'tuna.system-tasks/sleep' ]
+                type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'circle.lefthalf.filled'
+        key = 't'
+        label = 'Toggle Light/Dark'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/run'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'tuna.system-tasks/dark-mode' ]
+                type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'speaker.slash'
+        key = 'm'
+        label = 'Toggle Mute'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/run-text-as-shell-command'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ "text:osascript -e 'set volume output muted (not (output muted of (get volume settings)))'" ]
+                type = 'savedCommand'
 
 [[comboMode.bindings]]
 iconPath = '/Applications/Things3.app'
 key = 't'
 label = 'Things'
 
-    [[comboMode.bindings.children]]
-    iconPath = 'square.stack'
-    key = 'a'
-    label = 'Anytime'
-    url = 'tuna://run?subject=url:things:///show?id=anytime&action=tuna.common-actions/open-url'
+    [comboMode.bindings.destination]
+    type = 'group'
 
-    [[comboMode.bindings.children]]
-    iconPath = 'tray'
-    key = 'i'
-    label = 'Inbox'
-    url = 'tuna://run?subject=url:things:///show?id=inbox&action=tuna.common-actions/open-url'
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'square.stack'
+        key = 'a'
+        label = 'Anytime'
 
-    [[comboMode.bindings.children]]
-    iconPath = 'plus.circle'
-    key = 'n'
-    label = 'New To-Do'
-    url = 'tuna://run?subject=url:things:///add?show-quick-entry=true&action=tuna.common-actions/open-url'
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
 
-    [[comboMode.bindings.children]]
-    iconPath = 'rectangle.stack'
-    key = 'p'
-    label = 'All Projects'
-    url = 'tuna://run?subject=url:things:///show?id=all-projects&action=tuna.common-actions/open-url'
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/open-url'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'url:things:///show?id=anytime' ]
+                type = 'savedCommand'
 
-    [[comboMode.bindings.children]]
-    iconPath = 'magnifyingglass'
-    key = 's'
-    label = 'Search'
-    url = 'tuna://run?subject=url:things:///search&action=tuna.common-actions/open-url'
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'tray'
+        key = 'i'
+        label = 'Inbox'
 
-    [[comboMode.bindings.children]]
-    iconPath = 'star'
-    key = 't'
-    label = 'Today'
-    url = 'tuna://run?subject=url:things:///show?id=today&action=tuna.common-actions/open-url'
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
 
-    [[comboMode.bindings.children]]
-    iconPath = 'calendar'
-    key = 'u'
-    label = 'Upcoming'
-    url = 'tuna://run?subject=url:things:///show?id=upcoming&action=tuna.common-actions/open-url'
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/open-url'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'url:things:///show?id=inbox' ]
+                type = 'savedCommand'
 
-    [[comboMode.bindings.children]]
-    iconPath = 'ellipsis'
-    key = 'm'
-    label = 'More'
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'ellipsis'
+        key = 'm'
+        label = 'More'
 
-        [[comboMode.bindings.children.children]]
-        iconPath = 'flag'
-        key = 'd'
-        label = 'Deadlines'
-        url = 'tuna://run?subject=url:things:///show?id=deadlines&action=tuna.common-actions/open-url'
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'group'
 
-        [[comboMode.bindings.children.children]]
-        iconPath = 'folder.badge.plus'
+                [[comboMode.bindings.destination.bindings.destination.bindings]]
+                iconPath = 'flag'
+                key = 'd'
+                label = 'Deadlines'
+
+                    [comboMode.bindings.destination.bindings.destination.bindings.destination]
+                    type = 'command'
+
+                        [comboMode.bindings.destination.bindings.destination.bindings.destination.command]
+                        actionIdentifier = 'tuna.common-actions/open-url'
+                        behavior = 'run'
+                        presentation = 'automatic'
+                        subjectIdentifiers = [ 'url:things:///show?id=deadlines' ]
+                        type = 'savedCommand'
+
+                [[comboMode.bindings.destination.bindings.destination.bindings]]
+                iconPath = 'archivebox'
+                key = 'g'
+                label = 'Logged Projects'
+
+                    [comboMode.bindings.destination.bindings.destination.bindings.destination]
+                    type = 'command'
+
+                        [comboMode.bindings.destination.bindings.destination.bindings.destination.command]
+                        actionIdentifier = 'tuna.common-actions/open-url'
+                        behavior = 'run'
+                        presentation = 'automatic'
+                        subjectIdentifiers = [ 'url:things:///show?id=logged-projects' ]
+                        type = 'savedCommand'
+
+                [[comboMode.bindings.destination.bindings.destination.bindings]]
+                iconPath = 'checkmark.circle'
+                key = 'l'
+                label = 'Logbook'
+
+                    [comboMode.bindings.destination.bindings.destination.bindings.destination]
+                    type = 'command'
+
+                        [comboMode.bindings.destination.bindings.destination.bindings.destination.command]
+                        actionIdentifier = 'tuna.common-actions/open-url'
+                        behavior = 'run'
+                        presentation = 'automatic'
+                        subjectIdentifiers = [ 'url:things:///show?id=logbook' ]
+                        type = 'savedCommand'
+
+                [[comboMode.bindings.destination.bindings.destination.bindings]]
+                iconPath = 'folder.badge.plus'
+                key = 'n'
+                label = 'New Project'
+
+                    [comboMode.bindings.destination.bindings.destination.bindings.destination]
+                    type = 'command'
+
+                        [comboMode.bindings.destination.bindings.destination.bindings.destination.command]
+                        actionIdentifier = 'tuna.common-actions/open-url'
+                        behavior = 'run'
+                        presentation = 'automatic'
+                        subjectIdentifiers = [ 'url:things:///add-project?reveal=true' ]
+                        type = 'savedCommand'
+
+                [[comboMode.bindings.destination.bindings.destination.bindings]]
+                iconPath = 'repeat'
+                key = 'r'
+                label = 'Repeating'
+
+                    [comboMode.bindings.destination.bindings.destination.bindings.destination]
+                    type = 'command'
+
+                        [comboMode.bindings.destination.bindings.destination.bindings.destination.command]
+                        actionIdentifier = 'tuna.common-actions/open-url'
+                        behavior = 'run'
+                        presentation = 'automatic'
+                        subjectIdentifiers = [ 'url:things:///show?id=repeating' ]
+                        type = 'savedCommand'
+
+                [[comboMode.bindings.destination.bindings.destination.bindings]]
+                iconPath = 'sunrise'
+                key = 't'
+                label = 'Tomorrow'
+
+                    [comboMode.bindings.destination.bindings.destination.bindings.destination]
+                    type = 'command'
+
+                        [comboMode.bindings.destination.bindings.destination.bindings.destination.command]
+                        actionIdentifier = 'tuna.common-actions/open-url'
+                        behavior = 'run'
+                        presentation = 'automatic'
+                        subjectIdentifiers = [ 'url:things:///show?id=tomorrow' ]
+                        type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'plus.circle'
         key = 'n'
-        label = 'New Project'
-        url = 'tuna://run?subject=url:things:///add-project?reveal=true&action=tuna.common-actions/open-url'
+        label = 'New To-Do'
 
-        [[comboMode.bindings.children.children]]
-        iconPath = 'archivebox'
-        key = 'g'
-        label = 'Logged Projects'
-        url = 'tuna://run?subject=url:things:///show?id=logged-projects&action=tuna.common-actions/open-url'
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
 
-        [[comboMode.bindings.children.children]]
-        iconPath = 'checkmark.circle'
-        key = 'l'
-        label = 'Logbook'
-        url = 'tuna://run?subject=url:things:///show?id=logbook&action=tuna.common-actions/open-url'
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/open-url'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'url:things:///add?show-quick-entry=true' ]
+                type = 'savedCommand'
 
-        [[comboMode.bindings.children.children]]
-        iconPath = 'repeat'
-        key = 'r'
-        label = 'Repeating'
-        url = 'tuna://run?subject=url:things:///show?id=repeating&action=tuna.common-actions/open-url'
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'rectangle.stack'
+        key = 'p'
+        label = 'All Projects'
 
-        [[comboMode.bindings.children.children]]
-        iconPath = 'sunrise'
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/open-url'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'url:things:///show?id=all-projects' ]
+                type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'magnifyingglass'
+        key = 's'
+        label = 'Search'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/open-url'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'url:things:///search' ]
+                type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'star'
         key = 't'
-        label = 'Tomorrow'
-        url = 'tuna://run?subject=url:things:///show?id=tomorrow&action=tuna.common-actions/open-url'
+        label = 'Today'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/open-url'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'url:things:///show?id=today' ]
+                type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'calendar'
+        key = 'u'
+        label = 'Upcoming'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/open-url'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'url:things:///show?id=upcoming' ]
+                type = 'savedCommand'
+
+[[comboMode.bindings]]
+iconPath = '/Applications/Pastebot.app'
+key = 'v'
+label = 'Pastebot'
+
+    [comboMode.bindings.destination]
+    type = 'group'
+
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'doc.on.clipboard'
+        key = 'v'
+        label = 'Quick Paste'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/send-global-keys'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'text:cmd+shift+v' ]
+                type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'macwindow'
+        key = 'o'
+        label = 'Pastebot Window'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/send-global-keys'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'text:ctrl+opt+shift+o' ]
+                type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'line.3.horizontal.decrease.circle'
+        key = 'f'
+        label = 'Filter Window'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/send-global-keys'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'text:ctrl+opt+shift+f' ]
+                type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'arrow.uturn.backward.circle'
+        key = 'l'
+        label = 'Paste with Last Filter'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/send-global-keys'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'text:ctrl+opt+shift+l' ]
+                type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'chevron.left.forwardslash.chevron.right'
+        key = 'c'
+        label = 'Code Paste'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/send-global-keys'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'text:ctrl+opt+shift+c' ]
+                type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'text.alignleft'
+        key = 'u'
+        label = 'Unwrap PDF'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/send-global-keys'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'text:ctrl+opt+shift+u' ]
+                type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'link'
+        key = 'd'
+        label = 'DOI Link'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/send-global-keys'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'text:ctrl+opt+shift+d' ]
+                type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'tray.full'
+        key = 'w'
+        label = 'Working Set'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/send-global-keys'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'text:ctrl+opt+shift+w' ]
+                type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'square.stack'
+        key = 's'
+        label = 'Stack'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/send-global-keys'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'text:ctrl+cmd+c' ]
+                type = 'savedCommand'
 
 [[comboMode.bindings]]
 iconPath = 'macwindow'
 key = 'w'
 label = 'Window'
 
-    [[comboMode.bindings.children]]
-    iconPath = 'rectangle.inset.filled'
-    key = ' '
-    label = 'Almost Maximize'
-    url = 'tuna://run?subject=url:raycast://extensions/raycast/window-management/almost-maximize&action=tuna.common-actions/open-url'
+    [comboMode.bindings.destination]
+    type = 'group'
 
-    [[comboMode.bindings.children]]
-    iconPath = 'rectangle.center.inset.filled'
-    key = 'c'
-    label = 'Center'
-    url = 'tuna://run?subject=url:raycast://extensions/raycast/window-management/center&action=tuna.common-actions/open-url'
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'rectangle.center.inset.filled'
+        key = 'c'
+        label = 'Center'
 
-    [[comboMode.bindings.children]]
-    iconPath = 'rectangle.leadingthird.inset.filled'
-    key = 'd'
-    label = 'First Third'
-    url = 'tuna://run?subject=url:raycast://extensions/raycast/window-management/first-third&action=tuna.common-actions/open-url'
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
 
-    [[comboMode.bindings.children]]
-    iconPath = 'rectangle.split.3x1'
-    key = 'e'
-    label = 'First Two Thirds'
-    url = 'tuna://run?subject=url:raycast://extensions/raycast/window-management/first-two-thirds&action=tuna.common-actions/open-url'
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/send-global-keys'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'text:ctrl+opt+c' ]
+                type = 'savedCommand'
 
-    [[comboMode.bindings.children]]
-    iconPath = 'rectangle.fill'
-    key = 'enter'
-    label = 'Maximize'
-    url = 'tuna://run?subject=url:raycast://extensions/raycast/window-management/maximize&action=tuna.common-actions/open-url'
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'rectangle.leadingthird.inset.filled'
+        key = 'd'
+        label = 'First Third'
 
-    [[comboMode.bindings.children]]
-    iconPath = 'rectangle.center.inset.filled'
-    key = 'f'
-    label = 'Center Third'
-    url = 'tuna://run?subject=url:raycast://extensions/raycast/window-management/center-third&action=tuna.common-actions/open-url'
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
 
-    [[comboMode.bindings.children]]
-    iconPath = 'rectangle.trailingthird.inset.filled'
-    key = 'g'
-    label = 'Last Third'
-    url = 'tuna://run?subject=url:raycast://extensions/raycast/window-management/last-third&action=tuna.common-actions/open-url'
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/send-global-keys'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'text:ctrl+opt+d' ]
+                type = 'savedCommand'
 
-    [[comboMode.bindings.children]]
-    iconPath = 'rectangle.lefthalf.filled'
-    key = 'h'
-    label = 'Left Half'
-    url = 'tuna://run?subject=url:raycast://extensions/raycast/window-management/left-half&action=tuna.common-actions/open-url'
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'rectangle.split.3x1'
+        key = 'e'
+        label = 'First Two Thirds'
 
-    [[comboMode.bindings.children]]
-    iconPath = 'rectangle.inset.topright.filled'
-    key = 'i'
-    label = 'Top Right Quarter'
-    url = 'tuna://run?subject=url:raycast://extensions/raycast/window-management/top-right-quarter&action=tuna.common-actions/open-url'
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
 
-    [[comboMode.bindings.children]]
-    iconPath = 'rectangle.bottomhalf.filled'
-    key = 'j'
-    label = 'Bottom Half'
-    url = 'tuna://run?subject=url:raycast://extensions/raycast/window-management/bottom-half&action=tuna.common-actions/open-url'
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/send-global-keys'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'text:ctrl+opt+e' ]
+                type = 'savedCommand'
 
-    [[comboMode.bindings.children]]
-    iconPath = 'rectangle.tophalf.filled'
-    key = 'k'
-    label = 'Top Half'
-    url = 'tuna://run?subject=url:raycast://extensions/raycast/window-management/top-half&action=tuna.common-actions/open-url'
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'rectangle.fill'
+        key = 'enter'
+        label = 'Maximize'
 
-    [[comboMode.bindings.children]]
-    iconPath = 'rectangle.righthalf.filled'
-    key = 'l'
-    label = 'Right Half'
-    url = 'tuna://run?subject=url:raycast://extensions/raycast/window-management/right-half&action=tuna.common-actions/open-url'
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
 
-    [[comboMode.bindings.children]]
-    iconPath = 'rectangle.inset.bottomright.filled'
-    key = 'm'
-    label = 'Bottom Right Quarter'
-    url = 'tuna://run?subject=url:raycast://extensions/raycast/window-management/bottom-right-quarter&action=tuna.common-actions/open-url'
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/send-global-keys'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'text:ctrl+opt+return' ]
+                type = 'savedCommand'
 
-    [[comboMode.bindings.children]]
-    iconPath = 'rectangle.inset.bottomleft.filled'
-    key = 'n'
-    label = 'Bottom Left Quarter'
-    url = 'tuna://run?subject=url:raycast://extensions/raycast/window-management/bottom-left-quarter&action=tuna.common-actions/open-url'
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'rectangle.center.inset.filled'
+        key = 'f'
+        label = 'Center Third'
 
-    [[comboMode.bindings.children]]
-    iconPath = 'arrow.right.square'
-    key = 'o'
-    label = 'Next Desktop'
-    url = 'tuna://run?subject=url:raycast://extensions/raycast/window-management/next-desktop&action=tuna.common-actions/open-url'
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
 
-    [[comboMode.bindings.children]]
-    iconPath = 'rectangle.split.3x1'
-    key = 'r'
-    label = 'Center Two Thirds'
-    url = 'tuna://run?subject=url:raycast://extensions/raycast/window-management/center-two-thirds&action=tuna.common-actions/open-url'
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/send-global-keys'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'text:ctrl+opt+f' ]
+                type = 'savedCommand'
 
-    [[comboMode.bindings.children]]
-    iconPath = 'rectangle.split.3x1'
-    key = 't'
-    label = 'Last Two Thirds'
-    url = 'tuna://run?subject=url:raycast://extensions/raycast/window-management/last-two-thirds&action=tuna.common-actions/open-url'
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'rectangle.trailingthird.inset.filled'
+        key = 'g'
+        label = 'Last Third'
 
-    [[comboMode.bindings.children]]
-    iconPath = 'rectangle.inset.topleft.filled'
-    key = 'u'
-    label = 'Top Left Quarter'
-    url = 'tuna://run?subject=url:raycast://extensions/raycast/window-management/top-left-quarter&action=tuna.common-actions/open-url'
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
 
-    [[comboMode.bindings.children]]
-    iconPath = 'arrow.left.square'
-    key = 'y'
-    label = 'Previous Desktop'
-    url = 'tuna://run?subject=url:raycast://extensions/raycast/window-management/previous-desktop&action=tuna.common-actions/open-url'
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/send-global-keys'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'text:ctrl+opt+g' ]
+                type = 'savedCommand'
 
-    [[comboMode.bindings.children]]
-    iconPath = 'arrow.uturn.backward'
-    key = 'z'
-    label = 'Restore'
-    url = 'tuna://run?subject=url:raycast://extensions/raycast/window-management/restore&action=tuna.common-actions/open-url'
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'rectangle.lefthalf.filled'
+        key = 'h'
+        label = 'Left Half'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/send-global-keys'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'text:ctrl+opt+left' ]
+                type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'rectangle.inset.topright.filled'
+        key = 'i'
+        label = 'Top Right Quarter'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/send-global-keys'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'text:ctrl+opt+i' ]
+                type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'rectangle.bottomhalf.filled'
+        key = 'j'
+        label = 'Bottom Half'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/send-global-keys'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'text:ctrl+opt+down' ]
+                type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'rectangle.tophalf.filled'
+        key = 'k'
+        label = 'Top Half'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/send-global-keys'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'text:ctrl+opt+up' ]
+                type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'rectangle.righthalf.filled'
+        key = 'l'
+        label = 'Right Half'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/send-global-keys'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'text:ctrl+opt+right' ]
+                type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'rectangle.inset.bottomright.filled'
+        key = 'm'
+        label = 'Bottom Right Quarter'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/send-global-keys'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'text:ctrl+opt+k' ]
+                type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'rectangle.inset.bottomleft.filled'
+        key = 'n'
+        label = 'Bottom Left Quarter'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/send-global-keys'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'text:ctrl+opt+j' ]
+                type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'arrow.right.square'
+        key = 'o'
+        label = 'Next Desktop'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/send-global-keys'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'text:ctrl+right' ]
+                type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'rectangle.split.3x1'
+        key = 'r'
+        label = 'Center Two Thirds'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/send-global-keys'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'text:ctrl+opt+r' ]
+                type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'rectangle.split.3x1'
+        key = 't'
+        label = 'Last Two Thirds'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/send-global-keys'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'text:ctrl+opt+t' ]
+                type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'rectangle.inset.topleft.filled'
+        key = 'u'
+        label = 'Top Left Quarter'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/send-global-keys'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'text:ctrl+opt+u' ]
+                type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'arrow.left.square'
+        key = 'y'
+        label = 'Previous Desktop'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/send-global-keys'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'text:ctrl+left' ]
+                type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'arrow.uturn.backward'
+        key = 'z'
+        label = 'Restore'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/send-global-keys'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'text:ctrl+opt+backspace' ]
+                type = 'savedCommand'
 
 [[comboMode.bindings]]
 iconPath = '/Applications/Tuna.app'
 key = 'x'
 label = 'Misc'
 
-    [[comboMode.bindings.children]]
-    iconPath = 'waveform'
-    key = 'd'
-    label = 'Dictation History'
-    url = 'tuna://run?subject=tuna.dictation-history/dictation.history.search&action=tuna.common-actions/browse'
+    [comboMode.bindings.destination]
+    type = 'group'
 
-    [[comboMode.bindings.children]]
-    iconPath = 'eyedropper'
-    key = 'p'
-    label = 'Pick Color'
-    url = 'tuna://run?subject=tuna.color-tools/pick-color&action=tuna.common-actions/run'
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'eyedropper'
+        key = 'p'
+        label = 'Pick Color'
 
-    [[comboMode.bindings.children]]
-    iconPath = 'tray.full'
-    key = 's'
-    label = 'Shelf'
-    url = 'tuna://run?subject=tuna.shelf/shelf.root&action=tuna.common-actions/browse'
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
 
-    [[comboMode.bindings.children]]
-    iconPath = 'character.cursor.ibeam'
-    key = 't'
-    label = 'Text Mode'
-    url = 'tuna://text'
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/run'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'tuna.color-tools/pick-color' ]
+                type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'tray.full'
+        key = 's'
+        label = 'Shelf'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'command'
+
+                [comboMode.bindings.destination.bindings.destination.command]
+                actionIdentifier = 'tuna.common-actions/browse'
+                behavior = 'run'
+                presentation = 'automatic'
+                subjectIdentifiers = [ 'tuna.shelf/shelf.root' ]
+                type = 'savedCommand'
+
+        [[comboMode.bindings.destination.bindings]]
+        iconPath = 'character.cursor.ibeam'
+        key = 't'
+        label = 'Text Mode'
+
+            [comboMode.bindings.destination.bindings.destination]
+            type = 'route'
+
+                [comboMode.bindings.destination.bindings.destination.route]
+                type = 'text'
 
 [hotkeys.app.activate]
 carbonKeyCode = 38
@@ -1181,49 +2907,28 @@ carbonKeyCode = 4
 carbonModifiers = 6912
 
 [[hotkeys.custom]]
-id = '14D9D3A6-4584-42DC-9D92-D59ABC5985A7'
-presentation = 'auto'
-
-    [hotkeys.custom.command]
-    actionIdentifier = 'tuna.prompts.actions/send-to-prompt'
-    subjectIdentifier = 'tuna.current-selection/Current Text Selection'
-    targetIdentifier = 'tuna.prompts//Users/eyayaw/Developer/dotfiles/tuna/.config/tuna/Prompts/summarize.md'
-
-    [hotkeys.custom.shortcut]
-    carbonKeyCode = 25
-    carbonModifiers = 6912
-
-[[hotkeys.custom]]
 id = '1754B4B2-8661-427C-858C-09F3FD803639'
-presentation = 'auto'
 
     [hotkeys.custom.command]
     actionIdentifier = 'tuna.common-actions/run'
-    subjectIdentifier = 'tuna.combo-groups/x'
+    behavior = 'run'
+    presentation = 'automatic'
+    subjectIdentifiers = [ 'tuna.combo-groups/x' ]
+    type = 'savedCommand'
 
     [hotkeys.custom.shortcut]
     carbonKeyCode = 7
     carbonModifiers = 6912
 
 [[hotkeys.custom]]
-id = '1AD4B33E-95DE-48C6-83FF-56EFBC5F51AE'
-presentation = 'auto'
-
-    [hotkeys.custom.command]
-    actionIdentifier = 'tuna.common-actions/resolve'
-    subjectIdentifier = 'tuna.current-selection/current'
-
-    [hotkeys.custom.shortcut]
-    carbonKeyCode = 34
-    carbonModifiers = 6912
-
-[[hotkeys.custom]]
 id = '26BAE5E7-7D98-423A-AE87-690EA5C53A5B'
-presentation = 'auto'
 
     [hotkeys.custom.command]
     actionIdentifier = 'tuna.common-actions/run'
-    subjectIdentifier = 'tuna.combo-groups/c'
+    behavior = 'run'
+    presentation = 'automatic'
+    subjectIdentifiers = [ 'tuna.combo-groups/c' ]
+    type = 'savedCommand'
 
     [hotkeys.custom.shortcut]
     carbonKeyCode = 8
@@ -1231,11 +2936,13 @@ presentation = 'auto'
 
 [[hotkeys.custom]]
 id = '3A61DDB0-1469-4785-AA85-A050344AC68E'
-presentation = 'auto'
 
     [hotkeys.custom.command]
-    actionIdentifier = 'tuna.common-actions/stage'
-    subjectIdentifier = 'tuna.combo-groups/w'
+    actionIdentifier = 'tuna.common-actions/run'
+    behavior = 'run'
+    presentation = 'automatic'
+    subjectIdentifiers = [ 'tuna.combo-groups/w' ]
+    type = 'savedCommand'
 
     [hotkeys.custom.shortcut]
     carbonKeyCode = 13
@@ -1243,11 +2950,13 @@ presentation = 'auto'
 
 [[hotkeys.custom]]
 id = '51C615C7-226A-4BF5-B223-189CCCF8BAA7'
-presentation = 'auto'
 
     [hotkeys.custom.command]
     actionIdentifier = 'tuna.common-actions/run'
-    subjectIdentifier = 'tuna.combo-groups/k'
+    behavior = 'run'
+    presentation = 'automatic'
+    subjectIdentifiers = [ 'tuna.combo-groups/k' ]
+    type = 'savedCommand'
 
     [hotkeys.custom.shortcut]
     carbonKeyCode = 40
@@ -1255,60 +2964,41 @@ presentation = 'auto'
 
 [[hotkeys.custom]]
 id = '65B31C01-D719-4D1F-A155-81E81802C5B8'
-presentation = 'auto'
 
     [hotkeys.custom.command]
     actionIdentifier = 'tuna.common-actions/run'
-    subjectIdentifier = 'tuna.combo-groups/t'
+    behavior = 'run'
+    presentation = 'automatic'
+    subjectIdentifiers = [ 'tuna.combo-groups/t' ]
+    type = 'savedCommand'
 
     [hotkeys.custom.shortcut]
     carbonKeyCode = 17
     carbonModifiers = 6912
 
 [[hotkeys.custom]]
-id = '70645ED7-CACD-4CA1-B35F-D3AB538BC327'
-presentation = 'auto'
-
-    [hotkeys.custom.command]
-    actionIdentifier = 'tuna.prompts.actions/send-to-prompt'
-    subjectIdentifier = 'tuna.current-selection/Current Text Selection'
-    targetIdentifier = 'tuna.prompts//Users/eyayaw/Developer/dotfiles/tuna/.config/tuna/Prompts/improve-writing.md'
-
-    [hotkeys.custom.shortcut]
-    carbonKeyCode = 28
-    carbonModifiers = 6912
-
-[[hotkeys.custom]]
 id = '75D36CB8-756C-47E9-BCD1-A9D5CF3629BF'
-presentation = 'auto'
 
     [hotkeys.custom.command]
     actionIdentifier = 'tuna.common-actions/run'
-    subjectIdentifier = 'tuna.combo-groups/l'
+    behavior = 'run'
+    presentation = 'automatic'
+    subjectIdentifiers = [ 'tuna.combo-groups/l' ]
+    type = 'savedCommand'
 
     [hotkeys.custom.shortcut]
     carbonKeyCode = 37
     carbonModifiers = 6912
 
 [[hotkeys.custom]]
-id = '842C7B90-84F8-46B2-A5E7-2DAE2DB91206'
-presentation = 'auto'
-
-    [hotkeys.custom.command]
-    actionIdentifier = 'tuna.common-actions/run'
-    subjectIdentifier = 'tuna.combo-groups/p'
-
-    [hotkeys.custom.shortcut]
-    carbonKeyCode = 35
-    carbonModifiers = 6912
-
-[[hotkeys.custom]]
 id = '96FDCF35-654A-417E-BC5B-1A4766A67BC8'
-presentation = 'auto'
 
     [hotkeys.custom.command]
     actionIdentifier = 'tuna.common-actions/run'
-    subjectIdentifier = 'tuna.combo-groups/m'
+    behavior = 'run'
+    presentation = 'automatic'
+    subjectIdentifiers = [ 'tuna.combo-groups/m' ]
+    type = 'savedCommand'
 
     [hotkeys.custom.shortcut]
     carbonKeyCode = 46
@@ -1316,11 +3006,13 @@ presentation = 'auto'
 
 [[hotkeys.custom]]
 id = '97809554-C779-4EBD-85BA-AF1C56BFBDD3'
-presentation = 'auto'
 
     [hotkeys.custom.command]
     actionIdentifier = 'tuna.common-actions/run'
-    subjectIdentifier = 'tuna.combo-groups/s'
+    behavior = 'run'
+    presentation = 'automatic'
+    subjectIdentifiers = [ 'tuna.combo-groups/s' ]
+    type = 'savedCommand'
 
     [hotkeys.custom.shortcut]
     carbonKeyCode = 1
@@ -1328,11 +3020,13 @@ presentation = 'auto'
 
 [[hotkeys.custom]]
 id = 'A80B8019-6D7B-492B-B3F5-06C6C33DCBE8'
-presentation = 'auto'
 
     [hotkeys.custom.command]
     actionIdentifier = 'tuna.common-actions/run'
-    subjectIdentifier = 'tuna.combo-groups/r'
+    behavior = 'run'
+    presentation = 'automatic'
+    subjectIdentifiers = [ 'tuna.combo-groups/r' ]
+    type = 'savedCommand'
 
     [hotkeys.custom.shortcut]
     carbonKeyCode = 15
@@ -1340,11 +3034,13 @@ presentation = 'auto'
 
 [[hotkeys.custom]]
 id = 'B7D99E7E-9E37-431E-BCFC-80BDEF569924'
-presentation = 'auto'
 
     [hotkeys.custom.command]
     actionIdentifier = 'tuna.common-actions/run'
-    subjectIdentifier = 'tuna.combo-groups/o'
+    behavior = 'run'
+    presentation = 'automatic'
+    subjectIdentifiers = [ 'tuna.combo-groups/o' ]
+    type = 'savedCommand'
 
     [hotkeys.custom.shortcut]
     carbonKeyCode = 31
@@ -1352,43 +3048,54 @@ presentation = 'auto'
 
 [[hotkeys.custom]]
 id = 'C899BE08-DF09-4E15-B6E3-3CE1F4E38FA0'
-presentation = 'auto'
 
     [hotkeys.custom.command]
     actionIdentifier = 'tuna.common-actions/run'
-    subjectIdentifier = 'tuna.combo-groups/g'
+    behavior = 'run'
+    presentation = 'automatic'
+    subjectIdentifiers = [ 'tuna.combo-groups/g' ]
+    type = 'savedCommand'
 
     [hotkeys.custom.shortcut]
     carbonKeyCode = 5
     carbonModifiers = 6912
 
 [[hotkeys.custom]]
-id = 'F66E69EF-FB76-43C6-83CE-4A5EEAF93C55'
-presentation = 'auto'
-
-    [hotkeys.custom.command]
-    actionIdentifier = 'tuna.prompts.actions/send-to-prompt'
-    subjectIdentifier = 'tuna.current-selection/Current Text Selection'
-    targetIdentifier = 'tuna.prompts//Users/eyayaw/Developer/dotfiles/tuna/.config/tuna/Prompts/fix-spelling-grammar.md'
-
-    [hotkeys.custom.shortcut]
-    carbonKeyCode = 26
-    carbonModifiers = 6912
-
-[[hotkeys.custom]]
 id = 'F73A0BE5-9E8B-40BD-804B-9A7955E61945'
-presentation = 'auto'
 
     [hotkeys.custom.command]
     actionIdentifier = 'tuna.common-actions/run'
-    subjectIdentifier = 'tuna.combo-groups/b'
+    behavior = 'run'
+    presentation = 'automatic'
+    subjectIdentifiers = [ 'tuna.combo-groups/b' ]
+    type = 'savedCommand'
 
     [hotkeys.custom.shortcut]
     carbonKeyCode = 11
     carbonModifiers = 6912
 
+[[hotkeys.custom]]
+id = 'A3A68EF7-8DAB-5345-BF38-96230AA5C532'
+
+    [hotkeys.custom.command]
+    actionIdentifier = 'tuna.common-actions/run'
+    behavior = 'run'
+    presentation = 'automatic'
+    subjectIdentifiers = [ 'tuna.combo-groups/v' ]
+    type = 'savedCommand'
+
+    [hotkeys.custom.shortcut]
+    carbonKeyCode = 9
+    carbonModifiers = 6912
+
 [settings]
+appPresentationMode = 'never'
+clipboardHistoryEnabled = false
 comboModeCheatsheetDelayMS = 1000
+comboModeKeyboardLayoutBehavior = 'forceUS'
+launcherInputSourceIdentifier = 'com.apple.keylayout.US'
+shelfAutoCloseWhenTasksComplete = true
+spacebarBehavior = 'jumpToTargetPane'
 switchToTextModeWhenNoResults = true
 
 [[smartLinks.entries]]
@@ -1534,9 +3241,3 @@ enabled = true
 name = 'YouTube'
 requiresInput = true
 template = 'https://www.youtube.com/results?search_query={{input}}'
-
-[[catalogSettings]]
-catalogIdentifier = 'tuna.prompts'
-
-    [catalogSettings.values]
-    Provider = 'apple'

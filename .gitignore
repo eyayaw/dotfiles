@@ -6,3 +6,5 @@ snippets/private.toml
 snippets/build/
 !claude/.claude
 !codex/.codex
+tuna/.config/tuna/config-*.toml
+tuna/.config/tuna/config.toml.backup-*
