@@ -16,8 +16,8 @@ From the repo root, stow the package, which links `~/.config/tuna` to `tuna/.con
 stow -t ~ tuna
 ```
 
-In Tuna's Settings → General → Configuration, choose a custom folder and pick `~/.config/tuna`.
-Tuna reads and writes `config.toml` through the link, so its edits land in the repo. Check both:
+In Tuna's Settings → General → Configuration, choose a custom folder and pick `~/.config/tuna`. Tuna
+reads and writes `config.toml` through the link, so its edits land in the repo. Check both:
 
 ```sh
 defaults read com.brnbw.Tuna ConfigSyncCustomFolderPath; readlink ~/.config/tuna
@@ -109,8 +109,12 @@ the current app or one you name, and its chord syntax: modifiers joined by `+`, 
 A Send Global Keys subject is `text:` plus such a chord, as in `text:ctrl+opt+left`;
 `tuna run ctrl+opt+shift+c tuna.common-actions/send-global-keys` presses one from the command line.
 In our tests the modifiers `ctrl`, `opt`, `cmd`, and `shift`, letters, and the keys `left`,
-`return`, and `backspace` worked. The leaves also use `right`, `up`, `down`, and `space`, which are
-untested, so suspect those first when a leaf does nothing.
+`return`, and `backspace` worked, and `fn` failed with "Unsupported modifier fn". macOS stores Move
+left a space and Move right a space as ⌃ plus the fn flag (mask `8650752` in
+`com.apple.symbolichotkeys`), so ⌃← from Send Global Keys does not switch desktops; `w y` and `w o`
+run `osascript` to have System Events press the arrow key codes, which did. The leaves also use
+`right`, `up`, `down`, and `space`, which are untested, so suspect those first when a leaf does
+nothing.
 
 Several groups work only while another app keeps the shortcut or keyword a leaf sends. Nothing
 reports the break: the leaf runs and nothing happens.
@@ -118,7 +122,7 @@ reports the break: the leaf runs and nothing happens.
 | Leaves | Send or call | Breaks when |
 |---|---|---|
 | `w`, except `y` and `o` | Magnet's default shortcuts, ⌃⌥ plus a key | a shortcut changes in Magnet's settings |
-| `w y`, `w o` | ⌃← and ⌃→, macOS's Move left a space and Move right a space | those are off in System Settings → Keyboard → Keyboard Shortcuts → Mission Control |
+| `w y`, `w o` | System Events key codes 123 and 124 with ⌃, for macOS's Move left a space and Move right a space | those are off in System Settings → Keyboard → Keyboard Shortcuts → Mission Control |
 | `v` | the chords in [`../pastebot`](../pastebot/README.md#hotkeys) | a chord changes in Pastebot, or a re-imported filter has no chord yet |
 | `r f`, `r k`, `r n` | Alfred's AppleScript `search` with its default keywords `open`, `define`, and `snip` | one of those keywords changes in Alfred |
 | `r o` | ⌃⌘Space, macOS's shortcut for the emoji and symbols viewer | that shortcut changes |

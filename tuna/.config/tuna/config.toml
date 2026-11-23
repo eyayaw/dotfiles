@@ -2764,10 +2764,10 @@ label = 'Window'
             type = 'command'
 
                 [comboMode.bindings.destination.bindings.destination.command]
-                actionIdentifier = 'tuna.common-actions/send-global-keys'
+                actionIdentifier = 'tuna.common-actions/run-text-as-shell-command'
                 behavior = 'run'
                 presentation = 'automatic'
-                subjectIdentifiers = [ 'text:ctrl+right' ]
+                subjectIdentifiers = [ "text:osascript -e 'tell application \"System Events\" to key code 124 using control down'" ]
                 type = 'savedCommand'
 
         [[comboMode.bindings.destination.bindings]]
@@ -2824,10 +2824,10 @@ label = 'Window'
             type = 'command'
 
                 [comboMode.bindings.destination.bindings.destination.command]
-                actionIdentifier = 'tuna.common-actions/send-global-keys'
+                actionIdentifier = 'tuna.common-actions/run-text-as-shell-command'
                 behavior = 'run'
                 presentation = 'automatic'
-                subjectIdentifiers = [ 'text:ctrl+left' ]
+                subjectIdentifiers = [ "text:osascript -e 'tell application \"System Events\" to key code 123 using control down'" ]
                 type = 'savedCommand'
 
         [[comboMode.bindings.destination.bindings]]
