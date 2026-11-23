@@ -1,18 +1,15 @@
+# Make env vars available to R
+readRenviron("~/.localrc")
+
 options(
   prompt = "R> ",
   max.print = 100L,
   max = 10L,
   example.ask = TRUE,
   warnPartialMatchArgs = TRUE,
-  warnPartialMatchAttr = TRUE
-)
-
-
-# repos ----
-# options(install.packages.check.source = "no")
-# Enable multiple universes
-options(
+  warnPartialMatchAttr = TRUE,
   # error = recover,
+  # install.packages.check.source = "no",
   repos = c(
     rspm = "https://packagemanager.rstudio.com/all/latest",
     CRAN = "https://cran.r-project.org"
@@ -61,7 +58,6 @@ local({
 
   options(na.action = na.warn)
 
-
   # vs-code r options ----
   options(languageserver.formatting_style = function(options) {
     trans = styler::tidyverse_style(strict = FALSE, indent_by = options$tabSize)
@@ -69,6 +65,10 @@ local({
     trans
   })
   # Disable completion from the language server
-  options(languageserver.server_capabilities =
-    list(completionProvider = FALSE, completionItemResolve = FALSE))
+  # options(
+  #   languageserver.server_capabilities = list(
+  #     completionProvider = FALSE,
+  #     completionItemResolve = FALSE
+  #   )
+  # )
 })
