@@ -1,60 +1,156 @@
--- Rex keys in the tmux style: a ctrl+space prefix and vim motions.
--- Apply with `rex config reload`; `rex keymap` lists what loaded.
+-- Rex keys: ⌘ chords for the everyday moves, and a ⌘J menu that groups the rest by what they act on.
+-- A key not bound here keeps Rex's default: https://www.superlogical.com/rex/docs/reference/mac-actions.
+--
+-- After an edit, run `rex config check && rex config reload`. After a Rex update, also run
+-- scripts/rex-check.sh in the dotfiles repo: it lists bindings whose action Rex no longer has.
 
-local prefix = "ctrl+space>"
-local dirs = { h = "left", j = "down", k = "up", l = "right" }
+-- Chords --------------------------------------------------------------------------------------
 
--- press the prefix twice to send it to the program
-rex.bind(prefix .. "ctrl+space", "pane.send_key", { key = "ctrl+space" })
+-- ⌃⌘ arrows resize the pane, repeating while held, and ⌃⌘= evens out the splits.
+rex.bind("ctrl+cmd+left", "pane.resize", { direction = "left" })
+rex.bind("ctrl+cmd+right", "pane.resize", { direction = "right" })
+rex.bind("ctrl+cmd+up", "pane.resize", { direction = "up" })
+rex.bind("ctrl+cmd+down", "pane.resize", { direction = "down" })
+rex.bind("ctrl+cmd+=", "pane.balance")
+rex.bind("alt+cmd+n", "pane.new_floating")
 
-rex.bind(prefix .. "s", "session.switch")
-rex.bind(prefix .. "shift+4", "session.rename")
+-- ⌥⌘[ and ⌥⌘] go back and forward through the panes you visited, in any tab or session, and
+-- ⌥⇧⌘[ and ⌥⇧⌘] move the tab.
+rex.bind("alt+cmd+[", "client.navigate.back")
+rex.bind("alt+cmd+]", "client.navigate.forward")
+rex.bind("alt+shift+cmd+[", "client.tab.move.backward")
+rex.bind("alt+shift+cmd+]", "client.tab.move.forward")
 
-rex.bind(prefix .. "c", "client.tab.new")
-rex.bind(prefix .. "n", "client.tab.next")
-rex.bind(prefix .. "p", "client.tab.previous")
-rex.bind(prefix .. ",", "client.tab.rename")
-for i = 1, 9 do
-  rex.bind(prefix .. i, "client.tab.goto", { index = i })
+rex.bind("shift+cmd+r", "client.tab.rename")
+rex.bind("alt+shift+cmd+r", "session.rename")
+
+-- ⌘B toggles the sidebar, as in Zed and VS Code, and ⌘/ opens the palette.
+rex.bind("cmd+/", "client.palette.toggle")
+rex.bind("cmd+b", "client.sidebar.toggle")
+
+-- ⌘J tree -------------------------------------------------------------------------------------
+
+-- ⌘J opens a menu of nouns, a noun opens its verbs, and a verb runs. A noun can hold nouns, as
+-- ⌘J p m holds the pane's moves. Each list is a key mode, which Rex shows at once under the
+-- mode's name and ends after one of its keys. Backspace goes up one list, Escape leaves, and any
+-- other key does nothing.
+--
+-- A verb keeps its letter in every noun that has it: n new, x close, o the others, r rename,
+-- [ ] previous and next, m move, and arrows a direction.
+
+-- Rex shows a binding's arguments after its title, so ⌘J v m runs this action for a plain one.
+rex.action({
+  name = "appearance_toggle",
+  title = "Toggle Light/Dark",
+  description = "Switches between the light and the dark appearance.",
+  category = "View",
+  keywords = "appearance theme mode",
+  run = function()
+    rex.client.queue("client.appearance.switch_mode", { mode = "toggle" })
+  end,
+})
+
+-- A named list of { key, action } entries, where an entry's action can be another group.
+local function group(name, verbs)
+  return { name = name, verbs = verbs }
 end
 
-rex.bind(prefix .. "shift+\\", "pane.split", { direction = "right" })
-rex.bind(prefix .. "-", "pane.split", { direction = "down" })
-rex.bind(prefix .. "x", "pane.close")
-rex.bind(prefix .. "z", "pane.zoom")
-rex.bind(prefix .. "o", "pane.focus_next")
-rex.bind(prefix .. "shift+1", "pane.move_to_new_tab")
-for key, dir in pairs(dirs) do
-  rex.bind(prefix .. key, "pane.focus", { direction = dir })
-  rex.bind(prefix .. "shift+" .. key, "pane.move", { direction = dir })
+local menu = group("menu", {
+  { "j", group("jump", {
+    { "j", "pane.go_to" }, -- needs Rex's experimental New Quick Switcher setting
+    { "d", "pane.go_to_directory" },
+    { "a", "pane.view_activity" },
+    { "[", "client.navigate.back" },
+    { "]", "client.navigate.forward" },
+  }) },
+  { "p", group("pane", {
+    { "n", "pane.split.auto" },
+    { "left", "pane.split.left" },
+    { "right", "pane.split.right" },
+    { "up", "pane.split.up" },
+    { "down", "pane.split.down" },
+    { "x", "pane.close" },
+    { "o", "pane.close_others" },
+    { "r", "pane.rename" },
+    { "z", "pane.zoom" },
+    { "f", "pane.float" },
+    { "[", "pane.focus_previous" },
+    { "]", "pane.focus_next" },
+    { "c", "pane.copy_id" },
+    { "m", group("move", {
+      { "left", "pane.move.left" },
+      { "right", "pane.move.right" },
+      { "up", "pane.move.up" },
+      { "down", "pane.move.down" },
+      { "t", "pane.move_to_tab" },
+      { "n", "pane.move_to_new_tab" },
+    }) },
+    { "i", group("insert", {
+      { "f", "pane.insert_file" },
+      { "p", "pane.insert_photo" },
+      { "d", "pane.insert_path" },
+    }) },
+  }) },
+  { "t", group("tab", {
+    { "n", "client.tab.new" },
+    { "x", "client.tab.close" },
+    { "o", "client.tab.close_others" },
+    { "r", "client.tab.rename" },
+    { "[", "client.tab.previous" },
+    { "]", "client.tab.next" },
+    { "m", "client.tab.move_to_new_window" },
+    { ",", "client.tab.move_to_previous_session" }, -- the < and > keys
+    { ".", "client.tab.move_to_next_session" },
+    { "u", "client.tab.mute" },
+  }) },
+  { "s", group("session", {
+    { "n", "session.new" },
+    { "h", "session.new.on_host" },
+    { "x", "session.close" },
+    { "u", "session.undo_close" },
+    { "r", "session.rename" },
+    { "s", "session.switch" },
+    { "[", "session.previous" },
+    { "]", "session.next" },
+    { "c", "session.collapse" },
+    { "o", "session.collapse_others" },
+    { "e", "session.expand" },
+  }) },
+  { "h", group("host", {
+    { "s", "client.host.switch" },
+    { "a", "client.host.add" },
+    { "x", "client.host.remove" },
+    { "c", "client.host.connect" },
+    { "d", "client.host.disconnect" },
+    { "p", "client.host.forward_port" },
+  }) },
+  { "v", group("view", {
+    { "t", "client.theme.change" },
+    { "m", "appearance_toggle" },
+    { "r", "client.config.reload" },
+    { "c", "client.config.copy_path" },
+    { "f", "client.sidebar.filter.focus" },
+  }) },
+})
+
+-- Binds a group's keys in its mode, the keys of each group inside it in theirs, and backspace
+-- to the group above. Rex lists a mode's last binding first, so each list is bound from its end.
+-- The mode is exclusive, so a key it doesn't bind never reaches the pane.
+local function bind(list, above)
+  rex.mode(list.name, { exclusive = true })
+  if above ~= nil then
+    rex.bind(list.name .. "/backspace", "client.mode.enter", { name = above, once = true })
+  end
+  for i = #list.verbs, 1, -1 do
+    local key, action = list.verbs[i][1], list.verbs[i][2]
+    if type(action) == "table" then
+      rex.bind(list.name .. "/" .. key, "client.mode.enter", { name = action.name, once = true })
+      bind(action, list.name)
+    else
+      rex.bind(list.name .. "/" .. key, action)
+    end
+  end
 end
 
--- scrollback: jump between shell prompts, search
-rex.bind(prefix .. "[", "client.prompt.previous")
-rex.bind(prefix .. "]", "client.prompt.next")
-rex.bind(prefix .. "/", "client.find.open")
-
--- resize mode: hjkl resizes, shift for bigger steps, = balances, esc leaves
-rex.mode("resize", { exclusive = true })
-rex.bind(prefix .. "r", "client.mode.enter", { name = "resize" })
-for key, dir in pairs(dirs) do
-  rex.bind("resize/" .. key, "pane.resize", { direction = dir })
-  rex.bind("resize/shift+" .. key, "pane.resize", { direction = dir, amount = 15 })
-end
-rex.bind("resize/=", "pane.balance")
-
--- vim-tmux-navigator: ctrl+hjkl moves between panes, but goes to vim and fzf,
--- which use it themselves, and to the terminal when no pane lies that way.
-local uses_ctrl_hjkl = { vim = true, nvim = true, fzf = true }
-for key, dir in pairs(dirs) do
-  rex.bind("ctrl+" .. key, function(ctx, ev)
-    local proc = rex.block.call("com.superlogical.terminal", "process",
-      { block_id = ctx.block_id })
-    local fg = proc and proc.foreground
-    if fg and uses_ctrl_hjkl[fg.name] then return false end
-    local before = rex.session.view{}
-    local after = rex.session.focus_direction{ direction = dir }
-    -- revision is unchanged when focus did not move
-    return before ~= nil and after ~= nil and after.revision ~= before.revision
-  end)
-end
+rex.bind("cmd+j", "client.mode.enter", { name = "menu", once = true })
+bind(menu)
