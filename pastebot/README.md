@@ -72,7 +72,7 @@ one's rules, color, or icon later, right-click it and choose Show Pastebin Info.
 | Images | Clipping Type is Image; Clipping Type is Animated GIF |
 | Files | Clipping Type is File |
 | DOIs & Papers | Text matches regex `(?s)(.*[^0-9A-Za-z])?10[.][0-9]{4,9}/[^[:space:]]+.*`; Text contains `arxiv.org`, `ssrn.com`, or `doi.org`, one condition each |
-| Terminal | Source App is Rex, Rex Beta, Ghostty, or Terminal, one condition each |
+| Terminal | Source App is Rex, Ghostty, or Terminal, one condition each |
 | Secrets Sweep | Text matches regex `(?s)(.*[^A-Za-z0-9])?(sk-[A-Za-z0-9_-]{20,}\|gh[pousr]_[A-Za-z0-9]{36}\|github_pat_\|xox[abprs]-\|AKIA[0-9A-Z]{16}\|-----BEGIN [A-Z ]*PRIVATE KEY).*` |
 
 In the regexes, type each `|` without the backslash that the table needs. Review Secrets Sweep

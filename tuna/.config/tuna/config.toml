@@ -1808,7 +1808,7 @@ label = 'Open Apps'
                 type = 'savedCommand'
 
         [[comboMode.bindings.destination.bindings]]
-        iconPath = '/Applications/Rex Beta.app'
+        iconPath = '/Applications/Rex.app'
         key = 'j'
         label = 'Rex'
 
@@ -1819,7 +1819,7 @@ label = 'Open Apps'
                 actionIdentifier = 'tuna.common-actions/open'
                 behavior = 'run'
                 presentation = 'automatic'
-                subjectIdentifiers = [ 'tuna.applications//Applications/Rex Beta.app' ]
+                subjectIdentifiers = [ 'tuna.applications//Applications/Rex.app' ]
                 type = 'savedCommand'
 
         [[comboMode.bindings.destination.bindings]]

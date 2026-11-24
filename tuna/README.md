@@ -69,7 +69,7 @@ layout enabled on every Mac.
 | K | Screenshot | Shottr: k area, a area then copy, edit, pin, save, or thumbnail, f fullscreen, w window, s scrolling, r repeat area, o OCR, m more; v records with macOS |
 | L | LLMs | c ChatGPT, g ChatGPT Web, j Claude app, k Claude, n Gemini, l LM Studio, o Ollama, f AgentsView |
 | M | Socials | b Bluesky, d Discord, e Mastodon, f Fedica, g Telegram, l LinkedIn, m Messages, r Reddit, s Signal, t Twitter, w WhatsApp, y YouTube |
-| O | Open Apps | one key per app, such as e Zed, f Finder, j Rex Beta, l Zotero, s Safari, t Things |
+| O | Open Apps | one key per app, such as e Zed, f Finder, j Rex, l Zotero, s Safari, t Things |
 | R | Tools | Alfred: f file search, k dictionary, n snippets; o macOS emoji picker |
 | S | System | p play/pause, b and n tracks, m mute, t light/dark, l lock, d sleep displays, s sleep, r restart, q shut down, e empty Trash |
 | T | Things | i Inbox, t Today, u Upcoming, a Anytime, p projects, n new to-do, s search, m more |
