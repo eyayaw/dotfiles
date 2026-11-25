@@ -4,6 +4,8 @@
 -- After an edit, run `rex config check && rex config reload`. After a Rex update, also run
 -- scripts/rex-check.sh in the dotfiles repo: it lists bindings whose action Rex no longer has.
 
+local workspace = require("workspace") -- the program and repo actions under ⌘J
+
 -- Chords --------------------------------------------------------------------------------------
 
 -- ⌃⌘ arrows resize the pane, repeating while held, and ⌃⌘= evens out the splits.
@@ -31,12 +33,14 @@ rex.bind("cmd+b", "client.sidebar.toggle")
 -- ⌘J tree -------------------------------------------------------------------------------------
 
 -- ⌘J opens a menu of nouns, a noun opens its verbs, and a verb runs. A noun can hold nouns, as
--- ⌘J p m holds the pane's moves. Each list is a key mode, which Rex shows at once under the
--- mode's name and ends after one of its keys. Backspace goes up one list, Escape leaves, and any
--- other key does nothing.
+-- ⌘J a holds one per agent, and a key can run at once, as ⌘J e opens the repo in Zed. Each list
+-- is a key mode, which Rex shows at once under the mode's name and ends after one of its keys.
+-- Backspace goes up one list, Escape leaves, and any other key does nothing.
 --
 -- A verb keeps its letter in every noun that has it: n new, x close, o the others, r rename,
--- [ ] previous and next, m move, and arrows a direction.
+-- [ ] previous and next, m move, and arrows a direction. The agents and consoles come from
+-- workspace.lua with their keys and menus, so every program has the same n beside, t tab, and
+-- f float.
 
 -- Rex shows a binding's arguments after its title, so ⌘J v m runs this action for a plain one.
 rex.action({
@@ -131,6 +135,16 @@ local menu = group("menu", {
     { "c", "client.config.copy_path" },
     { "f", "client.sidebar.filter.focus" },
   }) },
+  { "a", group("agents", workspace.agents) },
+  { "c", group("console", workspace.consoles) },
+  { "g", group("git", {
+    { "g", "repo_lazygit" },
+    { "b", "repo_browser" },
+    { "p", "repo_pull_request" },
+    { "a", "repo_ci" },
+    { "i", "repo_issues" },
+  }) },
+  { "e", "repo_editor" },
 })
 
 -- Binds a group's keys in its mode, the keys of each group inside it in theirs, and backspace
