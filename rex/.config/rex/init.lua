@@ -1,10 +1,17 @@
--- Rex keys: ⌘ chords for the everyday moves, and a ⌘J menu that groups the rest by what they act on.
+-- Rex keys and settings: ⌘ chords for the everyday moves, a ⌘J menu that groups the rest by what
+-- they act on, and where Rex resumes Claude.
 -- A key not bound here keeps Rex's default: https://www.superlogical.com/rex/docs/reference/mac-actions.
 --
 -- After an edit, run `rex config check && rex config reload`. After a Rex update, also run
 -- scripts/rex-check.sh in the dotfiles repo: it lists bindings whose action Rex no longer has.
 
 local workspace = require("workspace") -- the program and repo actions under ⌘J
+
+-- Settings ------------------------------------------------------------------------------------
+
+-- After a restart, Rex resumes Claude only in a folder under the project picker's roots. Rex
+-- server 0.1.0-preview.23 has no rex.set, and there Claude resumes in any folder.
+if rex.set then rex.set("resume.trust.claude.dir", workspace.repo_roots) end
 
 -- Chords --------------------------------------------------------------------------------------
 
