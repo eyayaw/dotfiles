@@ -2,8 +2,9 @@
 -- they act on, and where Rex resumes Claude.
 -- A key not bound here keeps Rex's default: https://www.superlogical.com/rex/docs/reference/mac-actions.
 --
--- After an edit, run `rex config check && rex config reload`. After a Rex update, also run
--- scripts/rex-check.sh in the dotfiles repo: it lists bindings whose action Rex no longer has.
+-- After an edit, run `rex config check && rex config reload`. Two scripts in the dotfiles repo
+-- check more: scripts/rex-test.sh shows what an edit changed in what the actions do, and
+-- scripts/rex-check.sh, for after a Rex update, lists bindings whose action Rex no longer has.
 
 local workspace = require("workspace") -- the program and repo actions under ⌘J
 

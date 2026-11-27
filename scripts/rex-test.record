@@ -1,0 +1,432 @@
+action claude_beside {category=Agents, description=Opens Claude in a new pane right of the focused one, in its repo or, outside one, its folder., keywords=agent claude, title=Claude Beside}
+action claude_tab {category=Agents, description=Opens Claude in a new tab, in the focused pane's repo or, outside one, its folder., keywords=agent claude, title=Claude in New Tab}
+action claude_float {category=Agents, description=Opens Claude in a floating pane over the tab, in the focused pane's repo or, outside one, its folder., keywords=agent claude, title=Claude Float}
+action claude_resume {category=Agents, description=Opens Claude's picker of past conversations in a new pane right of the focused one., keywords=agent claude, title=Resume Claude Beside…}
+action claude_project {category=Agents, description=Opens a picked repo in a new tab, Claude on the left and a shell on the right., keywords=agent claude, title=Claude in Project…}
+action claude_worktree {category=Agents, description=Opens a branch of the focused pane's repo in a new tab, in the branch's worktree, Claude on the left and a shell on the right. A branch without a worktree gets a new one under .worktrees., keywords=agent claude, title=Claude in Worktree…}
+action claude_ask {category=Agents, description=Opens Claude beside the focused pane, asking what its output shows., keywords=agent claude, title=Ask Claude About Pane}
+action codex_beside {category=Agents, description=Opens Codex in a new pane right of the focused one, in its repo or, outside one, its folder., keywords=agent codex, title=Codex Beside}
+action codex_tab {category=Agents, description=Opens Codex in a new tab, in the focused pane's repo or, outside one, its folder., keywords=agent codex, title=Codex in New Tab}
+action codex_float {category=Agents, description=Opens Codex in a floating pane over the tab, in the focused pane's repo or, outside one, its folder., keywords=agent codex, title=Codex Float}
+action codex_resume {category=Agents, description=Opens Codex's picker of past conversations in a new pane right of the focused one., keywords=agent codex, title=Resume Codex Beside…}
+action codex_project {category=Agents, description=Opens a picked repo in a new tab, Codex on the left and a shell on the right., keywords=agent codex, title=Codex in Project…}
+action codex_worktree {category=Agents, description=Opens a branch of the focused pane's repo in a new tab, in the branch's worktree, Codex on the left and a shell on the right. A branch without a worktree gets a new one under .worktrees., keywords=agent codex, title=Codex in Worktree…}
+action codex_ask {category=Agents, description=Opens Codex beside the focused pane, asking what its output shows., keywords=agent codex, title=Ask Codex About Pane}
+action agy_beside {category=Agents, description=Opens Antigravity in a new pane right of the focused one, in its repo or, outside one, its folder., keywords=agent agy, title=Antigravity Beside}
+action agy_tab {category=Agents, description=Opens Antigravity in a new tab, in the focused pane's repo or, outside one, its folder., keywords=agent agy, title=Antigravity in New Tab}
+action agy_float {category=Agents, description=Opens Antigravity in a floating pane over the tab, in the focused pane's repo or, outside one, its folder., keywords=agent agy, title=Antigravity Float}
+action agy_project {category=Agents, description=Opens a picked repo in a new tab, Antigravity on the left and a shell on the right., keywords=agent agy, title=Antigravity in Project…}
+action agy_worktree {category=Agents, description=Opens a branch of the focused pane's repo in a new tab, in the branch's worktree, Antigravity on the left and a shell on the right. A branch without a worktree gets a new one under .worktrees., keywords=agent agy, title=Antigravity in Worktree…}
+action agy_ask {category=Agents, description=Opens Antigravity beside the focused pane, asking what its output shows., keywords=agent agy, title=Ask Antigravity About Pane}
+action r_beside {category=Consoles, description=Opens R in a new pane right of the focused one, in its repo or, outside one, its folder., keywords=console repl r, title=R Beside}
+action r_tab {category=Consoles, description=Opens R in a new tab, in the focused pane's repo or, outside one, its folder., keywords=console repl r, title=R in New Tab}
+action r_float {category=Consoles, description=Opens R in a floating pane over the tab, in the focused pane's repo or, outside one, its folder., keywords=console repl r, title=R Float}
+action python_beside {category=Consoles, description=Opens Python in a new pane right of the focused one, in its repo or, outside one, its folder., keywords=console repl python, title=Python Beside}
+action python_tab {category=Consoles, description=Opens Python in a new tab, in the focused pane's repo or, outside one, its folder., keywords=console repl python, title=Python in New Tab}
+action python_float {category=Consoles, description=Opens Python in a floating pane over the tab, in the focused pane's repo or, outside one, its folder., keywords=console repl python, title=Python Float}
+action repo_lazygit {category=Repo, description=Opens lazygit over the tab in the focused pane's repo; quitting it closes it., keywords=repo git float, title=Open lazygit}
+action repo_editor {category=Repo, description=Opens the focused pane's repo in Zed., keywords=repo edit editor, title=Open in Zed}
+action repo_browser {category=Repo, description=Opens the GitHub page of the focused pane's repo., keywords=repo github browse remote web, title=Open in Browser}
+action repo_pull_request {category=Repo, description=Opens the current branch's pull request, or GitHub's page for opening one. On the default branch, it opens the list of pull requests., keywords=repo github pr pull request web, title=Open Pull Request}
+action repo_ci {category=Repo, description=Opens the GitHub Actions runs of the focused pane's branch, or of every branch when HEAD is detached., keywords=repo github actions ci runs checks web, title=Open Actions}
+action repo_issues {category=Repo, description=Opens the GitHub issues of the focused pane's repo., keywords=repo github issues web, title=Open Issues}
+agents {1={1=c, 2={name=claude, verbs={1={1=n, 2=claude_beside}, 2={1=t, 2=claude_tab}, 3={1=f, 2=claude_float}, 4={1=r, 2=claude_resume}, 5={1=p, 2=claude_project}, 6={1=w, 2=claude_worktree}, 7={1=a, 2=claude_ask}}}}, 2={1=x, 2={name=codex, verbs={1={1=n, 2=codex_beside}, 2={1=t, 2=codex_tab}, 3={1=f, 2=codex_float}, 4={1=r, 2=codex_resume}, 5={1=p, 2=codex_project}, 6={1=w, 2=codex_worktree}, 7={1=a, 2=codex_ask}}}}, 3={1=a, 2={name=antigravity, verbs={1={1=n, 2=agy_beside}, 2={1=t, 2=agy_tab}, 3={1=f, 2=agy_float}, 4={1=p, 2=agy_project}, 5={1=w, 2=agy_worktree}, 6={1=a, 2=agy_ask}}}}}
+consoles {1={1=r, 2={name=r, verbs={1={1=n, 2=r_beside}, 2={1=t, 2=r_tab}, 3={1=f, 2=r_float}}}}, 2={1=p, 2={name=python, verbs={1={1=n, 2=python_beside}, 2={1=t, 2=python_tab}, 3={1=f, 2=python_float}}}}}
+
+== in the repo: claude_beside
+block process {block_id=PANE}
+new_split {anchor_id=PANE, direction=horizontal, focus=true, layout={block={flavor=com.superlogical.terminal.shell, options={cwd=<root>/roots/app, initial_input= claude
+}}}, session_id=SESSION, side=after}
+
+== in the repo: claude_tab
+block process {block_id=PANE}
+new_window {layout={block={flavor=com.superlogical.terminal.shell, options={cwd=<root>/roots/app, initial_input= claude
+}}}, session_id=SESSION}
+
+== in the repo: claude_float
+block process {block_id=PANE}
+new_layer {bounds={1=0.1, 2=0.1, 3=0.8, 4=0.8}, focus=true, layout={block={flavor=com.superlogical.terminal.shell, options={cwd=<root>/roots/app, initial_input= claude
+}}}, session_id=SESSION}
+
+== in the repo: claude_resume
+block process {block_id=PANE}
+new_split {anchor_id=PANE, direction=horizontal, focus=true, layout={block={flavor=com.superlogical.terminal.shell, options={cwd=<root>/roots/app, initial_input= claude --resume
+}}}, session_id=SESSION, side=after}
+
+== in the repo: claude_project
+pick {placeholder=Filter repos, title=Open repo}
+  item {detail=2h ago, icon=folder, id=<root>/roots/app, subtitle=<root>/roots/app, title=app}
+  item {detail=3d ago, icon=folder, id=<root>/roots/lib, subtitle=<root>/roots/lib, title=lib}
+  item {icon=folder, id=<root>/roots/fresh, subtitle=<root>/roots/fresh, title=fresh}
+
+== in the repo: claude_worktree
+block process {block_id=PANE}
+pick {allow_other=true, placeholder=Filter branches, or type a new one, title=Branch for the worktree}
+  item {icon=branch, id=remote-only}
+  item {detail=worktree, icon=branch, id=feature/x}
+  item {icon=branch, id=local-only}
+  item {detail=worktree, icon=branch, id=main}
+
+== in the repo: claude_ask
+block process {block_id=PANE}
+block format {block_id=PANE, format=text, max_bytes=983040, trim=true, unwrap=true}
+new_split {anchor_id=PANE, direction=horizontal, focus=true, layout={block={flavor=com.superlogical.terminal.shell, options={cwd=<root>/roots/app, initial_input= claude 'The file <root>/rex-pane.1 holds the text of my terminal pane, newest output last. Read it, then explain what happened and what I could do next. Change nothing until I say so.'
+}}}, session_id=SESSION, side=after}
+  the file holds text of the pane
+
+
+== in the repo: codex_beside
+block process {block_id=PANE}
+new_split {anchor_id=PANE, direction=horizontal, focus=true, layout={block={flavor=com.superlogical.terminal.shell, options={cwd=<root>/roots/app, initial_input= codex
+}}}, session_id=SESSION, side=after}
+
+== in the repo: codex_tab
+block process {block_id=PANE}
+new_window {layout={block={flavor=com.superlogical.terminal.shell, options={cwd=<root>/roots/app, initial_input= codex
+}}}, session_id=SESSION}
+
+== in the repo: codex_float
+block process {block_id=PANE}
+new_layer {bounds={1=0.1, 2=0.1, 3=0.8, 4=0.8}, focus=true, layout={block={flavor=com.superlogical.terminal.shell, options={cwd=<root>/roots/app, initial_input= codex
+}}}, session_id=SESSION}
+
+== in the repo: codex_resume
+block process {block_id=PANE}
+new_split {anchor_id=PANE, direction=horizontal, focus=true, layout={block={flavor=com.superlogical.terminal.shell, options={cwd=<root>/roots/app, initial_input= codex resume
+}}}, session_id=SESSION, side=after}
+
+== in the repo: codex_project
+pick {placeholder=Filter repos, title=Open repo}
+  item {detail=2h ago, icon=folder, id=<root>/roots/app, subtitle=<root>/roots/app, title=app}
+  item {detail=3d ago, icon=folder, id=<root>/roots/lib, subtitle=<root>/roots/lib, title=lib}
+  item {icon=folder, id=<root>/roots/fresh, subtitle=<root>/roots/fresh, title=fresh}
+
+== in the repo: codex_worktree
+block process {block_id=PANE}
+pick {allow_other=true, placeholder=Filter branches, or type a new one, title=Branch for the worktree}
+  item {icon=branch, id=remote-only}
+  item {detail=worktree, icon=branch, id=feature/x}
+  item {icon=branch, id=local-only}
+  item {detail=worktree, icon=branch, id=main}
+
+== in the repo: codex_ask
+block process {block_id=PANE}
+block format {block_id=PANE, format=text, max_bytes=983040, trim=true, unwrap=true}
+new_split {anchor_id=PANE, direction=horizontal, focus=true, layout={block={flavor=com.superlogical.terminal.shell, options={cwd=<root>/roots/app, initial_input= codex 'The file <root>/rex-pane.2 holds the text of my terminal pane, newest output last. Read it, then explain what happened and what I could do next. Change nothing until I say so.'
+}}}, session_id=SESSION, side=after}
+  the file holds text of the pane
+
+
+== in the repo: agy_beside
+block process {block_id=PANE}
+new_split {anchor_id=PANE, direction=horizontal, focus=true, layout={block={flavor=com.superlogical.terminal.shell, options={cwd=<root>/roots/app, initial_input= agy
+}}}, session_id=SESSION, side=after}
+
+== in the repo: agy_tab
+block process {block_id=PANE}
+new_window {layout={block={flavor=com.superlogical.terminal.shell, options={cwd=<root>/roots/app, initial_input= agy
+}}}, session_id=SESSION}
+
+== in the repo: agy_float
+block process {block_id=PANE}
+new_layer {bounds={1=0.1, 2=0.1, 3=0.8, 4=0.8}, focus=true, layout={block={flavor=com.superlogical.terminal.shell, options={cwd=<root>/roots/app, initial_input= agy
+}}}, session_id=SESSION}
+
+== in the repo: agy_project
+pick {placeholder=Filter repos, title=Open repo}
+  item {detail=2h ago, icon=folder, id=<root>/roots/app, subtitle=<root>/roots/app, title=app}
+  item {detail=3d ago, icon=folder, id=<root>/roots/lib, subtitle=<root>/roots/lib, title=lib}
+  item {icon=folder, id=<root>/roots/fresh, subtitle=<root>/roots/fresh, title=fresh}
+
+== in the repo: agy_worktree
+block process {block_id=PANE}
+pick {allow_other=true, placeholder=Filter branches, or type a new one, title=Branch for the worktree}
+  item {icon=branch, id=remote-only}
+  item {detail=worktree, icon=branch, id=feature/x}
+  item {icon=branch, id=local-only}
+  item {detail=worktree, icon=branch, id=main}
+
+== in the repo: agy_ask
+block process {block_id=PANE}
+block format {block_id=PANE, format=text, max_bytes=983040, trim=true, unwrap=true}
+new_split {anchor_id=PANE, direction=horizontal, focus=true, layout={block={flavor=com.superlogical.terminal.shell, options={cwd=<root>/roots/app, initial_input= agy -i 'The file <root>/rex-pane.3 holds the text of my terminal pane, newest output last. Read it, then explain what happened and what I could do next. Change nothing until I say so.'
+}}}, session_id=SESSION, side=after}
+  the file holds text of the pane
+
+
+== in the repo: r_beside
+block process {block_id=PANE}
+new_split {anchor_id=PANE, direction=horizontal, focus=true, layout={block={flavor=com.superlogical.terminal.shell, options={cwd=<root>/roots/app, initial_input= arf
+}}}, session_id=SESSION, side=after}
+
+== in the repo: r_tab
+block process {block_id=PANE}
+new_window {layout={block={flavor=com.superlogical.terminal.shell, options={cwd=<root>/roots/app, initial_input= arf
+}}}, session_id=SESSION}
+
+== in the repo: r_float
+block process {block_id=PANE}
+new_layer {bounds={1=0.1, 2=0.1, 3=0.8, 4=0.8}, focus=true, layout={block={flavor=com.superlogical.terminal.shell, options={cwd=<root>/roots/app, initial_input= arf
+}}}, session_id=SESSION}
+
+== in the repo: python_beside
+block process {block_id=PANE}
+new_split {anchor_id=PANE, direction=horizontal, focus=true, layout={block={flavor=com.superlogical.terminal.shell, options={cwd=<root>/roots/app, initial_input= uv run python
+}}}, session_id=SESSION, side=after}
+
+== in the repo: python_tab
+block process {block_id=PANE}
+new_window {layout={block={flavor=com.superlogical.terminal.shell, options={cwd=<root>/roots/app, initial_input= uv run python
+}}}, session_id=SESSION}
+
+== in the repo: python_float
+block process {block_id=PANE}
+new_layer {bounds={1=0.1, 2=0.1, 3=0.8, 4=0.8}, focus=true, layout={block={flavor=com.superlogical.terminal.shell, options={cwd=<root>/roots/app, initial_input= uv run python
+}}}, session_id=SESSION}
+
+== in the repo: repo_lazygit
+block process {block_id=PANE}
+new_layer {bounds={1=0.05, 2=0.05, 3=0.9, 4=0.9}, focus=true, layout={block={flavor=com.superlogical.terminal.shell, options={command={1=lazygit}, cwd=<root>/roots/app}}}, session_id=SESSION}
+
+== in the repo: repo_editor
+block process {block_id=PANE}
+open {1=-a, 2=Zed, 3=<root>/roots/app}
+
+== in the repo: repo_browser
+block process {block_id=PANE}
+open {1=https://github.com/someone/app}
+
+== in the repo: repo_pull_request
+block process {block_id=PANE}
+open {1=https://github.com/someone/app/pulls}
+
+== in the repo: repo_ci
+block process {block_id=PANE}
+open {1=https://github.com/someone/app/actions?query=branch%3Amain}
+
+== in the repo: repo_issues
+block process {block_id=PANE}
+open {1=https://github.com/someone/app/issues}
+
+== in a folder of the repo: python_beside
+block process {block_id=PANE}
+new_split {anchor_id=PANE, direction=horizontal, focus=true, layout={block={flavor=com.superlogical.terminal.shell, options={cwd=<root>/roots/app, initial_input= uv run python
+}}}, session_id=SESSION, side=after}
+
+== outside a repo: python_beside
+block process {block_id=PANE}
+new_split {anchor_id=PANE, direction=horizontal, focus=true, layout={block={flavor=com.superlogical.terminal.shell, options={cwd=<root>/elsewhere, initial_input= uv run python
+}}}, session_id=SESSION, side=after}
+
+== outside a repo: repo_lazygit
+block process {block_id=PANE}
+error <root>/elsewhere is not in a git repo; cd into one and try again
+
+== no pane: claude_beside
+error no pane has focus
+
+== no pane: repo_issues
+error no pane has focus
+
+== no pane: claude_ask
+error no pane has focus
+
+== a pane without a folder: claude_tab
+block process {block_id=PANE}
+error the focused pane reports no directory; focus a terminal and try again
+
+== a pane without a program: claude_tab
+block process {block_id=PANE}
+error the focused pane reports no directory; focus a terminal and try again
+
+== a pane too long for one reply: claude_ask
+block process {block_id=PANE}
+block format {block_id=PANE, format=text, max_bytes=983040, trim=true, unwrap=true}
+block blob_read {block_id=PANE, id=7, max_bytes=983040, offset=276974}
+block blob_read {block_id=PANE, id=7, max_bytes=983040, offset=876974}
+new_split {anchor_id=PANE, direction=horizontal, focus=true, layout={block={flavor=com.superlogical.terminal.shell, options={cwd=<root>/roots/app, initial_input= claude 'The file <root>/rex-pane.4 holds the text of my terminal pane, newest output last. Read it, then explain what happened and what I could do next. Change nothing until I say so.'
+}}}, session_id=SESSION, side=after}
+  the file holds 983024 bytes, from [0123456789 a line of the pane] to [the last line]
+
+== a pane that only just doesn't fit: claude_ask
+block process {block_id=PANE}
+block format {block_id=PANE, format=text, max_bytes=983040, trim=true, unwrap=true}
+block blob_read {block_id=PANE, id=7, max_bytes=983040, offset=0}
+block blob_read {block_id=PANE, id=7, max_bytes=983040, offset=600000}
+new_split {anchor_id=PANE, direction=horizontal, focus=true, layout={block={flavor=com.superlogical.terminal.shell, options={cwd=<root>/roots/app, initial_input= claude 'The file <root>/rex-pane.5 holds the text of my terminal pane, newest output last. Read it, then explain what happened and what I could do next. Change nothing until I say so.'
+}}}, session_id=SESSION, side=after}
+  the file holds 900015 bytes, from [the first line] to [0123456789 a line of the pane]
+
+== Rex is down: claude_beside
+block process {block_id=PANE}
+new_split {anchor_id=PANE, direction=horizontal, focus=true, layout={block={flavor=com.superlogical.terminal.shell, options={cwd=<root>/roots/app, initial_input= claude
+}}}, session_id=SESSION, side=after}
+error connection lost
+
+== pick the first repo: claude_project
+pick {placeholder=Filter repos, title=Open repo}
+  item {detail=2h ago, icon=folder, id=<root>/roots/app, subtitle=<root>/roots/app, title=app}
+  item {detail=3d ago, icon=folder, id=<root>/roots/lib, subtitle=<root>/roots/lib, title=lib}
+  item {icon=folder, id=<root>/roots/fresh, subtitle=<root>/roots/fresh, title=fresh}
+new_window {layout={horizontal={1=0.55, 2={block={flavor=com.superlogical.terminal.shell, options={cwd=<root>/roots/app, initial_input= claude
+}}}, 3={vertical={1=0.5, 2={block={flavor=com.superlogical.terminal.shell, options={cwd=<root>/roots/app}}}, 3={block={flavor=com.superlogical.terminal.shell, options={cwd=<root>/roots/data-siblings/app-data}}}}}}}, session_id=SESSION, window_label=app}
+
+== pick a repo without a data folder: claude_project
+pick {placeholder=Filter repos, title=Open repo}
+  item {detail=2h ago, icon=folder, id=<root>/roots/app, subtitle=<root>/roots/app, title=app}
+  item {detail=3d ago, icon=folder, id=<root>/roots/lib, subtitle=<root>/roots/lib, title=lib}
+  item {icon=folder, id=<root>/roots/fresh, subtitle=<root>/roots/fresh, title=fresh}
+new_window {layout={horizontal={1=0.55, 2={block={flavor=com.superlogical.terminal.shell, options={cwd=<root>/roots/lib, initial_input= claude
+}}}, 3={block={flavor=com.superlogical.terminal.shell, options={cwd=<root>/roots/lib}}}}}, session_id=SESSION, window_label=lib}
+
+== the picker fails: claude_project
+pick {placeholder=Filter repos, title=Open repo}
+  item {detail=2h ago, icon=folder, id=<root>/roots/app, subtitle=<root>/roots/app, title=app}
+  item {detail=3d ago, icon=folder, id=<root>/roots/lib, subtitle=<root>/roots/lib, title=lib}
+  item {icon=folder, id=<root>/roots/fresh, subtitle=<root>/roots/fresh, title=fresh}
+error Rex could not show the picker (the app went away); try again
+
+== a branch with a worktree: claude_worktree
+block process {block_id=PANE}
+pick {allow_other=true, placeholder=Filter branches, or type a new one, title=Branch for the worktree}
+  item {icon=branch, id=remote-only}
+  item {detail=worktree, icon=branch, id=feature/x}
+  item {icon=branch, id=local-only}
+  item {detail=worktree, icon=branch, id=main}
+new_window {layout={horizontal={1=0.55, 2={block={flavor=com.superlogical.terminal.shell, options={cwd=<root>/roots/app/.worktrees/feature-x, initial_input= claude
+}}}, 3={block={flavor=com.superlogical.terminal.shell, options={cwd=<root>/roots/app/.worktrees/feature-x}}}}}, session_id=SESSION, window_label=app · feature/x}
+
+== the main repo's branch: claude_worktree
+block process {block_id=PANE}
+pick {allow_other=true, placeholder=Filter branches, or type a new one, title=Branch for the worktree}
+  item {icon=branch, id=remote-only}
+  item {detail=worktree, icon=branch, id=feature/x}
+  item {icon=branch, id=local-only}
+  item {detail=worktree, icon=branch, id=main}
+new_window {layout={horizontal={1=0.55, 2={block={flavor=com.superlogical.terminal.shell, options={cwd=<root>/roots/app, initial_input= claude
+}}}, 3={block={flavor=com.superlogical.terminal.shell, options={cwd=<root>/roots/app}}}}}, session_id=SESSION, window_label=app · main}
+
+== a new branch, typed: claude_worktree
+block process {block_id=PANE}
+pick {allow_other=true, placeholder=Filter branches, or type a new one, title=Branch for the worktree}
+  item {icon=branch, id=remote-only}
+  item {detail=worktree, icon=branch, id=feature/x}
+  item {icon=branch, id=local-only}
+  item {detail=worktree, icon=branch, id=main}
+new_window {layout={horizontal={1=0.55, 2={block={flavor=com.superlogical.terminal.shell, options={cwd=<root>/roots/app/.worktrees/topic-new, initial_input= claude
+}}}, 3={block={flavor=com.superlogical.terminal.shell, options={cwd=<root>/roots/app/.worktrees/topic-new}}}}}, session_id=SESSION, window_label=app · topic/new}
+
+== a branch only on the remote: claude_worktree
+block process {block_id=PANE}
+pick {allow_other=true, placeholder=Filter branches, or type a new one, title=Branch for the worktree}
+  item {icon=branch, id=remote-only}
+  item {detail=worktree, icon=branch, id=feature/x}
+  item {icon=branch, id=local-only}
+  item {detail=worktree, icon=branch, id=main}
+  item {detail=worktree, icon=branch, id=topic/new}
+new_window {layout={horizontal={1=0.55, 2={block={flavor=com.superlogical.terminal.shell, options={cwd=<root>/roots/app/.worktrees/remote-only, initial_input= claude
+}}}, 3={block={flavor=com.superlogical.terminal.shell, options={cwd=<root>/roots/app/.worktrees/remote-only}}}}}, session_id=SESSION, window_label=app · remote-only}
+
+== a local branch: claude_worktree
+block process {block_id=PANE}
+pick {allow_other=true, placeholder=Filter branches, or type a new one, title=Branch for the worktree}
+  item {detail=worktree, icon=branch, id=remote-only}
+  item {detail=worktree, icon=branch, id=feature/x}
+  item {icon=branch, id=local-only}
+  item {detail=worktree, icon=branch, id=main}
+  item {detail=worktree, icon=branch, id=topic/new}
+new_window {layout={horizontal={1=0.55, 2={block={flavor=com.superlogical.terminal.shell, options={cwd=<root>/roots/app/.worktrees/local-only, initial_input= claude
+}}}, 3={block={flavor=com.superlogical.terminal.shell, options={cwd=<root>/roots/app/.worktrees/local-only}}}}}, session_id=SESSION, window_label=app · local-only}
+
+== nothing typed: claude_worktree
+block process {block_id=PANE}
+pick {allow_other=true, placeholder=Filter branches, or type a new one, title=Branch for the worktree}
+  item {detail=worktree, icon=branch, id=remote-only}
+  item {detail=worktree, icon=branch, id=feature/x}
+  item {detail=worktree, icon=branch, id=local-only}
+  item {detail=worktree, icon=branch, id=main}
+  item {detail=worktree, icon=branch, id=topic/new}
+  worktree <root>/roots/app on main at the main commit
+  worktree <root>/roots/app/.worktrees/detached on detached at the main commit
+  worktree <root>/roots/app/.worktrees/feature-x on feature/x at the feature/x commit
+  worktree <root>/roots/app/.worktrees/local-only on local-only at the local-only commit
+  worktree <root>/roots/app/.worktrees/remote-only on remote-only at the remote-only commit
+  worktree <root>/roots/app/.worktrees/topic-new on topic/new at the main commit
+  remote-only tracks origin/remote-only
+
+== a worktree whose folder is gone: claude_worktree
+block process {block_id=PANE}
+pick {allow_other=true, placeholder=Filter branches, or type a new one, title=Branch for the worktree}
+  item {detail=worktree, icon=branch, id=remote-only}
+  item {detail=worktree, icon=branch, id=feature/x}
+  item {detail=worktree, icon=branch, id=local-only}
+  item {detail=worktree, icon=branch, id=main}
+  item {detail=worktree, icon=branch, id=topic/new}
+error git: (git's message)
+
+== from a key: repo_issues
+block process {block_id=PANE}
+queue client.url.open {url=https://github.com/someone/app/issues}
+
+== from the palette: repo_pull_request
+block process {block_id=PANE}
+queue client.url.open {url=https://github.com/someone/app/pulls}
+
+== a branch with a pull request: repo_pull_request
+block process {block_id=PANE}
+gh {args=pr list --head feature/x --state all --limit 1 --json url --jq .[0].url // empty, cwd=<root>/roots/app/.worktrees/feature-x}
+open {1=https://github.com/someone/app/pull/7}
+
+== a branch without a pull request: repo_pull_request
+block process {block_id=PANE}
+gh {args=pr list --head feature/x --state all --limit 1 --json url --jq .[0].url // empty, cwd=<root>/roots/app/.worktrees/feature-x}
+open {1=https://github.com/someone/app/pull/new/feature/x}
+
+== gh fails: repo_pull_request
+block process {block_id=PANE}
+gh {args=pr list --head feature/x --state all --limit 1 --json url --jq .[0].url // empty, cwd=<root>/roots/app/.worktrees/feature-x}
+error gh: HTTP 502
+
+== gh fails without a message: repo_pull_request
+block process {block_id=PANE}
+gh {args=pr list --head feature/x --state all --limit 1 --json url --jq .[0].url // empty, cwd=<root>/roots/app/.worktrees/feature-x}
+error gh: exited with status 1
+
+== a branch: repo_ci
+block process {block_id=PANE}
+open {1=https://github.com/someone/app/actions?query=branch%3Afeature/x}
+
+== a detached HEAD: repo_ci
+block process {block_id=PANE}
+open {1=https://github.com/someone/app/actions}
+
+== a detached HEAD: repo_pull_request
+block process {block_id=PANE}
+open {1=https://github.com/someone/app/pulls}
+
+== the origin git@github.com:someone/app.git: repo_browser
+block process {block_id=PANE}
+open {1=https://github.com/someone/app}
+
+== the origin ssh://git@github.com/someone/app.git: repo_browser
+block process {block_id=PANE}
+open {1=https://github.com/someone/app}
+
+== the origin https://github.com/someone/app: repo_browser
+block process {block_id=PANE}
+open {1=https://github.com/someone/app}
+
+== an origin under an SSH host alias: repo_issues
+block process {block_id=PANE}
+gh {args=repo view --json url --jq .url, cwd=<root>/roots/app}
+open {1=https://github.com/someone/app/issues}
+
+== an origin on another host: repo_browser
+block process {block_id=PANE}
+gh {args=repo view --json url --jq .url, cwd=<root>/roots/app}
+error gh: no git remote points to a known GitHub host
+
+== no origin/HEAD, on the default branch: repo_pull_request
+block process {block_id=PANE}
+gh {args=repo view --json defaultBranchRef --jq .defaultBranchRef.name // "", cwd=<root>/roots/app}
+open {1=https://github.com/someone/app/pulls}
