@@ -56,22 +56,9 @@ source <(fzf --zsh)
 # Zoxide -- better cd
 eval "$(zoxide init zsh)"
 
-
 ## Load other zsh files
 # Load aliases
 [[ -f ~/.zsh_aliases ]] && source ~/.zsh_aliases
-
-# Fastfetch — only on a fresh interactive shell in an allowed terminal.
-# Skip inside herdr (it inherits the outer TERM_PROGRAM, so the allow-list would
-# still match) and skip on `reload`, which re-sources this file in the same shell.
-FASTFETCH_ALLOWED=(ghostty apple_terminal wezterm kitty alacritty rex)
-term_id=${TERM_PROGRAM:-${TERM}}
-
-if [[ -z $HERDR_PANE_ID && -z $FASTFETCH_SHOWN ]] \
-    && (( ${FASTFETCH_ALLOWED[(Ie)${(L)term_id}]} )); then
-    command -v fastfetch >/dev/null 2>&1 && fastfetch
-fi
-export FASTFETCH_SHOWN=1
 
 # A tool that edits an agent config can replace its dotfiles symlink with a
 # regular file, and edits to the tracked file then stop taking effect.
