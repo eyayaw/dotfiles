@@ -59,9 +59,3 @@ eval "$(zoxide init zsh)"
 ## Load other zsh files
 # Load aliases
 [[ -f ~/.zsh_aliases ]] && source ~/.zsh_aliases
-
-# A tool that edits an agent config can replace its dotfiles symlink with a
-# regular file, and edits to the tracked file then stop taking effect.
-for f in ~/.claude/settings.json /etc/codex/config.toml; do
-    [[ -L $f ]] || print -u2 "$f is not a symlink into dotfiles. Merge its changes into the tracked file and relink it."
-done
