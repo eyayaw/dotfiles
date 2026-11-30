@@ -277,3 +277,60 @@ Compare the two by lines, files, public names, and concepts. Say what the new de
 whom a move would break. End with one recommendation: rebuild, change one part, or keep it. Keep
 is the right answer when a new design only moves the complexity. Propose only, and change no
 files."""
+newlang = """I want to learn {cursor}. Write me a reading path as README.md in a folder named for it
+under ~/Documents/Learning.
+
+Where I am with it: nothing yet.
+
+The goal. I want to write good programs in it, read other people's, and understand why the
+language behaves the way it does well enough that it stops surprising me. How the implementation
+works underneath and how the language got here earn a place only where they change how I write
+code, and they go late.
+
+The bar. Include a piece only if a senior programmer in that language would hand it to a capable
+newcomer without hesitating: work by the language's designers, its core team, or practitioners
+the community trusts, the kind people still pass around years later. This bar decides what gets
+in. I would rather have a short path where every item clears it than a long one where I have to
+wonder, so if you are unsure about a piece, leave it out. You should be able to say who vouches
+for each piece, meaning where the community recommends it, and not only that you think it is
+good. The standard book and the official docs belong in the path wherever they are the right
+thing to read, but I can find those myself. What I cannot find alone is the material an outsider
+would not know to look for.
+
+Look across every kind of material, because the best of it is often not a book: single blog posts
+and essays, deep dives into how one feature works, talks, papers by the designers, single
+chapters of other books, and small codebases worth reading as examples of how good code in it
+looks (one file or a few hundred lines, by an author whose style is worth absorbing). Judge each
+piece on its own; a great post on an otherwise ordinary blog qualifies, and a famous author's
+weaker piece does not. An item is something worth reading from start to finish. Reference pages
+are for looking things up, so they are not items.
+
+Every language has places where newcomers from other languages get hurt. Where a piece that
+clears the bar covers one, place it at the point where the trap comes up. Where none does, a
+one-line warning at that point is enough; do not link a page only to have a link.
+
+The order. Learning has stages, and a piece that is excellent at one stage is useless at another:
+a design essay means nothing before I can read the language, and a beginner tour wastes my time
+once I have written a program. So build the path as a sequence. Choose one spine, usually a book
+or the official guide, and lay it out in the file in its own order, in parts or chapter groups,
+with the other pieces placed between them at the point where they start to make sense, so that I
+can read the file from top to bottom and tick things off. Start the path where I am, not at page
+one. Place code to read after the chapters it relies on. If part of the spine is out of date, say
+what to skip and what to read in its place.
+
+Fit. I already program (Python and R), and I learn best from an author-written book with
+exercises. Use that to choose between resources that both clear the bar, to set where I start,
+and to add a bridge from something I already know when the bridge really shortens the path. Fit
+never lowers the bar: something aimed at my background that a senior programmer would not
+recommend stays out.
+
+Form. I work through this file, so it holds only what I act on. Make it a checklist in reading
+order: each item a link with its author, then at most two sentences saying why it is worth my
+time and, for code, what to look for. The description is not a summary: do not teach the piece's
+content in it. Nothing about the path itself, how you built it, or what you considered goes in
+the file. Those go in your reply, briefly, or nowhere.
+
+Checks. Open what you recommend where you can. Confirm every link responds. Take chapter names and
+numbers from the real table of contents. In your reply, tell me which items you opened, which you
+recommend from prior knowledge, who vouches for the less obvious picks, and anything you could
+not verify."""
