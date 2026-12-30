@@ -77,5 +77,7 @@
 - Repo and GitHub text: write for readers outside this session; American English, ~100-col wrap,
   sparse unspaced em dashes, one job per doc. Apply the `prose` skill when writing or editing
   user-facing text or docs.
+- PR descriptions cover the change, not the process: no notes on how commits are organized or how to
+  read them.
 - Replies to me: lead with the answer, short active sentences, no filler. Use boxes/arrows for
   flows and tables for comparisons. When I ask for wording or naming help, give 1–3 options and name your pick.
