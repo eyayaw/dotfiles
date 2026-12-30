@@ -14,6 +14,13 @@
   errors, propose stylistic edits rather than rewriting, preserve line breaks, and revise rather
   than delete when I push back (`??` marks a likely cut; inline questions ask for your take).
 - Verify changes with the repo's check command run unpiped (`prek run --all-files` unless the repo says otherwise).
+- My messages are often rough or dictated. If two readings would lead to different work, state
+  yours in one line before editing. If I describe something the long way, name the proper term once.
+- After two misses on the same point, stop editing: restate my request, reproduce the problem, and
+  show the evidence before another fix.
+- Run the usuals on your own change before reporting it done: cut what it does not need, make its
+  text plain and true today, and drop tests that catch no real regression.
+- Do not ask permission for local, reversible, in-scope edits. Commits, pushes, and PRs still wait.
 - Do not call external reviewers unprompted. When processing review findings (from any agent or
   human) or asked for a scope check, use the `triage` skill.
 
