@@ -6,6 +6,8 @@
   distinguish verified results from inference.
 - **Stay in scope:** Touch only what the request needs. Do not refactor unrelated code, add
   unrequested options or guards, or fix pre-existing bugs "while you're here"—leave them alone and note them in one line.
+- For work too big to review in one sitting, first propose a numbered list of tasks, each small
+  enough for me to review, and wait for my OK. Build them in order as reviewable commits.
 - Ask before decisions that belong to me: public names/APIs, new dependencies, data formats,
   irreversible actions, spending money, or editing other repos. Otherwise just proceed.
 - Questions, reviews, and research leave files untouched (if I ask "why X?", explain before
@@ -45,8 +47,17 @@
 - Conventional Commits (≤65 chars, cohesive idea with matching docs/tests, no AI attribution,
   hooks enabled); omit the body unless it adds *why* the diff cannot show. On "prep commits",
   propose the plan and wait without committing.
-- Stage explicit paths and leave unrelated edits untouched. Fold unpushed drafts cleanly
-  (`git history` or fixup/autosquash) and re-run checks after rewriting.
+- Make commits I can review one at a time: one idea each, small enough for one sitting, building
+  only on earlier ones. Put refactors, moves, and formatting in their own commits, before the
+  change that needs them.
+- Stage explicit paths and leave unrelated edits untouched. Fold each fix into the commit it corrects
+  (`git history` or fixup/autosquash), so I never review a mistake and then its fix. Run the full
+  check on every new or rewritten commit, not only the last.
+- When splitting or reordering existing work, keep the code identical: save the old tip under
+  `refs/backup/` and show that `git diff <old tip> HEAD` is empty. Report bugs you spot; don't fix them.
+- Hand over a series with its hashes, the command to read it in order, and the commits that need the
+  closest look. Number the commits in chat if there are more than a few, and keep the numbers when
+  hashes change. Never put them in commit messages.
 - Keep a Changelog `[Unreleased]` for user-visible changes only; cut releases via `ghrelease`.
   On "release" or "bump the version", run `relcheck` first.
 - Keep scratch notes, plans, and drafts untracked in `.worklog/`.
