@@ -48,6 +48,7 @@
 - Stage explicit paths and leave unrelated edits untouched. Fold unpushed drafts cleanly
   (`git history` or fixup/autosquash) and re-run checks after rewriting.
 - Keep a Changelog `[Unreleased]` for user-visible changes only; cut releases via `ghrelease`.
+  On "release" or "bump the version", run `relcheck` first.
 - Keep scratch notes, plans, and drafts untracked in `.worklog/`.
 
 ## Tools
