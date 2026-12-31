@@ -1,0 +1,107 @@
+#!/usr/bin/env zsh
+set -euo pipefail
+
+if (( $# > 1 )); then
+  echo "usage: ghrelease [version]" >&2
+  exit 2
+fi
+
+if (( $# == 1 )); then
+  case "$1" in
+    -h|--help)
+      echo "usage: ghrelease [version]"
+      exit 0
+      ;;
+    "")
+      echo "usage: ghrelease [version]" >&2
+      exit 2
+      ;;
+    *)
+      v=${1#v}
+      ;;
+  esac
+else
+  v=$(uv version --short 2>/dev/null || true)
+  v=${v#v}
+fi
+if [[ -z $v ]]; then
+  echo "ghrelease: no version given and no project here" >&2
+  exit 1
+fi
+
+root=$(git rev-parse --show-toplevel)
+if [[ ! -f $root/CHANGELOG.md ]]; then
+  echo "ghrelease: no CHANGELOG.md in $root" >&2
+  exit 1
+fi
+
+notes=$(awk -v v="$v" '
+  function flush() {
+    if (buf != "") {
+      print buf
+      buf = ""
+      joinable = 0
+    }
+  }
+  p && in_fence {
+    print
+    if ($0 ~ /^[[:space:]]*(```+|~~~+)[[:space:]]*$/) in_fence = 0
+    next
+  }
+  /^## / {
+    flush()
+    p = index($0, "## [" v "]") == 1
+    started = 0
+    in_fence = 0
+    pending_blank = ""
+    next
+  }
+  /^\[[^]]+\]: / {
+    flush()
+    p = 0
+    next
+  }
+  !p { next }
+  /^[[:space:]]*$/ {
+    flush()
+    if (started) pending_blank = pending_blank "\n"
+    next
+  }
+  /^[[:space:]]*(```|~~~)/ {
+    flush()
+    if (started && pending_blank != "") printf "%s", pending_blank
+    pending_blank = ""
+    started = 1
+    print
+    in_fence = 1
+    next
+  }
+  {
+    is_heading = ($0 ~ /^[[:space:]]*#{1,6}([[:space:]]|$)/)
+    is_list = ($0 ~ /^[[:space:]]*([-*+]|[0-9]+[.)])[[:space:]]+/)
+    is_quote = ($0 ~ /^[[:space:]]*>/)
+    is_table = ($0 ~ /^[[:space:]]*\|/)
+    is_hr = ($0 ~ /^[[:space:]]*((- *){3,}|(\* *){3,}|(_ *){3,})$/)
+    is_html = ($0 ~ /^[[:space:]]*<[A-Za-z\/!]/)
+    is_code = (buf == "" && $0 ~ /^(    |\t)/)
+    if (buf != "" && joinable && !is_heading && !is_list && !is_quote && !is_table && !is_hr && !is_html && buf !~ /(  |\\)$/) {
+      s = $0
+      sub(/^[[:space:]]+/, "", s)
+      buf = buf " " s
+      next
+    }
+    flush()
+    if (started && pending_blank != "") printf "%s", pending_blank
+    pending_blank = ""
+    started = 1
+    buf = $0
+    joinable = (!is_heading && !is_quote && !is_table && !is_hr && !is_html && !is_code)
+  }
+  END { flush() }
+' "$root/CHANGELOG.md")
+if [[ -z ${notes//[[:space:]]/} ]]; then
+  echo "ghrelease: no ## [$v] section in CHANGELOG.md" >&2
+  exit 1
+fi
+
+exec gh release create "v$v" --verify-tag --title "v$v" --notes "$notes"
